@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salman Aboud | Data, AI and Logistics Operations</title>
+<meta name="description" content="Salman (Sal) Aboud: Data and AI builder, logistics operations lead, MSc Physics. Co-founder of Talos for Data and AI Solutions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0E1528; --navy2:#121B33; --card:#17223F; --line:#26324F;
+  --emerald:#10B981; --emerald-d:#0B7D57; --tint:#0F2E2A;
+  --text:#E9ECF3; --muted:#98A0B5; --red:#E5534B; --amber:#F5B544;
+  --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'IBM Plex Mono',monospace}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:84px 0 20px}
+.label{font-family:'IBM Plex Mono',monospace;color:var(--emerald);font-size:13px;letter-spacing:.04em;margin-bottom:10px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.2;margin-bottom:12px}
+.lead{color:var(--muted);max-width:680px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(14,21,40,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{font-weight:700;font-size:18px}
+.logo span{color:var(--emerald)}
+.links{display:flex;gap:20px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--line);transition:.2s}
+.btn.primary{background:var(--emerald);color:#04140F;border-color:var(--emerald)}
+.btn.primary:hover{background:#34d399}
+.btn:hover{border-color:var(--emerald)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;font-size:18px}
+@media(max-width:860px){
+  .links{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--navy2);padding:16px 20px;border-bottom:1px solid var(--line)}
+  .links.open{display:flex}
+  .menu{display:block}
+  nav .cv{display:none}
+}
+
+/* banner + hero */
+.banner{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--tint);border:1px solid #1d4d43;border-radius:var(--r);padding:12px 16px;font-size:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.banner button{margin-left:auto;background:none;border:1px solid #1d4d43;color:var(--emerald);border-radius:8px;padding:4px 10px;font-family:inherit;cursor:pointer}
+.tldr{display:none;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;font-size:15px;color:var(--muted)}
+.tldr.show{display:block}
+.hero{padding:48px 0 10px}
+.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.05;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--emerald)}
+.role{font-family:'IBM Plex Mono',monospace;color:var(--muted);margin:14px 0 18px;font-size:15px}
+.hero p{max-width:640px;font-size:18px;color:#C9CFDD}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 18px}
+.socials{display:flex;flex-wrap:wrap;gap:10px}
+.socials a{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+.socials svg{width:20px;height:20px;flex:0 0 20px}
+.socials a:hover{transform:translateY(-2px);color:var(--emerald);border-color:var(--emerald)}
+
+/* pipeline */
+.pipe{margin-top:40px;background:var(--navy2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.pipe-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted)}
+.pipe-head b{color:var(--emerald);font-weight:500}
+.stages{display:flex;align-items:center;gap:6px;padding:22px 16px;overflow-x:auto}
+.stage{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;text-align:center;min-width:96px;transition:.3s}
+.stage small{display:block;font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:11px}
+.stage.on{border-color:var(--emerald);background:var(--tint)}
+.arrow{color:var(--line);flex:0 0 auto;font-family:'IBM Plex Mono',monospace}
+.arrow.on{color:var(--emerald)}
+.counters{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.counters div{padding:14px 16px;border-right:1px solid var(--line)}
+.counters div:last-child{border-right:none}
+.counters b{display:block;font-family:'IBM Plex Mono',monospace;font-size:20px;color:var(--text)}
+.counters span{font-size:12px;color:var(--muted)}
+@media(max-width:640px){.counters{grid-template-columns:repeat(2,1fr)}.counters div:nth-child(2){border-right:none}.counters div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* about stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.stat b{display:block;font-family:'IBM Plex Mono',monospace;font-size:30px;color:var(--emerald);line-height:1.1}
+.stat span{font-size:14px;color:var(--muted)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.about-text{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;color:#C9CFDD}
+@media(max-width:760px){.about-text{grid-template-columns:1fr}}
+
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.group{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.group h3{font-size:15px;margin-bottom:4px}
+.group p{font-size:13px;color:var(--muted);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:4px 9px;border-radius:6px;background:var(--navy2);border:1px solid var(--line);color:#C9CFDD}
+
+/* roadmap */
+.road{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.road div{border:1px dashed var(--line);border-radius:var(--r);padding:16px}
+.road b{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--amber)}
+.road h3{font-size:16px;margin:4px 0}
+.road p{font-size:14px;color:var(--muted)}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.filters button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:6px 14px;font-family:inherit;font-size:13px;cursor:pointer}
+.filters button.on{border-color:var(--emerald);color:var(--emerald);background:var(--tint)}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;transition:.2s}
+.proj:hover{border-color:var(--emerald);transform:translateY(-2px)}
+.proj .tag{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--emerald)}
+.proj h3{font-size:18px;line-height:1.3}
+.psr{font-size:14px;color:#C9CFDD}
+.psr p{margin-bottom:6px}
+.psr b{color:var(--muted);font-weight:500;font-family:'IBM Plex Mono',monospace;font-size:12px;margin-right:6px}
+.result{background:var(--tint);border:1px solid #1d4d43;border-radius:8px;padding:8px 10px;font-size:14px;color:#A7F3D0}
+.proj .more{margin-top:auto;font-size:13px;color:var(--emerald);font-family:'IBM Plex Mono',monospace}
+
+/* game */
+.game{margin-top:26px;background:var(--navy2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.game-bar{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted)}
+.game-bar b{color:var(--text)}
+.game-bar button{margin-left:auto}
+.lane{position:relative;height:320px;overflow:hidden;background:repeating-linear-gradient(90deg,transparent 0 33.2%,var(--line) 33.2% 33.4%)}
+.lane-lbl{position:absolute;top:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);width:33%;text-align:center}
+.row{position:absolute;left:0;font-family:'IBM Plex Mono',monospace;font-size:12px;padding:7px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+.row.bad{border-color:#5a2a2a}
+.row.hit{background:var(--red);color:#fff;opacity:0;transition:opacity .4s}
+.row.okhit{background:var(--amber);color:#111}
+.over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(14,21,40,.9);padding:20px;gap:10px}
+.over h3{font-size:22px}
+.over p{color:var(--muted);max-width:420px;font-size:14px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px;font-size:13px;color:var(--muted)}
+.rules div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.rules code{color:var(--red);font-family:'IBM Plex Mono',monospace}
+
+/* timeline */
+.timeline{margin-top:28px;border-left:2px solid var(--line);padding-left:22px}
+.job{position:relative;margin-bottom:28px}
+.job::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--navy);border:2px solid var(--emerald)}
+.job .when{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--emerald)}
+.job h3{font-size:18px}
+.job .org{color:var(--muted);font-size:14px;margin-bottom:6px}
+.job ul{padding-left:18px;color:#C9CFDD;font-size:15px}
+.job li{margin-bottom:3px}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px}
+.edu div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.edu b{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--emerald)}
+.edu h3{font-size:16px;margin:2px 0}
+.edu p{font-size:14px;color:var(--muted)}
+
+/* terminal */
+.term{margin-top:24px;background:#0A0F1D;border:1px solid var(--line);border-radius:var(--r);font-family:'IBM Plex Mono',monospace;font-size:14px;overflow:hidden}
+.term-top{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.term-top i{width:11px;height:11px;border-radius:50%;background:#2a3452}
+.term-top i:first-child{background:var(--red)}.term-top i:nth-child(2){background:var(--amber)}.term-top i:nth-child(3){background:var(--emerald)}
+#out{padding:14px;height:280px;overflow-y:auto;white-space:pre-wrap;color:#C9CFDD}
+#out .p{color:var(--emerald)}
+.term-in{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.term-in span{color:var(--emerald)}
+.term-in input{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:inherit;font-size:16px}
+
+/* contact */
+.contact{margin-top:24px;background:linear-gradient(0deg,var(--tint),var(--tint));border:1px solid #1d4d43;border-radius:var(--r);padding:32px}
+.contact h2{margin-bottom:8px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:20px 0}
+.cgrid a,.cgrid div{background:var(--navy2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+.cgrid small{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)}
+footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-family:'IBM Plex Mono',monospace}
+/* ---- dynamic additions ---- */
+#bg{position:fixed;inset:0;z-index:-1;opacity:.55;pointer-events:none}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--emerald);z-index:60}
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.sbox{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;overflow:hidden}
+.sbox small{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.sbox b{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.sbox.live{border-color:#1d4d43;background:var(--tint)}
+.sbox::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(16,185,129,.08) 50%,transparent 70%);transform:translateX(-100%);animation:shine 5s infinite}
+.sbox:nth-child(2)::after{animation-delay:1.2s}.sbox:nth-child(3)::after{animation-delay:2.4s}.sbox:nth-child(4)::after{animation-delay:3.6s}
+@keyframes shine{40%,100%{transform:translateX(100%)}}
+.sumbtn{margin-top:12px;background:none;border:1px solid var(--line);color:var(--emerald);border-radius:8px;padding:6px 12px;font-family:'IBM Plex Mono',monospace;font-size:12px;cursor:pointer}
+@media(max-width:760px){.status{grid-template-columns:1fr 1fr}}
+.typed{color:var(--emerald)}
+.caret{display:inline-block;width:2px;height:1em;background:var(--emerald);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.flow{position:relative;height:4px;margin:0 16px 18px;background:var(--line);border-radius:4px;overflow:hidden}
+.flow i{position:absolute;top:0;left:-8%;width:8%;height:100%;border-radius:4px;background:linear-gradient(90deg,transparent,var(--emerald));animation:packet 2.4s linear infinite}
+.flow i:nth-child(2){animation-delay:.6s}.flow i:nth-child(3){animation-delay:1.2s}.flow i:nth-child(4){animation-delay:1.8s;background:linear-gradient(90deg,transparent,var(--red))}
+@keyframes packet{to{left:100%}}
+.stage.on{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.06)}}
+.marquee{margin-top:26px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mtrack{display:flex;gap:14px;width:max-content;animation:scroll 40s linear infinite}
+.marquee:hover .mtrack{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.mtrack .tool{padding:10px 14px}
+.tool{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:6px 10px;border-radius:8px;background:var(--navy2);border:1px solid var(--line);color:#DDE2EC;transition:.2s}
+.tool:hover{border-color:var(--emerald);transform:translateY(-2px)}
+.tool img{width:20px;height:20px;object-fit:contain}
+.tool img.mono-ic{filter:invert(1) brightness(.95)}
+.tool .ini{width:20px;height:20px;border-radius:5px;background:var(--tint);color:var(--emerald);font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:760px){.langs{grid-template-columns:1fr}}
+.lang{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:10px;font-size:14px;margin:8px 0}
+.lang .bar{height:6px;background:var(--navy2);border-radius:6px;overflow:hidden}
+.lang .bar i{display:block;height:100%;width:0;background:var(--emerald);border-radius:6px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.lang span:last-child{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);text-align:right}
+.spot{position:relative}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),rgba(16,185,129,.12),transparent 60%)}
+.spot:hover::before{opacity:1}
+.timeline{position:relative}
+.timeline::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:var(--fill,0%);background:var(--emerald);transition:height .2s}
+.stat b{min-height:34px}
+.reveal{opacity:0;transform:translateY(16px);transition:.6s}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><div id="progress"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">sal<span>.</span>aboud</a>
+    <div class="links" id="links">
+      <a href="#about">About</a><a href="#stack">Stack</a><a href="#roadmap">Roadmap</a>
+      <a href="#projects">Projects</a><a href="#game">Game</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </div>
+    <a href="cv.pdf" class="btn primary cv" download>Download CV</a>
+    <button class="menu" onclick="document.getElementById('links').classList.toggle('open')" aria-label="Menu">&#9776;</button>
+  </div>
+</nav>
+
+<header class="wrap" id="top">
+  <div class="status">
+    <div class="sbox live"><small>Status</small><b><span class="dot"></span>Open to work</b></div>
+    <div class="sbox"><small>Work permit</small><b>Orientation year, no permit needed</b></div>
+    <div class="sbox"><small>Work mode</small><b>On-site, hybrid or remote</b></div>
+    <div class="sbox"><small>Netherlands time</small><b class="mono" id="nlTime">--:--</b></div>
+  </div>
+  <button class="sumbtn" onclick="document.getElementById('tldr').classList.toggle('show')">&gt; 30-second summary</button>
+  <div class="tldr" id="tldr">
+    I turn messy operations into clean data and working AI systems. I led data and operations at a last-mile logistics company in Saudi Arabia (6 cities, 11 delivery platforms, monthly orders grown from about 10,000 to 80,000), co-founded a Data and AI consultancy where I designed and built every product, and hold an MSc in Physics from the University of Padova with thesis work at CERN and INFN. 4 to 5 years of hands-on experience.
+  </div>
+
+  <div class="hero">
+    <h1>Salman <em>Aboud</em></h1>
+    <div class="role">&gt; <span class="typed" id="typed"></span><span class="caret"></span></div>
+    <p>I build systems with AI that fix real operational problems: courier settlements, debt recovery, cost estimates and daily reporting. Co-founder of Talos for Data &amp; AI Solutions.</p>
+    <div class="cta">
+      <a href="#projects" class="btn primary">See my projects</a>
+      <a href="#game" class="btn">Play the data game</a>
+    </div>
+    <div class="socials">
+      <a href="https://linkedin.com/in/salman-aboud" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0A66C2"/><rect x="5" y="9.5" width="3" height="9" fill="#fff"/><circle cx="6.5" cy="6.5" r="1.8" fill="#fff"/><path d="M10.5 9.5h2.9v1.3c.5-.9 1.6-1.5 3-1.5 2.4 0 3.1 1.6 3.1 3.9v5.3h-3v-4.8c0-1.1-.3-1.9-1.4-1.9s-1.6.8-1.6 1.9v4.8h-3z" fill="#fff"/></svg><span>salman-aboud</span></a>
+      <a href="https://wa.me/966547706607" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#25D366"/><path d="M8.6 7.2c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.4.7 1 1.4 1.6 1.9.7.6 1.3.9 1.6 1 .3.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .3 0 1-.4 1.5-.4.5-1.3 1-2 1-.8 0-1.8-.2-3.4-1-2-1-3.4-2.9-3.9-3.7-.4-.7-.9-1.8-.9-2.8 0-1.2.6-1.7.9-1.9z" fill="#fff"/></svg><span>+966 54 770 6607</span></a>
+      <a href="mailto:salmanwalead@gmail.com" aria-label="Gmail"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="#fff"/><path d="M2 7l10 7 10-7" fill="none" stroke="#EA4335" stroke-width="2.4" stroke-linejoin="round"/><path d="M2 7v12h3.5V9.5M22 7v12h-3.5V9.5" fill="#4285F4"/></svg><span>salmanwalead@gmail.com</span></a>
+      <a href="https://github.com/salthekal" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="#fff"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>salthekal</span></a>
+    </div>
+  </div>
+
+  <div class="pipe reveal">
+    <div class="pipe-head"><span>$ python settlement_pipeline.py</span><b id="pstatus">running</b></div>
+    <div class="stages" id="stages">
+      <div class="stage">Delivery apps<small>Jahez, Keeta, ToYou</small></div><span class="arrow">&rarr;</span>
+      <div class="stage">Ingest<small>API + files</small></div><span class="arrow">&rarr;</span>
+      <div class="stage">Clean<small>dedupe, validate</small></div><span class="arrow">&rarr;</span>
+      <div class="stage">Reconcile<small>orders vs pay</small></div><span class="arrow">&rarr;</span>
+      <div class="stage">AI checks<small>flag anomalies</small></div><span class="arrow">&rarr;</span>
+      <div class="stage">Insights<small>dashboards</small></div>
+    </div>
+    <div class="flow"><i></i><i></i><i></i><i></i></div>
+    <div class="counters">
+      <div><b id="c1">0</b><span>orders processed</span></div>
+      <div><b id="c2">0</b><span>couriers settled</span></div>
+      <div><b id="c3">0%</b><span>manual work saved</span></div>
+      <div><b id="c4">0</b><span>debts flagged early</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="about" class="reveal">
+  <div class="label">// about</div>
+  <h2>Physics training, operations experience, AI tools.</h2>
+  <p class="lead">I studied how particle detectors behave, then spent years inside a fast-growing delivery business. Same habit in both: measure everything, model it, then build the tool that fixes it.</p>
+  <div class="stats">
+    <div class="stat spot"><b data-to="8" data-suf="x">0</b><span>monthly orders growth at Future Link (10k to 80k)</span></div>
+    <div class="stat spot"><b data-to="80" data-pre="70 to " data-suf="%">0</b><span>of client debts recovered with Talos Debt Collection</span></div>
+    <div class="stat spot"><b data-to="2">0</b><span>peer-reviewed publications</span></div>
+    <div class="stat spot"><b data-to="4.9" data-dec="1" data-suf="/5">0</b><span>BSc Physics GPA, ranked 1st</span></div>
+  </div>
+  <div class="about-text">
+    <p>At <b>Future Link for Logistics</b>, a last-mile delivery company across Jeddah, Makkah, Madinah, Riyadh, Hail and Qassim, I own data and operations: courier settlements across 11 delivery platforms, performance tracking, growth campaigns and the internal platform I built to run it all.</p>
+    <p>At <b>Talos for Data &amp; AI Solutions</b>, the consultancy I co-founded in Jeddah, I design and build every product myself, from debt collection and cost estimation tools to workflow systems for clients in logistics, retail, food service and engineering.</p>
+  </div>
+</section>
+
+<section id="stack" class="reveal">
+  <div class="label">// stack</div>
+  <h2>Tools, grouped by where they sit in the flow.</h2>
+  <div class="marquee"><div class="mtrack" id="mtrack"></div></div>
+  <div class="stack">
+    <div class="group spot"><h3>1. Collect</h3><p>Getting data out of apps, files and systems</p>
+      <div class="chips" data-tools="Python,SQL,REST APIs,Power Automate,Excel,Git"></div></div>
+    <div class="group spot"><h3>2. Store &amp; model</h3><p>Clean, reliable tables</p>
+      <div class="chips" data-tools="Snowflake,PostgreSQL,KNIME,Dataiku,Docker,Linux"></div></div>
+    <div class="group spot"><h3>3. AI &amp; analysis</h3><p>Models, agents and statistics</p>
+      <div class="chips" data-tools="OpenAI,Anthropic,Hugging Face,PyTorch,scikit-learn,pandas,NumPy,Jupyter"></div></div>
+    <div class="group spot"><h3>4. Show &amp; decide</h3><p>Dashboards people actually use</p>
+      <div class="chips" data-tools="Tableau,Power BI,Salesforce,Copilot"></div></div>
+    <div class="group spot"><h3>5. Business systems</h3><p>Where operations live</p>
+      <div class="chips" data-tools="SAP,Microsoft Dynamics,Odoo,Oracle,HubSpot,Zoho"></div></div>
+    <div class="group spot"><h3>6. Science &amp; cloud</h3><p>From CERN simulations to cloud builds</p>
+      <div class="chips" data-tools="C++,MATLAB,ROOT,Geant4,LaTeX,Azure,AWS,Google Cloud"></div></div>
+  </div>
+  <div class="langs">
+    <div class="group spot"><h3>Programming languages</h3><p>What I write every week</p>
+      <div class="lang"><span>Python</span><div class="bar"><i data-w="92"></i></div><span>daily</span></div>
+      <div class="lang"><span>SQL</span><div class="bar"><i data-w="88"></i></div><span>daily</span></div>
+      <div class="lang"><span>C++</span><div class="bar"><i data-w="60"></i></div><span>research</span></div>
+      <div class="lang"><span>MATLAB</span><div class="bar"><i data-w="55"></i></div><span>research</span></div>
+    </div>
+    <div class="group spot"><h3>Spoken languages</h3><p>How I work with teams</p>
+      <div class="lang"><span>Arabic</span><div class="bar"><i data-w="100"></i></div><span>native</span></div>
+      <div class="lang"><span>English</span><div class="bar"><i data-w="88"></i></div><span>IELTS 7.5</span></div>
+      <div class="lang"><span>Dutch</span><div class="bar"><i data-w="15"></i></div><span>learning</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap" class="reveal">
+  <div class="label">// roadmap</div>
+  <h2>What I am learning next.</h2>
+  <div class="road">
+    <div><b>NOW</b><h3>Dutch language</h3><p>Started December 2026, building toward daily conversation.</p></div>
+    <div><b>NEXT</b><h3>dbt and Airflow</h3><p>Production-grade data pipelines with tests and scheduling.</p></div>
+    <div><b>NEXT</b><h3>AI agents in operations</h3><p>Agents that handle routine operations work with a human in the loop.</p></div>
+    <div><b>LATER</b><h3>Supply chain optimization</h3><p>Route and capacity planning with real European logistics data.</p></div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <div class="label">// projects</div>
+  <h2>Problem, solution, result.</h2>
+  <p class="lead"><span id="pcount"></span> projects, most built on real public data. Filter by topic.</p>
+  <div class="filters" id="filters">
+    <button class="on" data-f="all">All</button>
+    <button data-f="ai">AI</button>
+    <button data-f="ops">Logistics</button>
+    <button data-f="data">Data</button>
+    <button data-f="eu">Europe</button>
+    <button data-f="sci">Physics</button>
+  </div>
+  <div class="projects" id="plist">
+    <article class="proj spot" data-c="ops data">
+      <span class="tag">LOGISTICS &middot; DATA</span>
+      <h3>3PLink: delivery operations platform</h3>
+      <div class="psr"><p><b>Problem</b>Courier pay and orders from many delivery apps tracked by hand in spreadsheets.</p><p><b>Solution</b>One platform that pulls the data together, tracks courier finances and flags debts early.</p></div>
+      <div class="result">Up to 40% less time on data entry and manual work</div>
+      <a class="more" href="https://github.com/salthekal/3PLink" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="ai ops">
+      <span class="tag">AI &middot; FINANCE</span>
+      <h3>Talos Debt Collection</h3>
+      <div class="psr"><p><b>Problem</b>A logistics client carried unpaid debts with no clear way to chase them.</p><p><b>Solution</b>A product that tracks each debt, automates follow-up and prepares legal filings for what is left.</p></div>
+      <div class="result">70 to 80% of debts recovered</div>
+      <a class="more" href="https://talosksa.com" target="_blank" rel="noopener">talosksa.com &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="ops data">
+      <span class="tag">LOGISTICS &middot; GROWTH</span>
+      <h3>Scaling a last-mile fleet</h3>
+      <div class="psr"><p><b>Problem</b>Grow orders and couriers across new cities on a tight budget.</p><p><b>Solution</b>Won more delivery platforms, launched Riyadh with ads, partner promotions and referral offers, measured return on each channel.</p></div>
+      <div class="result">Orders 10k to 80k a month &middot; couriers 150 to almost 300 &middot; cost per new courier down 40%</div>
+    </article>
+    <article class="proj spot" data-c="ai data">
+      <span class="tag">AI &middot; CONSTRUCTION</span>
+      <h3>AI cost estimation (bill of quantities)</h3>
+      <div class="psr"><p><b>Problem</b>Engineering firms spend days building cost estimates by hand.</p><p><b>Solution</b>A web system that builds and prices the bill of quantities with AI help.</p></div>
+      <div class="result">Live demo in use for client pitches</div>
+      <a class="more" href="https://boq.talosksa.com" target="_blank" rel="noopener">Open demo &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="data ops">
+      <span class="tag">DATA &middot; ROUTING</span>
+      <h3>Peak-time routes in Riyadh</h3>
+      <div class="psr"><p><b>Problem</b>Couriers lose time on slow roads during lunch and dinner peaks.</p><p><b>Solution</b>Route analysis on a public Kaggle dataset plus delivery data to find the best roads by hour.</p></div>
+      <div class="result">Clear route guidance for peak hours</div>
+    </article>
+    <article class="proj spot" data-c="ai">
+      <span class="tag">AI &middot; EDUCATION</span>
+      <h3>Automated grading with retrieval-augmented AI</h3>
+      <div class="psr"><p><b>Problem</b>An Australian client graded written assessments by hand.</p><p><b>Solution</b>Designed and deployed an LLM workflow that grades against a reference, checked against human-graded results.</p></div>
+      <div class="result">Grading automated and validated against human benchmarks</div>
+    </article>
+    <article class="proj spot" data-c="sci data">
+      <span class="tag">PHYSICS &middot; CERN</span>
+      <h3>Sapphire detector for the LUXE experiment</h3>
+      <div class="psr"><p><b>Problem</b>Measure a gamma beam profile to about 0.1 mm.</p><p><b>Solution</b>Geant4 simulation and a PyROOT digitization model, then beam tests at INFN Padova and CERN CLEAR.</p></div>
+      <div class="result">Simulated resolution about 0.065 mm &middot; beam test 17.9 &micro;m vs camera 18.8 &micro;m</div>
+      <a class="more" href="https://github.com/salthekal/StandaloneGBP" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="sci">
+      <span class="tag">PHYSICS &middot; MATERIALS</span>
+      <h3>Hybrid thin films for solar materials</h3>
+      <div class="psr"><p><b>Problem</b>Understand how nanoparticles change P3HT polymer films.</p><p><b>Solution</b>Lab study of optical and electrical properties at the Islamic University of Madinah.</p></div>
+      <div class="result">2 peer-reviewed papers (Elsevier, Wiley)</div>
+      <a class="more" href="https://doi.org/10.1002/bio.4001" target="_blank" rel="noopener">Read paper &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="ai ops data">
+      <span class="tag">AI &middot; FOOD DELIVERY</span>
+      <h3>Cutting food wastage after pickup</h3>
+      <div class="psr"><p><b>Problem</b>Orders wasted after the courier picks them up cost about SAR 934k a month.</p><p><b>Solution</b>A full data pipeline, a risk model (ROC-AUC 0.786) and a plan with 5 levers that do not double count.</p></div>
+      <div class="result">Base case: 50% less wastage, about SAR 5.6M saved a year</div>
+      <a class="more" href="https://github.com/salthekal/hungerstation-wastage-reduction" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="ai ops data">
+      <span class="tag">MACHINE LEARNING &middot; REAL FLEET DATA</span>
+      <h3>Courier performance analytics</h3>
+      <div class="psr"><p><b>Problem</b>3,184 courier-days of real Keeta scorecards and no clear view of who needs help.</p><p><b>Solution</b>Cleaning, anomaly detection, courier groups, productivity and underperformer models.</p></div>
+      <div class="result">Underperformer model test AUC 0.90 &middot; 60% of the roster had zero shifts</div>
+      <a class="more" href="https://github.com/salthekal/keeta-courier-analytics" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="ai eu">
+      <span class="tag">AI AGENT &middot; NETHERLANDS</span>
+      <h3>Restaurant partner knowledge agent</h3>
+      <div class="psr"><p><b>Problem</b>An AI support agent is only as good as the knowledge behind it.</p><p><b>Solution</b>Agent that answers from 37 real business.gov.nl pages, names its sources and hands off when unsure, with knowledge rules and a retrieval test.</p></div>
+      <div class="result">Right page in top 3 for new questions: 67% to 80%</div>
+      <a class="more" href="https://github.com/salthekal/restaurant-partner-knowledge-agent" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="data ops eu">
+      <span class="tag">PLANNING &middot; REAL SALES DATA</span>
+      <h3>Demand planning report</h3>
+      <div class="psr"><p><b>Problem</b>A planning team needs to know which forecasts are wrong and which products need attention.</p><p><b>Solution</b>Streamlit app on 1.07 million real invoice lines with a SQL database, tests and a runbook.</p></div>
+      <div class="result">Cleaning cancelled orders cut A-item bias from +9.2% to +2.6%</div>
+      <a class="more" href="https://github.com/salthekal/demand-planning-report" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="data ops eu">
+      <span class="tag">WAREHOUSE &middot; REAL DATA</span>
+      <h3>Stock loss root-cause analysis</h3>
+      <div class="psr"><p><b>Problem</b>The system never matches the shelf at month end, and nobody owns the losses.</p><p><b>Solution</b>Classified 6,055 real stock adjustments by cause and owner, and showed where to count.</p></div>
+      <div class="result">81% of write-downs had no reason; 45% of "lost" units came back</div>
+      <a class="more" href="https://github.com/salthekal/stock-reconciliation-root-cause" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="data ops eu">
+      <span class="tag">CUSTOMS &middot; EUROSTAT DATA</span>
+      <h3>Air vs sea landed cost for Dutch imports</h3>
+      <div class="psr"><p><b>Problem</b>When is air freight worth it, and how much cash does import VAT lock up?</p><p><b>Solution</b>Real Eurostat import data with current freight rates, duty scenarios and Article 23 VAT.</p></div>
+      <div class="result">About EUR 28.7M a year paid extra for air; EUR 125M VAT tied up at peak</div>
+      <a class="more" href="https://github.com/salthekal/eu-inbound-landed-cost" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="ops data eu">
+      <span class="tag">TRANSPORT PLANNING &middot; OR-TOOLS</span>
+      <h3>European freight network planner</h3>
+      <div class="psr"><p><b>Problem</b>Trucks leave half empty and part loads cost too much per pallet across 9 countries.</p><p><b>Solution</b>Chose shipping days, full truck vs part load, road-rail and milk runs for every lane.</p></div>
+      <div class="result">Model result: total cost down 35%, truck fill 40% to 60%, CO2e down 43%</div>
+      <a class="more" href="https://github.com/salthekal/eu-freight-network-planner" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="data ai">
+      <span class="tag">MARKETING &middot; UPLIFT MODELS</span>
+      <h3>Spending a launch budget only where it works</h3>
+      <div class="psr"><p><b>Problem</b>A launch offer shown to everyone pays for people who would act anyway.</p><p><b>Solution</b>Uplift models on 1.4 million real records rank people by how much the offer changes them.</p></div>
+      <div class="result">Top 30% of people hold 84% of all extra visits</div>
+      <a class="more" href="https://github.com/salthekal/launch-budget-uplift-study" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="data ops">
+      <span class="tag">MARKETPLACE &middot; REAL DATA</span>
+      <h3>Partner growth analytics</h3>
+      <div class="psr"><p><b>Problem</b>What keeps marketplace partners growing, and who needs which action?</p><p><b>Solution</b>Growth, drop-off and rating drivers on 99,000 real orders, plus AI reading of complaints.</p></div>
+      <div class="result">Late orders: 60.9% bad reviews vs 8.7% on time</div>
+      <a class="more" href="https://github.com/salthekal/partner-growth-analytics" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="data eu">
+      <span class="tag">GEOSPATIAL &middot; OPEN DATA</span>
+      <h3>Amsterdam same-day sender map</h3>
+      <div class="psr"><p><b>Problem</b>Where should a same-day delivery service look for its first business customers?</p><p><b>Solution</b>Scored every open business in Amsterdam from Overture Maps and ranked 500 m squares and districts.</p></div>
+      <div class="result">A ranked map plus a 4-week outreach test plan</div>
+      <a class="more" href="https://github.com/salthekal/amsterdam-same-day-sender-map" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="ai eu">
+      <span class="tag">AI &middot; TRADE COMPLIANCE</span>
+      <h3>Luxury CITES export checker</h3>
+      <div class="psr"><p><b>Problem</b>Which luxury products need a permit to leave the EU from Amsterdam?</p><p><b>Solution</b>Checked 27 real products against the official CITES list, with AI reading each material.</p></div>
+      <div class="result">16 need a permit; keyword search missed 6 of 7 unclear cases</div>
+      <a class="more" href="https://github.com/salthekal/luxury-cites-export-checker" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="sci ai data">
+      <span class="tag">PHYSICS &middot; MACHINE LEARNING</span>
+      <h3>Detector signal simulation with machine learning</h3>
+      <div class="psr"><p><b>Problem</b>Turn simulated particle hits into realistic detector signals for LUXE.</p><p><b>Solution</b>Python and ROOT pipeline with PyTorch models and Docker, built on INFN Padova code.</p></div>
+      <div class="result">Used in my CERN / DESY thesis work</div>
+      <a class="more" href="https://github.com/salthekal/luxe-digit" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="sci data">
+      <span class="tag">PHYSICS &middot; MACHINE LEARNING</span>
+      <h3>Brain state detection from EEG</h3>
+      <div class="psr"><p><b>Problem</b>Tell states of consciousness under anesthesia apart from noisy brain signals.</p><p><b>Solution</b>Signal cleaning, feature extraction and machine learning models on EEG data.</p></div>
+      <div class="result">End-to-end analysis script</div>
+      <a class="more" href="https://github.com/salthekal/NoraAneSim" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+    </article>
+  </div>
+  <div style="text-align:center;margin-top:18px"><button class="btn" id="pmore">Show all projects</button></div>
+</section>
+
+<section id="game" class="reveal">
+  <div class="label">// data quality game</div>
+  <h2>Catch the bad rows before they hit the report.</h2>
+  <p class="lead">Settlement rows flow from raw data to the final courier pay report. Tap the broken ones. Leave the clean ones alone. You have 30 seconds.</p>
+  <div class="game">
+    <div class="game-bar">
+      <span>time <b id="gTime">30</b>s</span>
+      <span>caught <b id="gCaught">0</b></span>
+      <span>leaked <b id="gLeak">0</b></span>
+      <span>report clean <b id="gClean">100%</b></span>
+      <button class="btn primary" id="gStart">Start</button>
+    </div>
+    <div class="lane" id="lane">
+      <span class="lane-lbl" style="left:0">raw</span>
+      <span class="lane-lbl" style="left:33.3%">cleaned</span>
+      <span class="lane-lbl" style="left:66.6%">pay report</span>
+      <div class="over" id="gOver"><h3>Ready?</h3><p>Broken rows have a negative amount, a missing courier ID, a duplicate order or a future date.</p></div>
+    </div>
+  </div>
+  <div class="rules">
+    <div><code>amount: -45</code> negative pay</div>
+    <div><code>courier: null</code> missing courier ID</div>
+    <div><code>DUP #1042</code> order counted twice</div>
+    <div><code>2031-04-02</code> date in the future</div>
+  </div>
+</section>
+
+<section id="experience" class="reveal">
+  <div class="label">// experience</div>
+  <h2>Where I have worked.</h2>
+  <div class="timeline">
+    <div class="job"><div class="when">2026 to present</div><h3>Co-founder &amp; CEO</h3><div class="org">Talos for Data &amp; AI Solutions &middot; Jeddah, Saudi Arabia</div>
+      <ul><li>Designed and built every Talos product, including Talos Debt Collection and an AI cost estimation system.</li><li>Run the full cycle: find clients, scope the problem, build, launch and support.</li></ul></div>
+    <div class="job"><div class="when">Mar 2023 to present</div><h3>Data &amp; Operations Lead</h3><div class="org">Future Link for Logistics &middot; 6 Saudi cities</div>
+      <ul><li>Grew monthly orders from about 10,000 to 80,000 and active couriers from 150 to almost 300 in 2 years.</li><li>Built 3PLink, cutting manual data work by up to 40%; revenue up almost 15% year over year.</li><li>Run settlements across Keeta, HungerStation, Jahez, ToYou, Mrsool and more.</li></ul></div>
+    <div class="job"><div class="when">Jun 2022 to Jan 2023</div><h3>AI Researcher (freelance, remote)</h3><div class="org">Upwork &middot; Australian client</div>
+      <ul><li>Built and deployed an AI grading workflow, validated against human-graded results.</li></ul></div>
+    <div class="job"><div class="when">Sep 2021 to Nov 2021</div><h3>Research Intern</h3><div class="org">University of Padova at CNR-IFN &middot; Italy</div>
+      <ul><li>Entangled photon source experiments with Python data analysis.</li></ul></div>
+    <div class="job"><div class="when">Oct 2019 to Aug 2020</div><h3>Research Assistant</h3><div class="org">Islamic University of Madinah</div>
+      <ul><li>Thin-film research leading to 2 peer-reviewed publications.</li></ul></div>
+    <div class="job"><div class="when">Jul 2019 to Sep 2019</div><h3>Summer Intern</h3><div class="org">KAUST Solar Center &middot; Saudi Arabia</div>
+      <ul><li>Reduced optical losses in silicon solar cells with a double-layer anti-reflection coating.</li></ul></div>
+  </div>
+  <div class="label" style="margin-top:10px">// education &amp; training</div>
+  <div class="edu">
+    <div><b>2021 to 2024</b><h3>MSc Physics</h3><p>University of Padova &middot; 104/110 &middot; thesis at CERN / INFN &middot; Erasmus exchange in Zagreb</p></div>
+    <div><b>2016 to 2020</b><h3>BSc Physics</h3><p>Islamic University of Madinah &middot; ranked 1st &middot; GPA 4.9/5.0</p></div>
+    <div><b>Certificates</b><h3>Data &amp; AI</h3><p>Google Data Analytics, Google Business Intelligence, Dataiku (4 certificates), DeepLearning.AI Machine Learning, IBM Agentic AI</p></div>
+  </div>
+</section>
+
+<section id="terminal" class="reveal">
+  <div class="label">// terminal</div>
+  <h2>Prefer the command line?</h2>
+  <p class="lead">Type <span class="mono" style="color:var(--emerald)">help</span> to explore.</p>
+  <div class="term">
+    <div class="term-top"><i></i><i></i><i></i></div>
+    <div id="out"></div>
+    <div class="term-in"><span>sal@portfolio:~$</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input"></div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <div class="contact">
+    <div class="label">// contact</div>
+    <h2>Let's build something useful.</h2>
+    <p class="lead">Hiring for data, AI or logistics operations in the Netherlands? I would love to hear from you.</p>
+    <div class="cgrid">
+      <a href="mailto:salmanwalead@gmail.com"><small>email</small>salmanwalead@gmail.com</a>
+      <a href="https://linkedin.com/in/salman-aboud" target="_blank" rel="noopener"><small>linkedin</small>in/salman-aboud</a>
+      <a href="https://github.com/salthekal" target="_blank" rel="noopener"><small>github</small>salthekal</a>
+      <a href="https://wa.me/966547706607" target="_blank" rel="noopener"><small>whatsapp</small>+966 54 770 6607</a>
+      <div><small>location</small>Roelofarendsveen, Netherlands &middot; open to relocate</div>
+    </div>
+    <div class="cta" style="margin:0">
+      <a href="mailto:salmanwalead@gmail.com" class="btn primary">Email me</a>
+      <a href="https://wa.me/966547706607" class="btn" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="cv.pdf" class="btn" download>Download CV</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>&copy; <span id="yr"></span> Salman Aboud &middot; Built with care, hosted on GitHub Pages</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', () => document.getElementById('links').classList.remove('open')));
+
+/* pipeline animation */
+(function(){
+  const kids = [...document.getElementById('stages').children];
+  const targets = [[c1,80000,''],[c2,300,''],[c3,40,'%'],[c4,128,'']];
+  let step = 0;
+  function count(){
+    targets.forEach(([el,t,s]) => {
+      const start = performance.now();
+      (function tick(n){
+        const p = Math.min((n-start)/1600,1), v = Math.round(t*(1-Math.pow(1-p,3)));
+        el.textContent = v.toLocaleString() + s;
+        if (p < 1) requestAnimationFrame(tick);
+      })(start);
+    });
+  }
+  function run(){
+    kids.forEach(k => k.classList.remove('on'));
+    targets.forEach(([el,,s]) => el.textContent = '0' + s);
+    pstatus.textContent = 'running'; step = 0;
+    const iv = setInterval(() => {
+      if (step < kids.length) { kids[step].classList.add('on'); step++; }
+      else { clearInterval(iv); pstatus.textContent = 'success ✓'; count(); setTimeout(run, 7000); }
+    }, 380);
+  }
+  run();
+})();
+
+/* projects filter with show more */
+(function(){
+  const cards=[...document.querySelectorAll('#plist .proj')],more=document.getElementById('pmore');
+  let f='all',all=false;
+  document.getElementById('pcount').textContent=cards.length;
+  function apply(){
+    let n=0,hidden=0;
+    cards.forEach(p=>{const ok=f==='all'||p.dataset.c.includes(f);if(!ok){p.style.display='none';return}
+      n++;if(!all&&n>9){p.style.display='none';hidden++}else p.style.display=''});
+    more.style.display=hidden?'':'none';
+  }
+  document.getElementById('filters').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');f=b.dataset.f;apply();
+  });
+  more.addEventListener('click',()=>{all=true;apply()});
+  apply();
+})();
+
+/* game */
+(function(){
+  const lane = document.getElementById('lane'), over = document.getElementById('gOver');
+  const goodRows = () => {
+    const id = 1000 + Math.floor(Math.random()*900);
+    const pick = [`#${id} courier:C-${200+id%90} 38.50 SAR`, `#${id} courier:C-${150+id%70} 22.00 SAR`, `#${id} Jahez 2026-12-${10+id%9}`, `#${id} Keeta paid 41.25`];
+    return pick[Math.floor(Math.random()*pick.length)];
+  };
+  const badRows = ['#1042 amount: -45', '#1188 courier: null', 'DUP #1042 31.00 SAR', '#1301 2031-04-02', '#1377 amount: -12.5', '#1420 courier: null'];
+  let running = false, time, caught, leaked, total, spawnT, clockT;
+  const $ = id => document.getElementById(id);
+  function upd(){
+    $('gCaught').textContent = caught; $('gLeak').textContent = leaked; $('gTime').textContent = time;
+    $('gClean').textContent = total ? Math.round(100*(total-leaked)/total) + '%' : '100%';
+  }
+  function spawn(){
+    const bad = Math.random() < .45;
+    const r = document.createElement('div');
+    r.className = 'row' + (bad ? ' bad' : '');
+    r.textContent = bad ? badRows[Math.floor(Math.random()*badRows.length)] : goodRows();
+    r.style.top = (30 + Math.random()*(lane.clientHeight-70)) + 'px';
+    lane.appendChild(r);
+    const w = lane.clientWidth + 20, dur = 4200 + Math.random()*1800, start = performance.now();
+    let done = false;
+    r.addEventListener('pointerdown', () => {
+      if (done || !running) return; done = true;
+      if (bad) { caught++; r.classList.add('hit'); }
+      else { r.classList.add('okhit'); time = Math.max(0, time-2); }
+      upd(); setTimeout(() => r.remove(), 400);
+    });
+    (function move(n){
+      if (done) return;
+      const p = (n-start)/dur;
+      r.style.transform = `translateX(${p*w - r.offsetWidth}px)`;
+      if (p >= 1) { done = true; if (bad) { leaked++; total++; } r.remove(); upd(); return; }
+      if (running) requestAnimationFrame(move); else r.remove();
+    })(start);
+    if (bad) total++;
+  }
+  function end(){
+    running = false; clearInterval(spawnT); clearInterval(clockT);
+    lane.querySelectorAll('.row').forEach(r => r.remove());
+    const clean = total ? Math.round(100*(total-leaked)/total) : 100;
+    over.innerHTML = `<h3>${clean >= 85 ? 'Clean report! ✓' : 'Some bad rows got through'}</h3><p>You caught ${caught} bad rows and ${leaked} leaked into the pay report (${clean}% clean). This is the kind of check I automate so nobody has to catch them by hand.</p>`;
+    over.style.display = 'flex'; $('gStart').textContent = 'Play again';
+  }
+  $('gStart').addEventListener('click', () => {
+    if (running) return;
+    running = true; time = 30; caught = 0; leaked = 0; total = 0; upd();
+    over.style.display = 'none';
+    spawnT = setInterval(spawn, 650);
+    clockT = setInterval(() => { time--; upd(); if (time <= 0) end(); }, 1000);
+  });
+})();
+
+/* terminal */
+(function(){
+  const out = document.getElementById('out'), cmd = document.getElementById('cmd');
+  const C = {
+    help: 'Commands: whoami, about, skills, projects, experience, education, contact, cv, game, clear',
+    whoami: 'Salman (Sal) Aboud: Data & AI builder, logistics operations lead, MSc Physics.',
+    about: 'I turn messy operations into clean data and working AI systems.\nCo-founder of Talos for Data & AI Solutions. Data & Operations Lead at Future Link for Logistics.',
+    skills: 'Python, SQL, Snowflake, Dataiku, KNIME, LLMs and RAG, PyTorch, Tableau, Power BI,\nSAP, Microsoft Dynamics, Odoo, Salesforce, Power Automate, Geant4, ROOT',
+    projects: 'Full list with GitHub links in the Projects section.\n1. 3PLink operations platform (up to 40% less manual work)\n2. Talos Debt Collection (70 to 80% of debts recovered)\n3. Fleet scaling: 10k to 80k orders a month\n4. AI cost estimation system\n5. Sapphire detector simulation for CERN / DESY',
+    experience: '2026 to now   Co-founder & CEO, Talos\n2023 to now   Data & Operations Lead, Future Link\n2022 to 2023  AI Researcher, Upwork (freelance)\n2019 to 2021  Research roles: KAUST, Madinah, CNR-IFN',
+    education: 'MSc Physics, University of Padova (104/110)\nBSc Physics, Islamic University of Madinah (1st, 4.9/5.0)',
+    contact: 'salmanwalead@gmail.com  |  WhatsApp +966 54 770 6607\nlinkedin.com/in/salman-aboud  |  github.com/salthekal',
+    cv: 'Downloading CV...',
+    game: 'Scrolling to the data game...'
+  };
+  function print(t, cls){ const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = t; out.appendChild(d); out.scrollTop = out.scrollHeight; }
+  print("Welcome! Type 'help' to see what you can do.");
+  cmd.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    const v = cmd.value.trim().toLowerCase(); cmd.value = '';
+    if (!v) return;
+    print('sal@portfolio:~$ ' + v, 'p');
+    if (v === 'clear') { out.innerHTML = ''; return; }
+    print(C[v] || `command not found: ${v}. Try 'help'.`);
+    if (v === 'cv') window.open('cv.pdf', '_blank');
+    if (v === 'game') document.getElementById('game').scrollIntoView();
+  });
+})();
+
+/* typed role */
+(function(){
+  const words=['Data & AI Builder','Logistics Operations Lead','Physicist, MSc with CERN thesis','Co-founder of Talos'];
+  const el=document.getElementById('typed'); let w=0,i=0,del=false;
+  (function tick(){
+    const t=words[w]; el.textContent=t.slice(0,i);
+    if(!del&&i<t.length){i++;setTimeout(tick,70)}
+    else if(!del){del=true;setTimeout(tick,1600)}
+    else if(i>0){i--;setTimeout(tick,35)}
+    else{del=false;w=(w+1)%words.length;setTimeout(tick,300)}
+  })();
+})();
+
+/* Netherlands clock */
+(function(){
+  const el=document.getElementById('nlTime');
+  const f=()=>{try{el.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/Amsterdam',hour:'2-digit',minute:'2-digit',second:'2-digit'})}catch(e){el.textContent=''}};
+  f();setInterval(f,1000);
+})();
+
+/* tool icons: devicon first, then simple-icons, then initials */
+(function(){
+  const M={ /* name: [devicon key, simple-icons slug, dark icon needs invert] */
+    'Python':['python'],'SQL':['azuresqldatabase'],'REST APIs':[null,'fastapi'],'Power Automate':[null,'powerautomate'],
+    'Excel':[null,'microsoftexcel'],'Git':['git'],'Snowflake':[null,'snowflake'],'PostgreSQL':['postgresql'],
+    'KNIME':[null,'knime'],'Dataiku':[null,'dataiku'],'Docker':['docker'],'Linux':['linux'],
+    'OpenAI':[null,'openai'],'Anthropic':[null,'anthropic'],'Hugging Face':[null,'huggingface'],'PyTorch':['pytorch'],
+    'scikit-learn':['scikitlearn'],'pandas':['pandas'],'NumPy':['numpy'],'Jupyter':['jupyter'],
+    'Tableau':[null,'tableau'],'Power BI':[null,'powerbi'],'Salesforce':['salesforce'],'Copilot':[null,'githubcopilot'],
+    'SAP':[null,'sap'],'Microsoft Dynamics':[null,'dynamics365'],'Odoo':[null,'odoo'],'Oracle':['oracle'],
+    'HubSpot':[null,'hubspot'],'Zoho':[null,'zoho'],'C++':['cplusplus'],'MATLAB':['matlab'],'ROOT':[null,'root'],
+    'Geant4':[null,null],'LaTeX':['latex',null,1],'Azure':['azure'],'AWS':['amazonwebservices',null,1],'Google Cloud':['googlecloud'],
+    'GitHub':['github',null,1]
+  };
+  const D='https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/', S='https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/';
+  function tool(name){
+    const [d,s,inv]=M[name]||[null,null];
+    const urls=[];
+    if(d)['original','plain','original-wordmark','plain-wordmark'].forEach(v=>urls.push([D+d+'/'+d+'-'+v+'.svg',inv]));
+    if(s!==null)urls.push([S+(s||name.toLowerCase().replace(/[^a-z0-9]/g,''))+'.svg',1]);
+    const el=document.createElement('span');el.className='tool';
+    const img=document.createElement('img');img.alt='';img.loading='lazy';let k=0;
+    const fall=()=>{const ini=document.createElement('span');ini.className='ini';ini.textContent=name.replace(/[^A-Za-z0-9+ ]/g,'').split(' ').map(x=>x[0]).join('').slice(0,3).toUpperCase();img.replaceWith(ini)};
+    const next=()=>{if(k>=urls.length)return fall();const [u,iv]=urls[k++];img.className=iv?'mono-ic':'';img.src=u};
+    img.onerror=next;next();
+    el.append(img,document.createTextNode(name));return el;
+  }
+  document.querySelectorAll('[data-tools]').forEach(c=>c.dataset.tools.split(',').forEach(n=>c.appendChild(tool(n))));
+  const tr=document.getElementById('mtrack'),all=Object.keys(M);
+  [...all,...all].forEach(n=>tr.appendChild(tool(n)));
+})();
+
+/* count-up stats and language bars when visible */
+(function(){
+  const ob=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;ob.unobserve(e.target);const el=e.target;
+    if(el.dataset.w){el.style.width=el.dataset.w+'%';return}
+    const to=+el.dataset.to,dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'',st=performance.now();
+    (function t(n){const p=Math.min((n-st)/1400,1),v=to*(1-Math.pow(1-p,3));el.textContent=pre+v.toFixed(dec)+suf;if(p<1)requestAnimationFrame(t)})(st);
+  }),{threshold:.4});
+  document.querySelectorAll('[data-to],.bar i').forEach(el=>ob.observe(el));
+})();
+
+/* spotlight on cards */
+document.addEventListener('pointermove',e=>{
+  const c=e.target.closest&&e.target.closest('.spot');if(!c)return;
+  const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px');
+});
+
+/* scroll progress and timeline fill */
+(function(){
+  const bar=document.getElementById('progress'),tl=document.querySelector('.timeline');
+  function on(){
+    const h=document.documentElement,max=h.scrollHeight-innerHeight;bar.style.width=(max>0?scrollY/max*100:0)+'%';
+    const r=tl.getBoundingClientRect(),p=Math.min(Math.max((innerHeight*.7-r.top)/r.height,0),1);tl.style.setProperty('--fill',p*100+'%');
+  }
+  addEventListener('scroll',on,{passive:true});on();
+})();
+
+/* background data network */
+(function(){
+  const c=document.getElementById('bg'),x=c.getContext('2d');let W,H,P;
+  const N=()=>Math.min(70,Math.floor(innerWidth/18));
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:N()},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+  size();addEventListener('resize',size);
+  let mx=-999,my=-999;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+  (function draw(){
+    x.clearRect(0,0,W,H);
+    for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+    for(let i=0;i<P.length;i++){const a=P[i];
+      for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<130){x.strokeStyle='rgba(16,185,129,'+(.18*(1-d/130))+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+      const dm=Math.hypot(a.x-mx,a.y-my);
+      x.fillStyle=dm<140?'rgba(16,185,129,.9)':'rgba(152,160,181,.5)';x.beginPath();x.arc(a.x,a.y,dm<140?2.4:1.5,0,7);x.fill()}
+    requestAnimationFrame(draw);
+  })();
+})();
+</script>
+</body>
+</html>
