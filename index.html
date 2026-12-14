@@ -214,6 +214,68 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
 .timeline{position:relative}
 .timeline::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:var(--fill,0%);background:var(--emerald);transition:height .2s}
 .stat b{min-height:34px}
+
+/* 30-second modal */
+.sumbtn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:var(--tint);border:1px solid #1d4d43;color:#A7F3D0;border-radius:20px;padding:8px 16px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;cursor:pointer}
+.sumbtn:hover{background:#13403a}
+#tl{position:fixed;inset:0;z-index:100;background:rgba(5,9,20,.72);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 14px}
+#tl.show{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.tl-card{position:relative;width:100%;max-width:640px;background:linear-gradient(180deg,#0F2C3F,#0C2236);border:1px solid #1f4a5e;border-radius:22px;padding:28px 24px;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.tl-pill{display:inline-block;background:#A7F3D0;color:#053B2C;font-weight:600;font-size:14px;border-radius:20px;padding:6px 14px}
+.tl-x{position:absolute;top:22px;right:20px;width:44px;height:44px;border-radius:12px;border:1px solid #2a5a70;background:none;color:#fff;font-size:20px;cursor:pointer}
+.tl-card h3{font-size:30px;margin:14px 0 2px}
+.tl-sub{color:#7DD3C0;font-size:17px;font-weight:500}
+.tl-line{color:#C9D6E3;font-size:15px;margin-top:12px}
+.tl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.tl-chips span{background:rgba(16,185,129,.14);color:#6EE7B7;font-weight:600;font-size:13px;border-radius:20px;padding:6px 12px}
+.tl-h{color:#8FA3B8;font-weight:600;font-size:15px;margin:22px 0 10px}
+.tl-tools{display:flex;flex-wrap:wrap;gap:8px}
+.tl-tools .tool{background:#0A1B2E;border-color:#1f3a52;font-size:14px;padding:8px 12px}
+.tl-list{display:grid;gap:10px}
+.tl-list a,.tl-list div{display:block;background:#0A1B2E;border:1px solid #1f3a52;border-radius:14px;padding:14px 16px;transition:.2s}
+.tl-list a:hover{border-color:var(--emerald)}
+.tl-list b{display:block;font-size:16px}
+.tl-list span{color:#8FA3B8;font-size:14px}
+.tl-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tl-btns a{padding:12px 20px;border-radius:14px;border:1px solid #2a5a70;font-weight:600}
+.tl-btns a.main{background:#A7F3D0;color:#053B2C;border-color:#A7F3D0}
+.tl-back{display:inline-block;margin-top:18px;color:#7DD3C0;font-weight:600;cursor:pointer;background:none;border:none;font-family:inherit;font-size:15px}
+/* abstract map */
+.map{padding:8px 10px 4px}
+.map svg{width:100%;height:auto;display:block}
+.map .edge{fill:none;stroke:#2B3A5C;stroke-width:1.6}
+.map .edge.hot{stroke:#1d6b55}
+.map .node rect{fill:#121B33;stroke:#2B3A5C;stroke-width:1.3;transition:.3s}
+.map .node text{fill:#C9CFDD;font-family:'IBM Plex Mono',monospace;font-size:12px;text-anchor:middle}
+.map .node text.t{fill:#fff;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px}
+.map .node{cursor:pointer}
+.map .node.on rect,.map .node:hover rect{fill:#0F2E2A;stroke:#10B981}
+.map .node.sel rect{stroke:#A7F3D0;stroke-width:2}
+.map .pk{fill:#6EE7B7}
+.map .bar{fill:#10B981;transform-box:fill-box;transform-origin:bottom;animation:grow 2.4s ease-in-out infinite alternate}
+@keyframes grow{from{transform:scaleY(.35)}}
+.map-note{margin:0 16px 14px;padding:10px 14px;border:1px dashed var(--line);border-radius:10px;font-size:14px;color:var(--muted);min-height:46px}
+.map-note b{color:var(--emerald);font-family:'IBM Plex Mono',monospace;font-weight:500}
+.pstat{display:inline-flex;align-items:center;gap:6px}
+/* ribbon */
+.ribbon{margin-top:26px;display:grid;gap:14px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.rrow{display:flex;gap:14px;width:max-content;animation:scroll 45s linear infinite}
+.rrow.rev{animation-direction:reverse;animation-duration:52s}
+.ribbon:hover .rrow{animation-play-state:paused}
+.rrow .tool{font-size:18px;font-weight:600;padding:12px 22px 12px 12px;border-radius:18px;gap:14px;background:linear-gradient(180deg,#152241,#111B35)}
+.rrow .tool img,.rrow .tool .ini{width:44px;height:44px;padding:9px;border-radius:12px;background:#0B1328;border:1px solid var(--line)}
+.rrow .tool .ini{font-size:12px}
+/* principles */
+.princ{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:28px}
+.princ div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.princ i{font-style:normal;font-family:'IBM Plex Mono',monospace;color:var(--emerald);font-size:13px}
+.princ h3{font-size:17px;margin:6px 0}
+.princ p{font-size:14px;color:var(--muted)}
+.eq{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#A7F3D0;background:var(--navy2);border:1px solid var(--line);border-radius:6px;padding:4px 8px;display:inline-block;margin-top:10px}
+.quote{margin-top:24px;border-left:3px solid var(--emerald);padding:6px 0 6px 16px;color:#C9CFDD;font-size:18px;max-width:720px}
+.quote small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
 .reveal{opacity:0;transform:translateY(16px);transition:.6s}
 .reveal.in{opacity:1;transform:none}
 </style>
@@ -240,15 +302,12 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
     <div class="sbox"><small>Work mode</small><b>On-site, hybrid or remote</b></div>
     <div class="sbox"><small>Netherlands time</small><b class="mono" id="nlTime">--:--</b></div>
   </div>
-  <button class="sumbtn" onclick="document.getElementById('tldr').classList.toggle('show')">&gt; 30-second summary</button>
-  <div class="tldr" id="tldr">
-    I turn messy operations into clean data and working AI systems. I led data and operations at a last-mile logistics company in Saudi Arabia (6 cities, 11 delivery platforms, monthly orders grown from about 10,000 to 80,000), co-founded a Data and AI consultancy where I designed and built every product, and hold an MSc in Physics from the University of Padova with thesis work at CERN and INFN. 4 to 5 years of hands-on experience.
-  </div>
+  <button class="sumbtn" id="tlOpen">&#9889; The 30-second version</button>
 
   <div class="hero">
     <h1>Salman <em>Aboud</em></h1>
     <div class="role">&gt; <span class="typed" id="typed"></span><span class="caret"></span></div>
-    <p>I build systems with AI that fix real operational problems: courier settlements, debt recovery, cost estimates and daily reporting. Co-founder of Talos for Data &amp; AI Solutions.</p>
+    <p>I approach every problem the way a physicist approaches an experiment: reduce it to first principles, measure it, model it, and test the model against reality. Then I turn it into an AI system people use every day. MSc Physics (CERN / INFN thesis), Data &amp; Operations Lead, co-founder of Talos for Data &amp; AI Solutions.</p>
     <div class="cta">
       <a href="#projects" class="btn primary">See my projects</a>
       <a href="#game" class="btn">Play the data game</a>
@@ -262,31 +321,48 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
   </div>
 
   <div class="pipe reveal">
-    <div class="pipe-head"><span>$ python settlement_pipeline.py</span><b id="pstatus">running</b></div>
-    <div class="stages" id="stages">
-      <div class="stage">Delivery apps<small>Jahez, Keeta, ToYou</small></div><span class="arrow">&rarr;</span>
-      <div class="stage">Ingest<small>API + files</small></div><span class="arrow">&rarr;</span>
-      <div class="stage">Clean<small>dedupe, validate</small></div><span class="arrow">&rarr;</span>
-      <div class="stage">Reconcile<small>orders vs pay</small></div><span class="arrow">&rarr;</span>
-      <div class="stage">AI checks<small>flag anomalies</small></div><span class="arrow">&rarr;</span>
-      <div class="stage">Insights<small>dashboards</small></div>
+    <div class="pipe-head"><span>first_principles.py</span><b class="pstat"><span class="dot"></span><span id="pstatus">running</span></b></div>
+    <div class="map">
+      <svg viewBox="0 0 520 330" id="mapsvg" aria-label="How I turn raw data into decisions">
+        <path id="e1" class="edge" d="M118 50 C170 50 165 165 205 165"/>
+        <path id="e2" class="edge" d="M118 165 L205 165"/>
+        <path id="e3" class="edge" d="M118 280 C170 280 165 165 205 165"/>
+        <path id="e4" class="edge" d="M283 165 C315 165 305 70 335 70"/>
+        <path id="e5" class="edge" d="M283 165 L335 165"/>
+        <path id="e6" class="edge" d="M283 165 C315 165 305 260 335 260"/>
+        <path id="e7" class="edge" d="M423 70 C450 70 438 165 455 165"/>
+        <path id="e8" class="edge" d="M423 165 L455 165"/>
+        <path id="e9" class="edge" d="M423 260 C450 260 438 165 455 165"/>
+        <g id="pk"></g>
+        <g class="node" data-k="ops"><rect x="10" y="28" width="108" height="44" rx="10"/><text x="64" y="55">Operations</text></g>
+        <g class="node" data-k="sig"><rect x="10" y="143" width="108" height="44" rx="10"/><text x="64" y="170">Signals</text></g>
+        <g class="node" data-k="open"><rect x="10" y="258" width="108" height="44" rx="10"/><text x="64" y="285">Open data</text></g>
+        <g class="node" data-k="meas"><rect x="205" y="137" width="78" height="56" rx="10"/><text class="t" x="244" y="162">Measure</text><text x="244" y="180" style="font-size:10px">clean &#183; test</text></g>
+        <g class="node" data-k="model"><rect x="335" y="45" width="88" height="50" rx="10"/><text class="t" x="379" y="75">Model</text></g>
+        <g class="node" data-k="learn"><rect x="335" y="140" width="88" height="50" rx="10"/><text class="t" x="379" y="170">Learn</text></g>
+        <g class="node" data-k="val"><rect x="335" y="235" width="88" height="50" rx="10"/><text class="t" x="379" y="265">Validate</text></g>
+        <g class="node" data-k="dec"><rect x="455" y="118" width="58" height="94" rx="10"/><text x="484" y="137" style="font-size:9px">Decide</text>
+          <rect class="bar" x="465" y="160" width="9" height="42" rx="2" style="fill:#10B981;stroke:none"/><rect class="bar" x="479" y="172" width="9" height="30" rx="2" style="fill:#34D399;stroke:none;animation-delay:.4s"/><rect class="bar" x="493" y="150" width="9" height="52" rx="2" style="fill:#6EE7B7;stroke:none;animation-delay:.8s"/></g>
+      </svg>
     </div>
-    <div class="flow"><i></i><i></i><i></i><i></i></div>
+    <div class="map-note" id="mapNote"><b>&gt;</b> Tap any node to see how I work at that step.</div>
     <div class="counters">
-      <div><b id="c1">0</b><span>orders processed</span></div>
-      <div><b id="c2">0</b><span>couriers settled</span></div>
-      <div><b id="c3">0%</b><span>manual work saved</span></div>
-      <div><b id="c4">0</b><span>debts flagged early</span></div>
+      <div><b id="c1">0</b><span>monthly orders scaled to</span></div>
+      <div><b id="c2">0</b><span>best model AUC</span></div>
+      <div><b id="c3">0x</b><span>speed-up over the standard physics fit</span></div>
+      <div><b id="c4">0%</b><span>of client debts recovered (70 to 80%)</span></div>
     </div>
   </div>
+
+  <div class="ribbon reveal"><div class="rrow" id="r1"></div><div class="rrow rev" id="r2"></div></div>
 </header>
 
 <main class="wrap">
 
 <section id="about" class="reveal">
   <div class="label">// about</div>
-  <h2>Physics training, operations experience, AI tools.</h2>
-  <p class="lead">I studied how particle detectors behave, then spent years inside a fast-growing delivery business. Same habit in both: measure everything, model it, then build the tool that fixes it.</p>
+  <h2>A physicist&#8217;s mind, applied to data and AI.</h2>
+  <p class="lead">Physics trained me to reduce a messy world to the few variables that matter, to respect uncertainty, and to trust evidence over opinion. I have applied the same discipline from simulating particle detectors for CERN to running a delivery network across six cities, and now to building AI systems.</p>
   <div class="stats">
     <div class="stat spot"><b data-to="8" data-suf="x">0</b><span>monthly orders growth at Future Link (10k to 80k)</span></div>
     <div class="stat spot"><b data-to="80" data-pre="70 to " data-suf="%">0</b><span>of client debts recovered with Talos Debt Collection</span></div>
@@ -294,15 +370,27 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
     <div class="stat spot"><b data-to="4.9" data-dec="1" data-suf="/5">0</b><span>BSc Physics GPA, ranked 1st</span></div>
   </div>
   <div class="about-text">
-    <p>At <b>Future Link for Logistics</b>, a last-mile delivery company across Jeddah, Makkah, Madinah, Riyadh, Hail and Qassim, I own data and operations: courier settlements across 11 delivery platforms, performance tracking, growth campaigns and the internal platform I built to run it all.</p>
-    <p>At <b>Talos for Data &amp; AI Solutions</b>, the consultancy I co-founded in Jeddah, I design and build every product myself, from debt collection and cost estimation tools to workflow systems for clients in logistics, retail, food service and engineering.</p>
+    <p>At <b>Future Link for Logistics</b> I lead data and operations for 300+ couriers, 184 vehicles and 11 delivery partners across six Saudi cities. I treat the network like a system to be measured and modelled: capacity, payouts, anomalies and growth, all run from 3PLink, the platform I built.</p>
+    <p>At <b>Talos for Data &amp; AI Solutions</b>, the consultancy I co-founded, I design and build every product myself with AI coding agents, and I check AI output line by line. Debt collection, AI quotations, cost estimation: each one starts as a model of the problem and ends as a tool with measured results.</p>
   </div>
+</section>
+
+
+<section id="mindset" class="reveal">
+  <div class="label">// how I think</div>
+  <h2>Four habits from physics I bring to every problem.</h2>
+  <div class="princ">
+    <div class="spot"><i>01</i><h3>First principles</h3><p>Strip a problem to its fundamentals before reaching for a tool. Most hard problems are a simple one hiding under noise.</p><span class="eq">problem &#8594; variables &#8594; constraints</span></div>
+    <div class="spot"><i>02</i><h3>Measure, then model</h3><p>No model before clean data, no conclusion before a test. I once caught a data leak that made a model look like 0.97 AUC; the honest number was 0.79.</p><span class="eq">trust = f(data quality)</span></div>
+    <div class="spot"><i>03</i><h3>Uncertainty is information</h3><p>Every number deserves an error bar. My CERN detector network reports its own uncertainty with Monte Carlo dropout.</p><span class="eq">x = &#956; &#177; &#963;</span></div>
+    <div class="spot"><i>04</i><h3>Ship and validate</h3><p>A model only matters when people use it. I test with users, run A/B tests city by city, and keep what the data supports.</p><span class="eq">idea &#8594; test &#8594; scale</span></div>
+  </div>
+  <p class="quote">&#8220;The first principle is that you must not fool yourself, and you are the easiest person to fool.&#8221;<small>Richard Feynman, a rule I work by</small></p>
 </section>
 
 <section id="stack" class="reveal">
   <div class="label">// stack</div>
   <h2>Tools, grouped by where they sit in the flow.</h2>
-  <div class="marquee"><div class="mtrack" id="mtrack"></div></div>
   <div class="stack">
     <div class="group spot"><h3>1. Collect</h3><p>Getting data out of apps, files and systems</p>
       <div class="chips" data-tools="Python,SQL,REST APIs,Power Automate,Excel,Git"></div></div>
@@ -326,20 +414,22 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
     </div>
     <div class="group spot"><h3>Spoken languages</h3><p>How I work with teams</p>
       <div class="lang"><span>Arabic</span><div class="bar"><i data-w="100"></i></div><span>native</span></div>
-      <div class="lang"><span>English</span><div class="bar"><i data-w="88"></i></div><span>IELTS 7.5</span></div>
+      <div class="lang"><span>English</span><div class="bar"><i data-w="88"></i></div><span>fluent</span></div>
+      <div class="lang"><span>Italian</span><div class="bar"><i data-w="45"></i></div><span>conversational</span></div>
       <div class="lang"><span>Dutch</span><div class="bar"><i data-w="15"></i></div><span>learning</span></div>
     </div>
   </div>
 </section>
 
 <section id="roadmap" class="reveal">
-  <div class="label">// roadmap</div>
-  <h2>What I am learning next.</h2>
+  <div class="label">// where I&#8217;m heading</div>
+  <h2>From data and AI today, toward quantum technology.</h2>
+  <p class="lead">My long-term goal is to work where quantum technology meets data and AI, helping turn lab research into reliable products. The thread is already there: entangled photon experiments at CNR-IFN, particle detectors for CERN and DESY, and 30+ articles I translated on quantum mechanics and quantum technologies for NASA in Arabic.</p>
   <div class="road">
-    <div><b>NOW</b><h3>Dutch language</h3><p>Started December 2026, building toward daily conversation.</p></div>
-    <div><b>NEXT</b><h3>dbt and Airflow</h3><p>Production-grade data pipelines with tests and scheduling.</p></div>
-    <div><b>NEXT</b><h3>AI agents in operations</h3><p>Agents that handle routine operations work with a human in the loop.</p></div>
-    <div><b>LATER</b><h3>Supply chain optimization</h3><p>Route and capacity planning with real European logistics data.</p></div>
+    <div><b>NOW</b><h3>Data &amp; AI in operations</h3><p>Building AI systems on real data; studying MLOps and Dutch.</p></div>
+    <div><b>NEXT</b><h3>AI for science and engineering</h3><p>Machine learning on sensor, detector and lab data, where physics and AI meet.</p></div>
+    <div><b>LONG TERM</b><h3>Quantum technology R&amp;D</h3><p>Photonics, detectors and the data systems that turn quantum experiments into products.</p></div>
+    <div><b>ALWAYS</b><h3>Learning in public</h3><p>12 trainings in December 2026 alone, from SAP and Snowflake to EU customs and CITES.</p></div>
   </div>
 </section>
 
@@ -369,6 +459,13 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
       <div class="psr"><p><b>Problem</b>A logistics client carried unpaid debts with no clear way to chase them.</p><p><b>Solution</b>A product that tracks each debt, automates follow-up and prepares legal filings for what is left.</p></div>
       <div class="result">70 to 80% of debts recovered</div>
       <a class="more" href="https://talosksa.com" target="_blank" rel="noopener">talosksa.com &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="ai">
+      <span class="tag">AI AGENT &middot; RAG</span>
+      <h3>AI Quotation Maker</h3>
+      <div class="psr"><p><b>Problem</b>Suppliers price material lists line by line by hand.</p><p><b>Solution</b>An AI agent that matches each line to the catalogue with retrieval and prices only from company data, with human approval.</p></div>
+      <div class="result">Live demo across 9 industries and 190 products</div>
+      <a class="more" href="https://qb.talosksa.com" target="_blank" rel="noopener">Open demo &rarr;</a>
     </article>
     <article class="proj spot" data-c="ops data">
       <span class="tag">LOGISTICS &middot; GROWTH</span>
@@ -413,7 +510,7 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
       <span class="tag">AI &middot; FOOD DELIVERY</span>
       <h3>Cutting food wastage after pickup</h3>
       <div class="psr"><p><b>Problem</b>Orders wasted after the courier picks them up cost about SAR 934k a month.</p><p><b>Solution</b>A full data pipeline, a risk model (ROC-AUC 0.786) and a plan with 5 levers that do not double count.</p></div>
-      <div class="result">Base case: 50% less wastage, about SAR 5.6M saved a year</div>
+      <div class="result">Modelled 50% reduction, about SAR 5.6M a year &middot; caught a leak that faked 0.97 AUC</div>
       <a class="more" href="https://github.com/salthekal/hungerstation-wastage-reduction" target="_blank" rel="noopener">View on GitHub &rarr;</a>
     </article>
     <article class="proj spot" data-c="ai ops data">
@@ -488,9 +585,9 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
     </article>
     <article class="proj spot" data-c="sci ai data">
       <span class="tag">PHYSICS &middot; MACHINE LEARNING</span>
-      <h3>Detector signal simulation with machine learning</h3>
-      <div class="psr"><p><b>Problem</b>Turn simulated particle hits into realistic detector signals for LUXE.</p><p><b>Solution</b>Python and ROOT pipeline with PyTorch models and Docker, built on INFN Padova code.</p></div>
-      <div class="result">Used in my CERN / DESY thesis work</div>
+      <h3>Machine learning for CERN detector data</h3>
+      <div class="psr"><p><b>Problem</b>Recover beam-profile parameters faster than the standard ROOT Minuit fit.</p><p><b>Solution</b>Full analog readout chain on Geant4 output and a PyTorch network with Monte Carlo dropout uncertainty, Docker, tests and CI.</p></div>
+      <div class="result">About 100 times faster than the reference fit</div>
       <a class="more" href="https://github.com/salthekal/luxe-digit" target="_blank" rel="noopener">View on GitHub &rarr;</a>
     </article>
     <article class="proj spot" data-c="sci data">
@@ -541,12 +638,16 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
       <ul><li>Grew monthly orders from about 10,000 to 80,000 and active couriers from 150 to almost 300 in 2 years.</li><li>Built 3PLink, cutting manual data work by up to 40%; revenue up almost 15% year over year.</li><li>Run settlements across Keeta, HungerStation, Jahez, ToYou, Mrsool and more.</li></ul></div>
     <div class="job"><div class="when">Jun 2022 to Jan 2023</div><h3>AI Researcher (freelance, remote)</h3><div class="org">Upwork &middot; Australian client</div>
       <ul><li>Built and deployed an AI grading workflow, validated against human-graded results.</li></ul></div>
+    <div class="job"><div class="when">Oct 2022 to Apr 2024</div><h3>MSc Thesis Researcher</h3><div class="org">University of Padova, INFN Padova &amp; CERN CLEAR</div>
+      <ul><li>Built the Geant4 simulation and digitised the full detector readout; reached about 65 &micro;m resolution against a 0.1 mm requirement.</li><li>Beam tests at CERN: 17.9 &micro;m measured vs 18.8 &micro;m reference camera, confirming the simulation.</li></ul></div>
     <div class="job"><div class="when">Sep 2021 to Nov 2021</div><h3>Research Intern</h3><div class="org">University of Padova at CNR-IFN &middot; Italy</div>
       <ul><li>Entangled photon source experiments with Python data analysis.</li></ul></div>
     <div class="job"><div class="when">Oct 2019 to Aug 2020</div><h3>Research Assistant</h3><div class="org">Islamic University of Madinah</div>
       <ul><li>Thin-film research leading to 2 peer-reviewed publications.</li></ul></div>
     <div class="job"><div class="when">Jul 2019 to Sep 2019</div><h3>Summer Intern</h3><div class="org">KAUST Solar Center &middot; Saudi Arabia</div>
       <ul><li>Reduced optical losses in silicon solar cells with a double-layer anti-reflection coating.</li></ul></div>
+    <div class="job"><div class="when">Jul 2018 to Aug 2021 (seasonal)</div><h3>Operations Analyst, Hajj Hotel Operations</h3><div class="org">Dar Al Salam Travel &middot; Madinah</div>
+      <ul><li>Coordinated up to 300 pilgrims a night and several on-site teams in peak season, with real-time KPI tracking.</li></ul></div>
   </div>
   <div class="label" style="margin-top:10px">// education &amp; training</div>
   <div class="edu">
@@ -588,6 +689,42 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
 </section>
 </main>
 
+
+<div id="tl" role="dialog" aria-modal="true" aria-label="30-second summary">
+  <div class="tl-card">
+    <span class="tl-pill">The 30-second version</span>
+    <button class="tl-x" data-close aria-label="Close">&#10005;</button>
+    <h3>Salman Aboud</h3>
+    <div class="tl-sub">Physicist &middot; Data &amp; AI Builder &middot; Netherlands</div>
+    <p class="tl-line">MSc Physics with a CERN / INFN thesis. I lead data and operations for a 300+ courier network, co-founded a Data &amp; AI consultancy, and build AI systems that are measured, tested and used.</p>
+    <div class="tl-chips"><span>Open to work</span><span>Full-time</span><span>On-site, hybrid or remote</span><span>Anywhere in the Netherlands</span><span>Orientation year permit</span></div>
+    <div class="tl-h">Core skills</div>
+    <div class="tl-tools" data-tl="Python,SQL,Snowflake,PyTorch,scikit-learn,Anthropic,Power BI,SAP,Docker,C++,ROOT"></div>
+    <div class="tl-h">Projects</div>
+    <div class="tl-list">
+      <a href="https://github.com/salthekal/3PLink" target="_blank" rel="noopener"><b>3PLink: operations platform for a 6-city fleet</b><span>React, TypeScript, PostgreSQL and Anthropic API</span></a>
+      <a href="https://github.com/salthekal/hungerstation-wastage-reduction" target="_blank" rel="noopener"><b>Failed-order reduction model</b><span>Python, gradient boosting and a lever simulator</span></a>
+      <a href="https://github.com/salthekal/luxe-digit" target="_blank" rel="noopener"><b>Machine learning for CERN detector data</b><span>PyTorch, Geant4, ROOT and Docker</span></a>
+      <a href="https://github.com/salthekal/restaurant-partner-knowledge-agent" target="_blank" rel="noopener"><b>Knowledge-governed AI support agent</b><span>Claude, retrieval and knowledge rules</span></a>
+      <a href="https://github.com/salthekal/demand-planning-report" target="_blank" rel="noopener"><b>Demand planning report on 1M real sales lines</b><span>DuckDB, SQL and Streamlit</span></a>
+    </div>
+    <div class="tl-h">Background</div>
+    <div class="tl-list">
+      <div><b>MSc Physics</b><span>University of Padova, 104/110, thesis at INFN and CERN</span></div>
+      <div><b>BSc Physics</b><span>Islamic University of Madinah, ranked 1st, GPA 4.9 / 5</span></div>
+      <div><b>Research &amp; publications</b><span>KAUST, CNR-IFN entangled photons, 2 peer-reviewed papers</span></div>
+      <div><b>Certifications</b><span>Google Data Analytics, Dataiku (4), DeepLearning.AI ML, IBM Agentic AI</span></div>
+    </div>
+    <div class="tl-btns">
+      <a class="main" href="cv.pdf" download>Download CV</a>
+      <a href="mailto:salmanwalead@gmail.com">Email me</a>
+      <a href="https://wa.me/966547706607" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://linkedin.com/in/salman-aboud" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <button class="tl-back" data-close>&#8592; Back to the full experience</button>
+  </div>
+</div>
+
 <footer>&copy; <span id="yr"></span> Salman Aboud &middot; Built with care, hosted on GitHub Pages</footer>
 
 <script>
@@ -598,29 +735,37 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', () => document.getElementById('links').classList.remove('open')));
 
-/* pipeline animation */
+/* abstract map */
 (function(){
-  const kids = [...document.getElementById('stages').children];
-  const targets = [[c1,80000,''],[c2,300,''],[c3,40,'%'],[c4,128,'']];
-  let step = 0;
-  function count(){
-    targets.forEach(([el,t,s]) => {
-      const start = performance.now();
-      (function tick(n){
-        const p = Math.min((n-start)/1600,1), v = Math.round(t*(1-Math.pow(1-p,3)));
-        el.textContent = v.toLocaleString() + s;
-        if (p < 1) requestAnimationFrame(tick);
-      })(start);
-    });
-  }
+  const N={ops:'Operations: courier, order and payout data from 11 delivery partners across 6 cities.',
+    sig:'Signals: particle detector readouts from CERN beam tests and photon experiments.',
+    open:'Open data: Eurostat, CITES, Overture Maps, UCI and other real public datasets.',
+    meas:'Measure: clean, reconcile and test the data first. A model is only as honest as its inputs.',
+    model:'Model: the physics and maths. Monte Carlo simulation, statistics, optimisation, first principles.',
+    learn:'Learn: machine learning and AI agents. Gradient boosting, PyTorch networks, LLMs with retrieval.',
+    val:'Validate: hold-out tests, uncertainty, A/B tests and user testing before anything ships.',
+    dec:'Decide: dashboards, tools and AI systems that people use to act every day.'};
+  const note=document.getElementById('mapNote'),nodes=[...document.querySelectorAll('.map .node')];
+  nodes.forEach(n=>n.addEventListener('click',()=>{nodes.forEach(x=>x.classList.remove('sel'));n.classList.add('sel');note.innerHTML='<b>&gt;</b> '+N[n.dataset.k]}));
+  /* moving packets along every edge */
+  const ns='http://www.w3.org/2000/svg',pk=document.getElementById('pk');
+  for(let e=1;e<=9;e++){for(let k=0;k<2;k++){
+    const c=document.createElementNS(ns,'circle');c.setAttribute('r','3');c.setAttribute('class','pk');
+    const m=document.createElementNS(ns,'animateMotion');m.setAttribute('dur',(1.8+Math.random()*1.4).toFixed(2)+'s');
+    m.setAttribute('repeatCount','indefinite');m.setAttribute('begin',(k*1.2+e*.15).toFixed(2)+'s');
+    const mp=document.createElementNS(ns,'mpath');mp.setAttribute('href','#e'+e);m.appendChild(mp);c.appendChild(m);pk.appendChild(c);}}
+  /* light the flow in order, then count */
+  const order=[['ops','sig','open'],['meas'],['model','learn','val'],['dec']],byK=k=>nodes.find(n=>n.dataset.k===k);
+  const T=[[c1,80000,0,''],[c2,0.90,2,''],[c3,100,0,'x'],[c4,80,0,'%']];
+  function count(){T.forEach(([el,t,d,s])=>{const st=performance.now();(function f(n){const p=Math.min((n-st)/1500,1),v=t*(1-Math.pow(1-p,3));el.textContent=(d?v.toFixed(d):Math.round(v).toLocaleString())+s;if(p<1)requestAnimationFrame(f)})(st)})}
   function run(){
-    kids.forEach(k => k.classList.remove('on'));
-    targets.forEach(([el,,s]) => el.textContent = '0' + s);
-    pstatus.textContent = 'running'; step = 0;
-    const iv = setInterval(() => {
-      if (step < kids.length) { kids[step].classList.add('on'); step++; }
-      else { clearInterval(iv); pstatus.textContent = 'success ✓'; count(); setTimeout(run, 7000); }
-    }, 380);
+    nodes.forEach(n=>n.classList.remove('on'));document.querySelectorAll('.map .edge').forEach(e=>e.classList.remove('hot'));
+    pstatus.textContent='running';let i=0;
+    const iv=setInterval(()=>{
+      if(i<order.length){order[i].forEach(k=>byK(k).classList.add('on'));
+        const hot={1:[1,2,3],2:[4,5,6],3:[7,8,9]}[i];if(hot)hot.forEach(h=>document.getElementById('e'+h).classList.add('hot'));i++;}
+      else{clearInterval(iv);pstatus.textContent='insight ready';count();setTimeout(run,8000);}
+    },650);
   }
   run();
 })();
@@ -704,7 +849,7 @@ document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', (
   const out = document.getElementById('out'), cmd = document.getElementById('cmd');
   const C = {
     help: 'Commands: whoami, about, skills, projects, experience, education, contact, cv, game, clear',
-    whoami: 'Salman (Sal) Aboud: Data & AI builder, logistics operations lead, MSc Physics.',
+    whoami: 'Salman (Sal) Aboud: physicist by training, data and AI builder by practice, always learning.',
     about: 'I turn messy operations into clean data and working AI systems.\nCo-founder of Talos for Data & AI Solutions. Data & Operations Lead at Future Link for Logistics.',
     skills: 'Python, SQL, Snowflake, Dataiku, KNIME, LLMs and RAG, PyTorch, Tableau, Power BI,\nSAP, Microsoft Dynamics, Odoo, Salesforce, Power Automate, Geant4, ROOT',
     projects: 'Full list with GitHub links in the Projects section.\n1. 3PLink operations platform (up to 40% less manual work)\n2. Talos Debt Collection (70 to 80% of debts recovered)\n3. Fleet scaling: 10k to 80k orders a month\n4. AI cost estimation system\n5. Sapphire detector simulation for CERN / DESY',
@@ -728,9 +873,18 @@ document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', (
   });
 })();
 
+/* 30-second modal */
+(function(){
+  const m=document.getElementById('tl');
+  document.getElementById('tlOpen').addEventListener('click',()=>{m.classList.add('show');document.body.style.overflow='hidden'});
+  const close=()=>{m.classList.remove('show');document.body.style.overflow=''};
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+})();
+
 /* typed role */
 (function(){
-  const words=['Data & AI Builder','Logistics Operations Lead','Physicist, MSc with CERN thesis','Co-founder of Talos'];
+  const words=['Physicist turned Data & AI builder','I think in models, I ship in code','Data & Operations Lead','Co-founder of Talos for Data & AI'];
   const el=document.getElementById('typed'); let w=0,i=0,del=false;
   (function tick(){
     const t=words[w]; el.textContent=t.slice(0,i);
@@ -760,7 +914,7 @@ document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', (
     'SAP':[null,'sap'],'Microsoft Dynamics':[null,'dynamics365'],'Odoo':[null,'odoo'],'Oracle':['oracle'],
     'HubSpot':[null,'hubspot'],'Zoho':[null,'zoho'],'C++':['cplusplus'],'MATLAB':['matlab'],'ROOT':[null,'root'],
     'Geant4':[null,null],'LaTeX':['latex',null,1],'Azure':['azure'],'AWS':['amazonwebservices',null,1],'Google Cloud':['googlecloud'],
-    'GitHub':['github',null,1]
+    'GitHub':['github',null,1],'React':['react'],'TypeScript':['typescript'],'Streamlit':['streamlit'],'DuckDB':[null,'duckdb'],'Claude Code':[null,'claude']
   };
   const D='https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/', S='https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/';
   function tool(name){
@@ -776,8 +930,11 @@ document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', (
     el.append(img,document.createTextNode(name));return el;
   }
   document.querySelectorAll('[data-tools]').forEach(c=>c.dataset.tools.split(',').forEach(n=>c.appendChild(tool(n))));
-  const tr=document.getElementById('mtrack'),all=Object.keys(M);
-  [...all,...all].forEach(n=>tr.appendChild(tool(n)));
+  window.toolChip=tool;
+  const all=Object.keys(M),half=Math.ceil(all.length/2),A=all.slice(0,half),B=all.slice(half);
+  [...A,...A].forEach(n=>document.getElementById('r1').appendChild(tool(n)));
+  [...B,...B].forEach(n=>document.getElementById('r2').appendChild(tool(n)));
+  document.querySelectorAll('[data-tl]').forEach(c=>c.dataset.tl.split(',').forEach(n=>c.appendChild(tool(n))));
 })();
 
 /* count-up stats and language bars when visible */
