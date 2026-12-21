@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Same-day delivery hubs for Amsterdam | Salman Aboud</title>
+<meta name="description" content="Maximum-coverage MILP on 23,486 real Amsterdam businesses: 4 hubs reach 70.5% of expected same-day senders.">
+<meta name="theme-color" content="#0E1528">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article"><meta property="og:url" content="https://salmanaboud.com/work/amsterdam-hubs.html">
+<meta property="og:title" content="Same-day delivery hubs for Amsterdam | Salman Aboud"><meta property="og:description" content="Maximum-coverage MILP on 23,486 real Amsterdam businesses: 4 hubs reach 70.5% of expected same-day senders.">
+<meta property="og:image" content="https://salmanaboud.com/images/amsterdam_hubs.png"><meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://salmanaboud.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E1528;--navy2:#121B33;--card:#17223F;--line:#26324F;--emerald:#10B981;--text:#E9ECF3;--muted:#98A0B5}
+html[data-theme=light]{--navy:#F6F8FB;--navy2:#EEF2F7;--card:#FFFFFF;--line:#D9DFEA;--text:#111827;--muted:#4B5563}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--text);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--emerald);text-decoration:none} a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:5;background:rgba(14,21,40,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+html[data-theme=light] nav{background:rgba(246,248,251,.92)}
+nav .in{max-width:860px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.logo{font-weight:700;color:var(--text);font-size:18px} .logo span{color:var(--emerald)}
+nav .sp{flex:1}
+.btn{border:1px solid var(--line);border-radius:9px;padding:7px 12px;color:var(--text);font-size:14px;background:none;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:36px 20px 60px}
+.label{font-family:'IBM Plex Mono',monospace;color:var(--emerald);font-size:13px;margin-bottom:8px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin-bottom:14px}
+.sub{color:var(--muted);font-size:18px;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0 10px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpis b{display:block;font-size:26px;color:var(--emerald)} .kpis span{color:var(--muted);font-size:14px}
+h2{font-size:22px;margin:34px 0 10px}
+p,li{color:var(--text);opacity:.92;font-size:16.5px} ul{padding-left:20px} li{margin-bottom:6px}
+figure{margin:18px 0} figure img{width:100%;border-radius:10px;background:#fff;border:1px solid var(--line)}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} .tags span{font-family:'IBM Plex Mono',monospace;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--muted)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px} .cta a{border:1px solid var(--emerald);border-radius:9px;padding:10px 16px;font-weight:600}
+.cta a.main{background:var(--emerald);color:#0E1528}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0}
+</style>
+</head>
+<body>
+<nav><div class="in"><a class="logo" href="/">sal<span>.</span>aboud</a><span class="sp"></span><a class="btn" href="/#projects">&larr; All projects</a><button class="btn" id="themeBtn" aria-label="Switch light or dark theme">&#9788;</button></div></nav>
+<main class="wrap">
+<div class="label">// case study &middot; location optimisation</div>
+<h1>Where to put the first same-day delivery hubs in Amsterdam</h1>
+<p class="sub">A launch plan for a same-day courier service, built only on public data: which sites put the most likely senders within a 10-minute bike ride?</p>
+<div class="kpis"><div><b>70.5%</b><span>of expected senders covered by 4 hubs</span></div><div><b>44.0%</b><span>for hubs on the densest areas</span></div><div><b>48.0%</b><span>for simple distance circles</span></div><div><b>200</b><span>bootstrap runs: stable at 70.2 to 70.7%</span></div></div>
+<h2>The problem</h2>
+<p>A new same-day service has room for only a few hubs at launch. Put them in the wrong place and couriers spend the day riding, not delivering. The question is which sites reach the most likely business senders within a 10-minute bike ride.</p>
+<h2>Data</h2>
+<ul><li>23,486 real Amsterdam businesses from open map data, scored by how likely they are to send same-day parcels (9,386 expected senders), checked by hand on a sample of 100.</li></ul>
+<h2>What I built</h2>
+<ul><li>Uber H3 hexagons (resolution 9) with empirical Bayes smoothing, so sparse hexes borrow strength from their neighbours.</li>
+<li>200 bootstrap runs give every hex a 90% range.</li>
+<li>A Maximum Coverage Location Problem solved exactly as a mixed-integer program (SciPy HiGHS), picking 1 to 6 hubs from 300 candidate sites.</li>
+<li>Two baselines to beat: hubs on the densest hexes, and hubs on plain 2.5 km circles that ignore detours, plus speed and detour sensitivity.</li></ul>
+<h2>Results</h2>
+<figure><img src="../images/amsterdam_hubs.png" alt="Map of 4 optimised hubs in Amsterdam" loading="lazy"><figcaption>The 4-hub launch plan chosen by the optimisation model.</figcaption></figure>
+<ul><li>4 optimised hubs reach 70.5% of expected senders, versus 44.0% for the densest areas and 48.0% for distance circles.</li><li>The result is stable at 70.2 to 70.7% across 200 bootstrap runs.</li><li>4 hubs is the sensible launch size: each hub up to 4 adds at least 5 points of coverage.</li></ul>
+<h2>What I would do next</h2>
+<ul><li>Test the plan with real parcel volumes from a courier partner, and add rent and courier cost per site.</li></ul>
+<div class="tags"><span>Python</span><span>H3</span><span>Empirical Bayes</span><span>MILP</span><span>SciPy HiGHS</span><span>folium</span></div>
+<div class="cta"><a class="main" href="https://github.com/salthekal/amsterdam-same-day-sender-map" target="_blank" rel="noopener">See the code on GitHub</a><a href="/cv.pdf" download>Download my CV</a><a href="mailto:salmanwalead@gmail.com">Email me</a></div>
+</main>
+<footer>&copy; 2026 Salman Aboud &middot; <a href="/">salmanaboud.com</a></footer>
+<script>(function(){const b=document.getElementById('themeBtn');let c='dark';try{c=localStorage.getItem('theme')||'dark'}catch(e){}b.innerHTML=c==='light'?'&#9790;':'&#9788;';b.onclick=()=>{c=c==='light'?'dark':'light';if(c==='light')document.documentElement.dataset.theme='light';else delete document.documentElement.dataset.theme;b.innerHTML=c==='light'?'&#9790;':'&#9788;';try{localStorage.setItem('theme',c)}catch(e){}}})();</script>
+</body></html>

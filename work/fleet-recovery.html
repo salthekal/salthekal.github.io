@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airline schedule recovery with Markov chains and MILP | Salman Aboud</title>
+<meta name="description" content="A Markov chain of delay propagation and a MILP tail-swap model on 121,152 real US flights: 21.5% less knock-on delay at one hub.">
+<meta name="theme-color" content="#0E1528">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article"><meta property="og:url" content="https://salmanaboud.com/work/fleet-recovery.html">
+<meta property="og:title" content="Airline schedule recovery with Markov chains and MILP | Salman Aboud"><meta property="og:description" content="A Markov chain of delay propagation and a MILP tail-swap model on 121,152 real US flights: 21.5% less knock-on delay at one hub.">
+<meta property="og:image" content="https://salmanaboud.com/images/fleet_policies.png"><meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://salmanaboud.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E1528;--navy2:#121B33;--card:#17223F;--line:#26324F;--emerald:#10B981;--text:#E9ECF3;--muted:#98A0B5}
+html[data-theme=light]{--navy:#F6F8FB;--navy2:#EEF2F7;--card:#FFFFFF;--line:#D9DFEA;--text:#111827;--muted:#4B5563}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--text);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--emerald);text-decoration:none} a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:5;background:rgba(14,21,40,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+html[data-theme=light] nav{background:rgba(246,248,251,.92)}
+nav .in{max-width:860px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.logo{font-weight:700;color:var(--text);font-size:18px} .logo span{color:var(--emerald)}
+nav .sp{flex:1}
+.btn{border:1px solid var(--line);border-radius:9px;padding:7px 12px;color:var(--text);font-size:14px;background:none;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:36px 20px 60px}
+.label{font-family:'IBM Plex Mono',monospace;color:var(--emerald);font-size:13px;margin-bottom:8px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin-bottom:14px}
+.sub{color:var(--muted);font-size:18px;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0 10px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpis b{display:block;font-size:26px;color:var(--emerald)} .kpis span{color:var(--muted);font-size:14px}
+h2{font-size:22px;margin:34px 0 10px}
+p,li{color:var(--text);opacity:.92;font-size:16.5px} ul{padding-left:20px} li{margin-bottom:6px}
+figure{margin:18px 0} figure img{width:100%;border-radius:10px;background:#fff;border:1px solid var(--line)}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} .tags span{font-family:'IBM Plex Mono',monospace;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--muted)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px} .cta a{border:1px solid var(--emerald);border-radius:9px;padding:10px 16px;font-weight:600}
+.cta a.main{background:var(--emerald);color:#0E1528}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0}
+</style>
+</head>
+<body>
+<nav><div class="in"><a class="logo" href="/">sal<span>.</span>aboud</a><span class="sp"></span><a class="btn" href="/#projects">&larr; All projects</a><button class="btn" id="themeBtn" aria-label="Switch light or dark theme">&#9788;</button></div></nav>
+<main class="wrap">
+<div class="label">// case study &middot; operations research</div>
+<h1>Airline schedule recovery: Markov-chain delay propagation and MILP fleet recovery</h1>
+<p class="sub">When one aircraft is late, every flight it flies later can be late too. I measured how that delay spreads and built a model that tells the duty manager which aircraft to swap.</p>
+<div class="kpis"><div><b>21.5%</b><span>less knock-on delay (deterministic)</span></div><div><b>10%</b><span>less under Monte Carlo uncertainty</span></div><div><b>27,916</b><span>delay minutes saved in one month at one hub</span></div><div><b>&lt; 0.1 s</b><span>solve time per window, 3 solvers agree on 98.6%</span></div></div>
+<h2>The problem</h2>
+<p>In June 2025, 50% of Southwest's arrival delay minutes were knock-on delay from late aircraft, not new problems. The duty manager's main lever is swapping aircraft at the hub, so a late aircraft takes a later flight with more buffer and an aircraft that is ready takes the urgent one. Under time pressure the best swaps are easy to miss, especially when they need 3 or 4 aircraft moved in a cycle.</p>
+<h2>Data</h2>
+<ul><li>121,152 real US flights from the US Department of Transportation (BTS), June 2025, with tail numbers, scheduled and actual times and delay causes.</li><li>809 aircraft, all Boeing 737, so any aircraft can fly any flight. Hub studied: Denver, about 278 departures a day.</li></ul>
+<h2>What I built</h2>
+<ul><li><b>Rotations:</b> every aircraft's day rebuilt flight by flight from tail numbers; minimum turn time estimated from real turns as 31 minutes.</li>
+<li><b>Markov chain:</b> five delay states learned from 95,437 real flight-to-next-flight pairs, split by turn buffer (tight, normal, loose).</li>
+<li><b>MILP recovery model in Pyomo:</b> for every 2-hour departure window at Denver, assign aircraft to the rest of each rotation to minimise knock-on delay, with a cost per swap and a swap limit.</li>
+<li><b>Three solvers:</b> Gurobi, HiGHS and Google OR-Tools (CP-SAT), compared on answer and speed.</li>
+<li><b>Benchmark and stress test:</b> a greedy pairwise-swap heuristic, and a Monte Carlo test where downstream delays are drawn from the real Markov chain.</li>
+<li><b>GenAI briefing:</b> each plan becomes a grounded prompt for Claude (Anthropic API), so the duty manager gets a plain-English briefing, with a fixed template when no API key is set.</li>
+<li><b>Production-style code:</b> a tested Python package (pytest), one command to rerun.</li></ul>
+<h2>Results</h2>
+<figure><img src="../images/fleet_policies.png" alt="Knock-on delay minutes by recovery policy" loading="lazy"><figcaption>217 disrupted departure windows replayed at Denver: no action vs greedy swaps vs MILP.</figcaption></figure>
+<ul><li>21.5% less knock-on delay: 27,916 minutes in one month at one hub, about 2.9 million euros at EUROCONTROL's reference cost of 104 euros per minute.</li>
+<li>Under Monte Carlo uncertainty the optimised plans still cut expected knock-on delay by 10%; the real value sits between the two.</li>
+<li>The greedy heuristic captures 96% of the saving. The MILP wins in the hardest windows, where the best answer is a cycle of 3 or 4 aircraft that pairwise swaps cannot find.</li>
+<li>The three solvers agree on 98.6% of windows, each solved in under 0.1 seconds, fast enough for live use.</li></ul>
+<figure><img src="../images/fleet_markov.png" alt="Markov chain transition matrix and recovery curves" loading="lazy"><figcaption>An aircraft 45 to 90 minutes late has only a 51% chance of being on time again within 6 flights. With a tight turn it recovers on the next flight in 0.1% of cases, versus 42% with a loose one.</figcaption></figure>
+<h2>What I would do next</h2>
+<ul><li>Add crew legality, maintenance and passenger connections as constraints in the same MILP.</li><li>Link windows over the day so a swap in the morning is valued for the evening too.</li></ul>
+<div class="tags"><span>Python</span><span>Pyomo</span><span>Gurobi</span><span>HiGHS</span><span>OR-Tools</span><span>Markov chains</span><span>Monte Carlo</span><span>Claude API</span><span>pytest</span></div>
+<div class="cta"><a class="main" href="https://github.com/salthekal/fleet-recovery-schedule-reliability" target="_blank" rel="noopener">See the code on GitHub</a><a href="/cv.pdf" download>Download my CV</a><a href="mailto:salmanwalead@gmail.com">Email me</a></div>
+</main>
+<footer>&copy; 2026 Salman Aboud &middot; <a href="/">salmanaboud.com</a></footer>
+<script>(function(){const b=document.getElementById('themeBtn');let c='dark';try{c=localStorage.getItem('theme')||'dark'}catch(e){}b.innerHTML=c==='light'?'&#9790;':'&#9788;';b.onclick=()=>{c=c==='light'?'dark':'light';if(c==='light')document.documentElement.dataset.theme='light';else delete document.documentElement.dataset.theme;b.innerHTML=c==='light'?'&#9790;':'&#9788;';try{localStorage.setItem('theme',c)}catch(e){}}})();</script>
+</body></html>

@@ -3,8 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Salman Aboud | Data, AI and Logistics Operations</title>
-<meta name="description" content="Salman (Sal) Aboud: Data and AI builder, logistics operations lead, MSc Physics. Co-founder of Talos for Data and AI Solutions.">
+<title>Salman Aboud | Operations Research, Data and AI for Logistics</title>
+<meta name="description" content="Physicist turned data and operations lead. I build optimisation models, forecasts and AI tools that logistics teams use every day.">
+<meta name="theme-color" content="#0E1528">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://salmanaboud.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://salmanaboud.com/">
+<meta property="og:title" content="Salman Aboud | Operations Research, Data and AI for Logistics">
+<meta property="og:description" content="Physicist turned data and operations lead. I build optimisation models, forecasts and AI tools that logistics teams use every day.">
+<meta property="og:image" content="https://salmanaboud.com/images/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salman Aboud | Operations Research, Data and AI for Logistics">
+<meta name="twitter:description" content="Physicist turned data and operations lead. I build optimisation models, forecasts and AI tools that logistics teams use every day.">
+<meta name="twitter:image" content="https://salmanaboud.com/images/og.png">
+<script data-goatcounter="https://salmanaboud.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -278,6 +295,23 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
 .quote small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
 .reveal{opacity:0;transform:translateY(16px);transition:.6s}
 .reveal.in{opacity:1;transform:none}
+
+/* project images, badges, case-study links */
+.proj .pimg{display:block;width:100%;height:150px;object-fit:contain;background:#fff;border-radius:8px;margin:10px 0 6px;border:1px solid var(--line)}
+.proj .newb{display:inline-block;align-self:flex-start;margin-left:8px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;color:#0E1528;background:var(--emerald);border-radius:5px;padding:1px 6px;vertical-align:middle}
+.proj .more + .more{margin-left:14px}
+/* theme toggle */
+.themebtn{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:15px;margin-left:8px}
+html[data-theme=light]{--navy:#F6F8FB;--navy2:#EEF2F7;--card:#FFFFFF;--line:#D9DFEA;--tint:#E6F6F0;--text:#111827;--muted:#4B5563}
+html[data-theme=light] nav{background:rgba(246,248,251,.9)}
+html[data-theme=light] .job ul,html[data-theme=light] .proj p,html[data-theme=light] .hero p,html[data-theme=light] .about-text,html[data-theme=light] .chip,html[data-theme=light] .psr{color:#374151}
+html[data-theme=light] .result,html[data-theme=light] .sumbtn{color:#065F46;border-color:#A7E3CF}
+html[data-theme=light] .sbox.live{border-color:#A7E3CF}
+html[data-theme=light] .tool{color:#1F2937}
+html[data-theme=light] .tool img.mono-ic{filter:none}
+html[data-theme=light] #bg{opacity:.25}
+.term-in{min-width:0}.term-in input{min-width:0;width:100%}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}#bg{display:none}}
 </style>
 </head>
 <body>
@@ -291,6 +325,7 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
       <a href="#projects">Projects</a><a href="#game">Game</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
     </div>
     <a href="cv.pdf" class="btn primary cv" download>Download CV</a>
+    <button class="themebtn" id="themeBtn" aria-label="Switch light or dark theme">&#9788;</button>
     <button class="menu" onclick="document.getElementById('links').classList.toggle('open')" aria-label="Menu">&#9776;</button>
   </div>
 </nav>
@@ -298,7 +333,7 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
 <header class="wrap" id="top">
   <div class="status">
     <div class="sbox live"><small>Status</small><b><span class="dot"></span>Open to work</b></div>
-    <div class="sbox"><small>Work permit</small><b>Orientation year, no permit needed</b></div>
+    <div class="sbox"><small>Work permit</small><b>Orientation year: no work permit needed in year 1</b></div>
     <div class="sbox"><small>Work mode</small><b>On-site, hybrid or remote</b></div>
     <div class="sbox"><small>Netherlands time</small><b class="mono" id="nlTime">--:--</b></div>
   </div>
@@ -307,14 +342,15 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
   <div class="hero">
     <h1>Salman <em>Aboud</em></h1>
     <div class="role">&gt; <span class="typed" id="typed"></span><span class="caret"></span></div>
-    <p>I approach every problem the way a physicist approaches an experiment: reduce it to first principles, measure it, model it, and test the model against reality. Then I turn it into an AI system people use every day. MSc Physics (CERN / INFN thesis), Data &amp; Operations Lead, co-founder of Talos for Data &amp; AI Solutions.</p>
+    <p>I approach every problem the way a physicist approaches an experiment: reduce it to first principles, measure it, model it, and test the model against reality. Then I turn it into an AI system people use every day. MSc Physics (CERN / INFN thesis), Data &amp; Operations Lead, co-founder of Talos for Data &amp; AI Solutions. I studied and worked in Europe for 3 years, and I am open to roles across the Netherlands and to travelling to clients.</p>
     <div class="cta">
       <a href="#projects" class="btn primary">See my projects</a>
       <a href="#game" class="btn">Play the data game</a>
     </div>
     <div class="socials">
       <a href="https://linkedin.com/in/salman-aboud" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0A66C2"/><rect x="5" y="9.5" width="3" height="9" fill="#fff"/><circle cx="6.5" cy="6.5" r="1.8" fill="#fff"/><path d="M10.5 9.5h2.9v1.3c.5-.9 1.6-1.5 3-1.5 2.4 0 3.1 1.6 3.1 3.9v5.3h-3v-4.8c0-1.1-.3-1.9-1.4-1.9s-1.6.8-1.6 1.9v4.8h-3z" fill="#fff"/></svg><span>salman-aboud</span></a>
-      <a href="https://wa.me/966547706607" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#25D366"/><path d="M8.6 7.2c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.4.7 1 1.4 1.6 1.9.7.6 1.3.9 1.6 1 .3.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .3 0 1-.4 1.5-.4.5-1.3 1-2 1-.8 0-1.8-.2-3.4-1-2-1-3.4-2.9-3.9-3.7-.4-.7-.9-1.8-.9-2.8 0-1.2.6-1.7.9-1.9z" fill="#fff"/></svg><span>+966 54 770 6607</span></a>
+      <a href="tel:+3197010277908" aria-label="Phone"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#10B981"/><path d="M8.2 5.5l1.9-.4 1.2 3.2-1.4 1.1a9 9 0 0 0 4.7 4.7l1.1-1.4 3.2 1.2-.4 1.9c-.2.8-.9 1.3-1.7 1.2C10.9 16.5 7.5 13.1 7 7.2c-.1-.8.4-1.5 1.2-1.7z" fill="#fff"/></svg><span>+31 970 1027 7908</span></a>
+      <a href="https://wa.me/966547706607" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#25D366"/><path d="M8.6 7.2c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.4.7 1 1.4 1.6 1.9.7.6 1.3.9 1.6 1 .3.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .3 0 1-.4 1.5-.4.5-1.3 1-2 1-.8 0-1.8-.2-3.4-1-2-1-3.4-2.9-3.9-3.7-.4-.7-.9-1.8-.9-2.8 0-1.2.6-1.7.9-1.9z" fill="#fff"/></svg><span>WhatsApp +966 54 770 6607</span></a>
       <a href="mailto:salmanwalead@gmail.com" aria-label="Gmail"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="#fff"/><path d="M2 7l10 7 10-7" fill="none" stroke="#EA4335" stroke-width="2.4" stroke-linejoin="round"/><path d="M2 7v12h3.5V9.5M22 7v12h-3.5V9.5" fill="#4285F4"/></svg><span>salmanwalead@gmail.com</span></a>
       <a href="https://github.com/salthekal" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="#fff"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>salthekal</span></a>
     </div>
@@ -397,9 +433,9 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
     <div class="group spot"><h3>2. Store &amp; model</h3><p>Clean, reliable tables</p>
       <div class="chips" data-tools="Snowflake,PostgreSQL,KNIME,Dataiku,Docker,Linux"></div></div>
     <div class="group spot"><h3>3. AI &amp; analysis</h3><p>Models, agents and statistics</p>
-      <div class="chips" data-tools="OpenAI,Anthropic,Hugging Face,PyTorch,scikit-learn,pandas,NumPy,Jupyter"></div></div>
+      <div class="chips" data-tools="OpenAI,Anthropic,Hugging Face,PyTorch,scikit-learn,pandas,NumPy,Jupyter,Gurobi,Pyomo,OR-Tools,HiGHS"></div></div>
     <div class="group spot"><h3>4. Show &amp; decide</h3><p>Dashboards people actually use</p>
-      <div class="chips" data-tools="Tableau,Power BI,Salesforce,Copilot"></div></div>
+      <div class="chips" data-tools="Tableau,Power BI,Looker Studio,Streamlit,Salesforce,Copilot"></div></div>
     <div class="group spot"><h3>5. Business systems</h3><p>Where operations live</p>
       <div class="chips" data-tools="SAP,Microsoft Dynamics,Odoo,Oracle,HubSpot,Zoho"></div></div>
     <div class="group spot"><h3>6. Science &amp; cloud</h3><p>From CERN simulations to cloud builds</p>
@@ -446,12 +482,36 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
     <button data-f="sci">Physics</button>
   </div>
   <div class="projects" id="plist">
+    <article class="proj spot" data-c="ops data ai">
+      <span class="tag">OPERATIONS RESEARCH &middot; AVIATION</span>
+      <h3>Airline schedule recovery: Markov chains and MILP <span class="newb">NEW</span></h3>
+      <img class="pimg" src="images/fleet_policies.png" alt="Knock-on delay minutes by recovery policy at Denver, June 2025" loading="lazy">
+      <div class="psr"><p><b>Problem</b>Half of all delay minutes come from late aircraft passing delay to their next flights, and duty managers swap aircraft by hand.</p><p><b>Solution</b>A Markov chain of delay propagation from 95,437 real flight pairs and a MILP tail-swap model (Pyomo with Gurobi, HiGHS and OR-Tools) on 121,152 real US flights, with a GenAI briefing for the duty manager.</p></div>
+      <div class="result">21.5% less knock-on delay: 27,916 minutes in one month at one hub &middot; 10% under Monte Carlo uncertainty</div>
+      <a class="more" href="work/fleet-recovery.html">Read the case study &rarr;</a><a class="more" href="https://github.com/salthekal/fleet-recovery-schedule-reliability" target="_blank" rel="noopener">GitHub &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="ops data eu">
+      <span class="tag">OPTIMISATION &middot; NETHERLANDS</span>
+      <h3>Same-day delivery hubs for Amsterdam <span class="newb">NEW</span></h3>
+      <img class="pimg" src="images/amsterdam_hubs.png" alt="Map of 4 optimised same-day delivery hubs in Amsterdam" loading="lazy">
+      <div class="psr"><p><b>Problem</b>Where should a same-day courier service put its first hubs so the most likely senders are within a 10-minute bike ride?</p><p><b>Solution</b>Scored 23,486 real businesses, smoothed demand on H3 hexagons with empirical Bayes and solved a maximum-coverage MILP (SciPy HiGHS), tested with 200 bootstrap runs.</p></div>
+      <div class="result">4 hubs reach 70.5% of expected senders vs 44.0% for the densest areas and 48.0% for distance circles</div>
+      <a class="more" href="work/amsterdam-hubs.html">Read the case study &rarr;</a><a class="more" href="https://github.com/salthekal/amsterdam-same-day-sender-map" target="_blank" rel="noopener">GitHub &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="ai data">
+      <span class="tag">AI AGENT &middot; CRM</span>
+      <h3>Partner Growth Engine <span class="newb">NEW</span></h3>
+      <img class="pimg" src="images/pge_risk.png" alt="Churn risk model lift by contact budget" loading="lazy">
+      <div class="psr"><p><b>Problem</b>Which partner needs help today, what should we suggest, and when should a person take over?</p><p><b>Solution</b>Churn risk model backtested on 33,052 real seller-months, a next-best-action playbook, 4 CRM journeys and a Claude agent that explains each action from approved facts only.</p></div>
+      <div class="result">At a 20% contact budget it finds 84 of 157 future churners (ROC-AUC 0.80)</div>
+      <a class="more" href="https://github.com/salthekal/partner-growth-engine" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+    </article>
     <article class="proj spot" data-c="ops data">
       <span class="tag">LOGISTICS &middot; DATA</span>
       <h3>3PLink: delivery operations platform</h3>
       <div class="psr"><p><b>Problem</b>Courier pay and orders from many delivery apps tracked by hand in spreadsheets.</p><p><b>Solution</b>One platform that pulls the data together, tracks courier finances and flags debts early.</p></div>
       <div class="result">Up to 40% less time on data entry and manual work</div>
-      <a class="more" href="https://github.com/salthekal/3PLink" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      <a class="more" href="work/3plink.html">Read the case study &rarr;</a><a class="more" href="https://github.com/salthekal/3PLink" target="_blank" rel="noopener">GitHub &rarr;</a>
     </article>
     <article class="proj spot" data-c="ai ops">
       <span class="tag">AI &middot; FINANCE</span>
@@ -530,6 +590,7 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
     <article class="proj spot" data-c="data ops eu">
       <span class="tag">PLANNING &middot; REAL SALES DATA</span>
       <h3>Demand planning report</h3>
+      <img class="pimg" src="images/demand_app.png" alt="Demand planning report app screenshot" loading="lazy">
       <div class="psr"><p><b>Problem</b>A planning team needs to know which forecasts are wrong and which products need attention.</p><p><b>Solution</b>Streamlit app on 1.07 million real invoice lines with a SQL database, tests and a runbook.</p></div>
       <div class="result">Cleaning cancelled orders cut A-item bias from +9.2% to +2.6%</div>
       <a class="more" href="https://github.com/salthekal/demand-planning-report" target="_blank" rel="noopener">View on GitHub &rarr;</a>
@@ -537,9 +598,18 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
     <article class="proj spot" data-c="data ops eu">
       <span class="tag">WAREHOUSE &middot; REAL DATA</span>
       <h3>Stock loss root-cause analysis</h3>
+      <img class="pimg" src="images/stock_cause.png" alt="Stock write-downs by root cause" loading="lazy">
       <div class="psr"><p><b>Problem</b>The system never matches the shelf at month end, and nobody owns the losses.</p><p><b>Solution</b>Classified 6,055 real stock adjustments by cause and owner, and showed where to count.</p></div>
       <div class="result">81% of write-downs had no reason; 45% of "lost" units came back</div>
       <a class="more" href="https://github.com/salthekal/stock-reconciliation-root-cause" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+    </article>
+    <article class="proj spot" data-c="data ops">
+      <span class="tag">FORECASTING &middot; INVENTORY</span>
+      <h3>Warranty failure forecast and replacement stock</h3>
+      <img class="pimg" src="images/warranty.png" alt="Failure rate and replacement stock by model" loading="lazy">
+      <div class="psr"><p><b>Problem</b>How many units will fail next quarter, for which models, and how much replacement stock to hold?</p><p><b>Solution</b>Backtested 4 failure-rate methods on real Backblaze data (about 350,000 devices, 31 models) with per-model Poisson safety stock and an early-warning watch list.</p></div>
+      <div class="result">Per-model rates cut forecast error from 53% to 31%; early warning caught 5 models (27% of failures) a quarter ahead</div>
+      <a class="more" href="https://github.com/salthekal/warranty-failure-forecast" target="_blank" rel="noopener">View on GitHub &rarr;</a>
     </article>
     <article class="proj spot" data-c="data ops eu">
       <span class="tag">CUSTOMS &middot; EUROSTAT DATA</span>
@@ -547,13 +617,6 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
       <div class="psr"><p><b>Problem</b>When is air freight worth it, and how much cash does import VAT lock up?</p><p><b>Solution</b>Real Eurostat import data with current freight rates, duty scenarios and Article 23 VAT.</p></div>
       <div class="result">About EUR 28.7M a year paid extra for air; EUR 125M VAT tied up at peak</div>
       <a class="more" href="https://github.com/salthekal/eu-inbound-landed-cost" target="_blank" rel="noopener">View on GitHub &rarr;</a>
-    </article>
-    <article class="proj spot" data-c="ops data eu">
-      <span class="tag">TRANSPORT PLANNING &middot; OR-TOOLS</span>
-      <h3>European freight network planner</h3>
-      <div class="psr"><p><b>Problem</b>Trucks leave half empty and part loads cost too much per pallet across 9 countries.</p><p><b>Solution</b>Chose shipping days, full truck vs part load, road-rail and milk runs for every lane.</p></div>
-      <div class="result">Model result: total cost down 35%, truck fill 40% to 60%, CO2e down 43%</div>
-      <a class="more" href="https://github.com/salthekal/eu-freight-network-planner" target="_blank" rel="noopener">View on GitHub &rarr;</a>
     </article>
     <article class="proj spot" data-c="data ai">
       <span class="tag">MARKETING &middot; UPLIFT MODELS</span>
@@ -568,13 +631,6 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
       <div class="psr"><p><b>Problem</b>What keeps marketplace partners growing, and who needs which action?</p><p><b>Solution</b>Growth, drop-off and rating drivers on 99,000 real orders, plus AI reading of complaints.</p></div>
       <div class="result">Late orders: 60.9% bad reviews vs 8.7% on time</div>
       <a class="more" href="https://github.com/salthekal/partner-growth-analytics" target="_blank" rel="noopener">View on GitHub &rarr;</a>
-    </article>
-    <article class="proj spot" data-c="data eu">
-      <span class="tag">GEOSPATIAL &middot; OPEN DATA</span>
-      <h3>Amsterdam same-day sender map</h3>
-      <div class="psr"><p><b>Problem</b>Where should a same-day delivery service look for its first business customers?</p><p><b>Solution</b>Scored every open business in Amsterdam from Overture Maps and ranked 500 m squares and districts.</p></div>
-      <div class="result">A ranked map plus a 4-week outreach test plan</div>
-      <a class="more" href="https://github.com/salthekal/amsterdam-same-day-sender-map" target="_blank" rel="noopener">View on GitHub &rarr;</a>
     </article>
     <article class="proj spot" data-c="ai eu">
       <span class="tag">AI &middot; TRADE COMPLIANCE</span>
@@ -634,12 +690,14 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
   <div class="timeline">
     <div class="job"><div class="when">2026 to present</div><h3>Co-founder &amp; CEO</h3><div class="org">Talos for Data &amp; AI Solutions &middot; Jeddah, Saudi Arabia</div>
       <ul><li>Designed and built every Talos product, including Talos Debt Collection and an AI cost estimation system.</li><li>Run the full cycle: find clients, scope the problem, build, launch and support.</li></ul></div>
-    <div class="job"><div class="when">Mar 2023 to present</div><h3>Data &amp; Operations Lead</h3><div class="org">Future Link for Logistics &middot; 6 Saudi cities</div>
+    <div class="job"><div class="when">Mar 2023 to present (part-time until Apr 2024)</div><h3>Data &amp; Operations Lead</h3><div class="org">Future Link for Logistics &middot; 6 Saudi cities</div>
       <ul><li>Grew monthly orders from about 10,000 to 80,000 and active couriers from 150 to almost 300 in 2 years.</li><li>Built 3PLink, cutting manual data work by up to 40%; revenue up almost 15% year over year.</li><li>Run settlements across Keeta, HungerStation, Jahez, ToYou, Mrsool and more.</li></ul></div>
-    <div class="job"><div class="when">Jun 2022 to Jan 2023</div><h3>AI Researcher (freelance, remote)</h3><div class="org">Upwork &middot; Australian client</div>
-      <ul><li>Built and deployed an AI grading workflow, validated against human-graded results.</li></ul></div>
     <div class="job"><div class="when">Oct 2022 to Apr 2024</div><h3>MSc Thesis Researcher</h3><div class="org">University of Padova, INFN Padova &amp; CERN CLEAR</div>
       <ul><li>Built the Geant4 simulation and digitised the full detector readout; reached about 65 &micro;m resolution against a 0.1 mm requirement.</li><li>Beam tests at CERN: 17.9 &micro;m measured vs 18.8 &micro;m reference camera, confirming the simulation.</li></ul></div>
+    <div class="job"><div class="when">Jun 2022 to Jan 2023</div><h3>AI Researcher (freelance, remote)</h3><div class="org">Upwork &middot; Australian client</div>
+      <ul><li>Built and deployed an AI grading workflow, validated against human-graded results.</li></ul></div>
+    <div class="job"><div class="when">Mar 2022 to Jan 2023 (part-time)</div><h3>Operations Data Analyst</h3><div class="org"><a href="https://barcodeitalia.it/en/" target="_blank" rel="noopener">Barcode Italia</a> &middot; Veneto, Italy &middot; inventory counting for 65 retail and warehouse clients, including Lidl, Aldi and Coop</div>
+      <ul><li>Reconciled Datalogic scanner counts against client system stock with SQL and Python, finding shrinkage, missing and extra items per store; over 3 million items counted.</li><li>Ran data quality checks (duplicate scans, impossible quantities, recount flags) and delivered final files in each client's ERP import format.</li><li>Tracked count KPIs (items per hour, accuracy, cost per count) in Power BI, Tableau and Looker Studio dashboards for managers.</li></ul></div>
     <div class="job"><div class="when">Sep 2021 to Nov 2021</div><h3>Research Intern</h3><div class="org">University of Padova at CNR-IFN &middot; Italy</div>
       <ul><li>Entangled photon source experiments with Python data analysis.</li></ul></div>
     <div class="job"><div class="when">Oct 2019 to Aug 2020</div><h3>Research Assistant</h3><div class="org">Islamic University of Madinah</div>
@@ -677,6 +735,7 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
       <a href="mailto:salmanwalead@gmail.com"><small>email</small>salmanwalead@gmail.com</a>
       <a href="https://linkedin.com/in/salman-aboud" target="_blank" rel="noopener"><small>linkedin</small>in/salman-aboud</a>
       <a href="https://github.com/salthekal" target="_blank" rel="noopener"><small>github</small>salthekal</a>
+      <a href="tel:+3197010277908"><small>phone</small>+31 970 1027 7908</a>
       <a href="https://wa.me/966547706607" target="_blank" rel="noopener"><small>whatsapp</small>+966 54 770 6607</a>
       <div><small>location</small>Roelofarendsveen, Netherlands &middot; open to relocate</div>
     </div>
@@ -699,9 +758,10 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
     <p class="tl-line">MSc Physics with a CERN / INFN thesis. I lead data and operations for a 300+ courier network, co-founded a Data &amp; AI consultancy, and build AI systems that are measured, tested and used.</p>
     <div class="tl-chips"><span>Open to work</span><span>Full-time</span><span>On-site, hybrid or remote</span><span>Anywhere in the Netherlands</span><span>Orientation year permit</span></div>
     <div class="tl-h">Core skills</div>
-    <div class="tl-tools" data-tl="Python,SQL,Snowflake,PyTorch,scikit-learn,Anthropic,Power BI,SAP,Docker,C++,ROOT"></div>
+    <div class="tl-tools" data-tl="Python,SQL,Gurobi,Pyomo,OR-Tools,Snowflake,PyTorch,scikit-learn,Anthropic,Power BI,SAP"></div>
     <div class="tl-h">Projects</div>
     <div class="tl-list">
+      <a href="work/fleet-recovery.html"><b>Airline schedule recovery: Markov chains and MILP</b><span>Pyomo, Gurobi, OR-Tools on 121,152 real flights</span></a>
       <a href="https://github.com/salthekal/3PLink" target="_blank" rel="noopener"><b>3PLink: operations platform for a 6-city fleet</b><span>React, TypeScript, PostgreSQL and Anthropic API</span></a>
       <a href="https://github.com/salthekal/hungerstation-wastage-reduction" target="_blank" rel="noopener"><b>Failed-order reduction model</b><span>Python, gradient boosting and a lever simulator</span></a>
       <a href="https://github.com/salthekal/luxe-digit" target="_blank" rel="noopener"><b>Machine learning for CERN detector data</b><span>PyTorch, Geant4, ROOT and Docker</span></a>
@@ -844,6 +904,9 @@ document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', (
   });
 })();
 
+/* theme toggle */
+(function(){const b=document.getElementById('themeBtn');if(!b)return;const set=t=>{if(t==='light')document.documentElement.dataset.theme='light';else delete document.documentElement.dataset.theme;b.innerHTML=t==='light'?'&#9790;':'&#9788;';try{localStorage.setItem('theme',t)}catch(e){}};let cur='dark';try{cur=localStorage.getItem('theme')||'dark'}catch(e){}b.innerHTML=cur==='light'?'&#9790;':'&#9788;';b.addEventListener('click',()=>{cur=cur==='light'?'dark':'light';set(cur)})})();
+
 /* terminal */
 (function(){
   const out = document.getElementById('out'), cmd = document.getElementById('cmd');
@@ -852,10 +915,10 @@ document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', (
     whoami: 'Salman (Sal) Aboud: physicist by training, data and AI builder by practice, always learning.',
     about: 'I turn messy operations into clean data and working AI systems.\nCo-founder of Talos for Data & AI Solutions. Data & Operations Lead at Future Link for Logistics.',
     skills: 'Python, SQL, Snowflake, Dataiku, KNIME, LLMs and RAG, PyTorch, Tableau, Power BI,\nSAP, Microsoft Dynamics, Odoo, Salesforce, Power Automate, Geant4, ROOT',
-    projects: 'Full list with GitHub links in the Projects section.\n1. 3PLink operations platform (up to 40% less manual work)\n2. Talos Debt Collection (70 to 80% of debts recovered)\n3. Fleet scaling: 10k to 80k orders a month\n4. AI cost estimation system\n5. Sapphire detector simulation for CERN / DESY',
-    experience: '2026 to now   Co-founder & CEO, Talos\n2023 to now   Data & Operations Lead, Future Link\n2022 to 2023  AI Researcher, Upwork (freelance)\n2019 to 2021  Research roles: KAUST, Madinah, CNR-IFN',
+    projects: 'Full list with GitHub links in the Projects section.\n0. Airline schedule recovery: Markov chains + MILP (21.5% less knock-on delay)\n1. 3PLink operations platform (up to 40% less manual work)\n2. Talos Debt Collection (70 to 80% of debts recovered)\n3. Fleet scaling: 10k to 80k orders a month\n4. AI cost estimation system\n5. Sapphire detector simulation for CERN / DESY',
+    experience: '2026 to now   Co-founder & CEO, Talos\n2023 to now   Data & Operations Lead, Future Link\n2022 to 2024  MSc thesis researcher, INFN Padova & CERN CLEAR\n2022 to 2023  Operations Data Analyst, Barcode Italia (part-time)\n2022 to 2023  AI Researcher, Upwork (freelance)\n2019 to 2021  Research roles: KAUST, Madinah, CNR-IFN',
     education: 'MSc Physics, University of Padova (104/110)\nBSc Physics, Islamic University of Madinah (1st, 4.9/5.0)',
-    contact: 'salmanwalead@gmail.com  |  WhatsApp +966 54 770 6607\nlinkedin.com/in/salman-aboud  |  github.com/salthekal',
+    contact: 'salmanwalead@gmail.com  |  +31 970 1027 7908  |  WhatsApp +966 54 770 6607\nlinkedin.com/in/salman-aboud  |  github.com/salthekal',
     cv: 'Downloading CV...',
     game: 'Scrolling to the data game...'
   };
@@ -914,7 +977,7 @@ document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', (
     'SAP':[null,'sap'],'Microsoft Dynamics':[null,'dynamics365'],'Odoo':[null,'odoo'],'Oracle':['oracle'],
     'HubSpot':[null,'hubspot'],'Zoho':[null,'zoho'],'C++':['cplusplus'],'MATLAB':['matlab'],'ROOT':[null,'root'],
     'Geant4':[null,null],'LaTeX':['latex',null,1],'Azure':['azure'],'AWS':['amazonwebservices',null,1],'Google Cloud':['googlecloud'],
-    'GitHub':['github',null,1],'React':['react'],'TypeScript':['typescript'],'Streamlit':['streamlit'],'DuckDB':[null,'duckdb'],'Claude Code':[null,'claude']
+    'GitHub':['github',null,1],'Gurobi':[null,null],'Pyomo':[null,null],'OR-Tools':[null,'google'],'HiGHS':[null,null],'Looker Studio':[null,'looker'],'React':['react'],'TypeScript':['typescript'],'Streamlit':['streamlit'],'DuckDB':[null,'duckdb'],'Claude Code':[null,'claude']
   };
   const D='https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/', S='https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/';
   function tool(name){
