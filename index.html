@@ -197,6 +197,7 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
 .sbox.live{border-color:#1d4d43;background:var(--tint)}
 .sbox::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(16,185,129,.08) 50%,transparent 70%);transform:translateX(-100%);animation:shine 5s infinite}
 .sbox:nth-child(2)::after{animation-delay:1.2s}.sbox:nth-child(3)::after{animation-delay:2.4s}.sbox:nth-child(4)::after{animation-delay:3.6s}
+.sbox b{line-height:1.35}a.sbox{color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}a.sbox:hover{border-color:var(--emerald);transform:translateY(-2px)}a.sbox b{color:var(--emerald)}
 @keyframes shine{40%,100%{transform:translateX(100%)}}
 .sumbtn{margin-top:12px;background:none;border:1px solid var(--line);color:var(--emerald);border-radius:8px;padding:6px 12px;font-family:'IBM Plex Mono',monospace;font-size:12px;cursor:pointer}
 @media(max-width:760px){.status{grid-template-columns:1fr 1fr}}
@@ -332,10 +333,10 @@ html[data-theme=light] #bg{opacity:.25}
 
 <header class="wrap" id="top">
   <div class="status">
-    <div class="sbox live"><small>Status</small><b><span class="dot"></span>Open to work</b></div>
-    <div class="sbox"><small>Work permit</small><b>Orientation year: no work permit needed in year 1</b></div>
-    <div class="sbox"><small>Work mode</small><b>On-site, hybrid or remote</b></div>
-    <div class="sbox"><small>Netherlands time</small><b class="mono" id="nlTime">--:--</b></div>
+    <div class="sbox live"><small>Open to work</small><b><span class="dot"></span>Netherlands, from early 2027</b></div>
+    <div class="sbox"><small>Right to work</small><b>No work permit needed in year 1 (orientation year)</b></div>
+    <div class="sbox"><small>Experience</small><b>3+ years in data and operations: 3PL across 6 cities, retail stock in Italy</b></div>
+    <a class="sbox slink" href="work/fleet-recovery.html"><small>Latest case study</small><b>21.5% less delay on 121,152 real flights &rarr;</b></a>
   </div>
   <button class="sumbtn" id="tlOpen">&#9889; The 30-second version</button>
 
@@ -956,13 +957,6 @@ document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', (
     else if(i>0){i--;setTimeout(tick,35)}
     else{del=false;w=(w+1)%words.length;setTimeout(tick,300)}
   })();
-})();
-
-/* Netherlands clock */
-(function(){
-  const el=document.getElementById('nlTime');
-  const f=()=>{try{el.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/Amsterdam',hour:'2-digit',minute:'2-digit',second:'2-digit'})}catch(e){el.textContent=''}};
-  f();setInterval(f,1000);
 })();
 
 /* tool icons: devicon first, then simple-icons, then initials */
