@@ -345,6 +345,33 @@ html[data-theme=light] .sfocus{color:#065F46}
 .rrow .tool .ic{width:34px;height:34px;flex:0 0 34px;margin:5px;background:var(--emerald)}
 .rrow .tool .ini{border-radius:12px;background:var(--tint);border:1px solid #1d4d43;font-size:14px}
 .tl-tools .tool .ic{width:18px;height:18px}
+
+/* scroll-scrubbed hero */
+.scrub{position:relative;height:260vh;margin-top:-60px}
+.sc-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#05080F}
+#scv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,8,15,.82) 0%,rgba(5,8,15,.45) 45%,rgba(5,8,15,0) 75%),linear-gradient(0deg,var(--navy) 0%,rgba(14,21,40,0) 28%)}
+.sc-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+.sc-kick{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#A7F3D0;background:rgba(15,46,42,.7);border:1px solid #1d4d43;border-radius:20px;padding:6px 14px;backdrop-filter:blur(6px)}
+.sc-in{text-align:left;align-items:flex-start}
+.scrub h1.name{font-size:clamp(46px,9vw,98px);line-height:1;letter-spacing:-.035em;font-weight:700;margin-top:18px;text-shadow:0 0 40px rgba(5,8,15,.6)}
+.scrub .role{margin:12px 0 10px}
+.sc-sub{font-size:19px;color:#DDE3EE;max-width:520px}
+.sc-caps{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
+.cap{display:flex;gap:10px;align-items:flex-start;width:230px;padding:12px 14px;border-radius:12px;border:1px solid rgba(152,160,181,.18);background:rgba(10,16,30,.55);backdrop-filter:blur(6px);opacity:.38;transform:translateY(6px);transition:opacity .45s,transform .45s,border-color .45s}
+.cap.on{opacity:1;transform:none;border-color:rgba(16,185,129,.55)}
+.cap i{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--emerald);padding-top:2px}
+.cap span{font-size:13px;color:#B8C0D2;line-height:1.35}
+.cap b{display:block;color:#fff;font-size:15px;margin-bottom:2px}
+.sc-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#98A0B5;display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .3s}
+.sc-cue i{width:1px;height:26px;background:linear-gradient(#10B981,transparent);animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#top .status{margin-top:8px}
+@media(max-width:700px){.scrub{height:230vh}.sc-kick{font-size:11px;border-radius:12px}.sc-sub{font-size:16px}.cap{width:auto;flex:1 1 100%;padding:9px 12px}.sc-caps{gap:6px;margin-top:22px}.cap span{font-size:12px}.cap b{font-size:14px}
+ .shade{background:linear-gradient(0deg,var(--navy) 0%,rgba(5,8,15,.55) 45%,rgba(5,8,15,.35) 100%)}}
+html[data-theme=light] .scrub .name .dec{background-image:linear-gradient(92deg,#F3F5FA 0%,#D1FAE5 40%,#34D399 75%,#10B981 100%)}
+html[data-theme=light] .scrub .role{color:#C9CFDD}
+@media (prefers-reduced-motion: reduce){.scrub{height:100vh}.sc-cue{display:none}.cap{opacity:1;transform:none}}
 /* theme toggle */
 .themebtn{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:15px;margin-left:8px}
 html[data-theme=light]{--navy:#F6F8FB;--navy2:#EEF2F7;--card:#FFFFFF;--line:#D9DFEA;--tint:#E6F6F0;--text:#111827;--muted:#4B5563}
@@ -375,6 +402,24 @@ html[data-theme=light] #bg{opacity:.25}
   </div>
 </nav>
 
+<div class="scrub" id="scrub">
+  <div class="sc-stage">
+    <canvas id="scv" aria-hidden="true"></canvas><div class="shade"></div>
+    <div class="wrap sc-in">
+      <div class="sc-kick"><span class="dot"></span>Open to work &middot; Netherlands, from early 2027 &middot; no work permit needed in year 1</div>
+      <h1 class="name" aria-label="Salman Aboud"><span class="dec" aria-hidden="true">Salman Aboud</span></h1>
+      <div class="role">&gt; <span class="typed" id="typed"></span><span class="caret"></span></div>
+      <p class="sc-sub">From particle tracks at CERN to delivery networks across 6 cities.</p>
+      <div class="sc-caps" aria-hidden="true">
+        <div class="cap on"><i>01</i><span><b>Collision</b>Detector physics at CERN</span></div>
+        <div class="cap"><i>02</i><span><b>Tracks</b>Raw signals become clean data</span></div>
+        <div class="cap"><i>03</i><span><b>Network</b>6 cities, 300+ couriers, 80k orders a month</span></div>
+      </div>
+    </div>
+    <div class="sc-cue" aria-hidden="true">scroll<i></i></div>
+  </div>
+</div>
+
 <header class="wrap" id="top">
   <div class="status">
     <div class="sbox live"><small>Open to work</small><b><span class="dot"></span>Netherlands, from early 2027</b><span class="sfocus">Data science &middot; Operations research &middot; Supply chain analytics</span></div>
@@ -385,8 +430,6 @@ html[data-theme=light] #bg{opacity:.25}
   <button class="sumbtn" id="tlOpen">&#9889; The 30-second version</button>
 
   <div class="hero">
-    <h1 class="name" aria-label="Salman Aboud"><span class="dec" aria-hidden="true">Salman Aboud</span></h1>
-    <div class="role">&gt; <span class="typed" id="typed"></span><span class="caret"></span></div>
     <p>I approach every problem the way a physicist approaches an experiment: reduce it to first principles, measure it, model it, and test the model against reality. Then I turn it into an AI system people use every day. MSc Physics (CERN / INFN thesis), Data &amp; Operations Lead, co-founder of Talos for Data &amp; AI Solutions. I studied and worked in Europe for 3 years, and I am open to roles across the Netherlands and to travelling to clients.</p>
     <div class="cta">
       <a href="#projects" class="btn primary">See my projects</a>
@@ -1008,6 +1051,30 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   });
 })();
 
+
+
+/* scroll-scrubbed hero frames */
+(function(){
+  const sc=document.getElementById('scrub'),cv=document.getElementById('scv');if(!sc||!cv)return;
+  const x=cv.getContext('2d'),caps=[...sc.querySelectorAll('.cap')],cue=sc.querySelector('.sc-cue');
+  const small=matchMedia('(max-width:700px)').matches,N=small?64:97,dir=small?'hero/m/':'hero/d/';
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const imgs=new Array(N);let cur=-1,want=0,dpr=Math.min(devicePixelRatio||1,1.5);
+  const src=i=>dir+String(i+1).padStart(3,'0')+'.webp';
+  function size(){const r=cv.getBoundingClientRect();cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);cur=-1;draw()}
+  function pick(i){for(let k=i;k>=0;k--)if(imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth)return k;for(let k=i;k<N;k++)if(imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth)return k;return -1}
+  function draw(){const k=pick(want);if(k<0||k===cur)return;cur=k;const im=imgs[k],W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight)*(small?1:1.2),w=im.naturalWidth*s,h=im.naturalHeight*s,cx=small?W/2:Math.max(W*.64,W-w/2);
+    x.fillStyle='#05080F';x.fillRect(0,0,W,H);x.drawImage(im,cx-w/2,(H-h)/2,w,h)}
+  function load(i){return new Promise(r=>{const im=new Image();im.decoding='async';im.onload=im.onerror=()=>{r();if(Math.abs(i-want)<4){cur=-1;draw()}};im.src=src(i);imgs[i]=im})}
+  function prog(){const r=sc.getBoundingClientRect(),len=sc.offsetHeight-innerHeight;return Math.min(Math.max(-r.top/len,0),1)}
+  let tick=false;
+  function on(){if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const p=prog();want=Math.round(p*(N-1));draw();
+    const c=p<.3?0:p<.58?1:2;caps.forEach((e,i)=>e.classList.toggle('on',i===c));if(cue)cue.style.opacity=p>.05?0:1})}
+  if(RM){want=N-1;caps.forEach(e=>e.classList.add('on'));load(N-1).then(()=>{cur=-1;draw()});addEventListener('resize',size);size();return}
+  size();addEventListener('resize',size);addEventListener('scroll',on,{passive:true});
+  load(0).then(async()=>{on();const order=[];for(let s=8;s>=1;s=s/2|0){for(let i=0;i<N;i+=s)if(!imgs[i])order.push(i);if(s===1)break}
+    for(let i=0;i<order.length;i+=6)await Promise.all(order.slice(i,i+6).map(load))});
+})();
 
 /* projects filter with show more */
 (function(){
