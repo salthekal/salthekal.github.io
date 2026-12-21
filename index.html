@@ -46,8 +46,9 @@ h2{font-size:clamp(26px,4vw,36px);line-height:1.2;margin-bottom:12px}
 /* nav */
 nav{position:sticky;top:0;z-index:50;background:rgba(14,21,40,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
-.logo{font-weight:700;font-size:18px}
-.logo span{color:var(--emerald)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:.01em}
+.mbadge{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#34D399,#0B7D57);color:#0E1528;font-weight:700;font-size:13px;letter-spacing:.04em;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 4px 14px rgba(16,185,129,.25)}
+.lname{white-space:nowrap}
 .links{display:flex;gap:20px;font-size:14px;color:var(--muted)}
 .links a:hover{color:var(--text)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--line);transition:.2s}
@@ -155,9 +156,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .rules code{color:var(--red);font-family:'IBM Plex Mono',monospace}
 
 /* timeline */
-.timeline{margin-top:28px;border-left:2px solid var(--line);padding-left:22px}
+.timeline{margin-top:28px;padding-left:32px;position:relative}
+.timeline::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:var(--line)}
 .job{position:relative;margin-bottom:28px}
-.job::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--navy);border:2px solid var(--emerald)}
+.job::before{content:"";position:absolute;left:-29px;top:5px;width:14px;height:14px;z-index:1;border-radius:50%;background:var(--navy);border:2px solid var(--emerald)}
 .job .when{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--emerald)}
 .job h3{font-size:18px}
 .job .org{color:var(--muted);font-size:14px;margin-bottom:6px}
@@ -222,15 +224,15 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
 .tool .ini{width:20px;height:20px;border-radius:5px;background:var(--tint);color:var(--emerald);font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center}
 .langs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 @media(max-width:760px){.langs{grid-template-columns:1fr}}
-.lang{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:10px;font-size:14px;margin:8px 0}
+.lang{display:grid;grid-template-columns:minmax(64px,96px) minmax(40px,1fr) auto;align-items:center;gap:10px;font-size:14px;margin:8px 0}
 .lang .bar{height:6px;background:var(--navy2);border-radius:6px;overflow:hidden}
 .lang .bar i{display:block;height:100%;width:0;background:var(--emerald);border-radius:6px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.lang span:last-child{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);text-align:right}
+.lang span:last-child{white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);text-align:right}
 .spot{position:relative}
 .spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),rgba(16,185,129,.12),transparent 60%)}
 .spot:hover::before{opacity:1}
 .timeline{position:relative}
-.timeline::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:var(--fill,0%);background:var(--emerald);transition:height .2s}
+.timeline::after{content:"";position:absolute;left:9px;top:0;width:2px;height:var(--fill,0%);background:var(--emerald);transition:height .2s}
 .stat b{min-height:34px}
 
 /* 30-second modal */
@@ -282,11 +284,10 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
 .rrow{display:flex;gap:14px;width:max-content;animation:scroll 45s linear infinite}
 .rrow.rev{animation-direction:reverse;animation-duration:52s}
 .ribbon:hover .rrow{animation-play-state:paused}
-.rrow .tool{font-size:18px;font-weight:600;padding:12px 22px 12px 12px;border-radius:18px;gap:14px;background:linear-gradient(180deg,#152241,#111B35)}
 .rrow .tool img,.rrow .tool .ini{width:44px;height:44px;padding:9px;border-radius:12px;background:#0B1328;border:1px solid var(--line)}
 .rrow .tool .ini{font-size:12px}
 /* principles */
-.princ{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:28px}
+.princ{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:28px}
 .princ div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
 .princ i{font-style:normal;font-family:'IBM Plex Mono',monospace;color:var(--emerald);font-size:13px}
 .princ h3{font-size:17px;margin:6px 0}
@@ -301,6 +302,49 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
 .proj .pimg{display:block;width:100%;height:150px;object-fit:contain;background:#fff;border-radius:8px;margin:10px 0 6px;border:1px solid var(--line)}
 .proj .newb{display:inline-block;align-self:flex-start;margin-left:8px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;color:#0E1528;background:var(--emerald);border-radius:5px;padding:1px 6px;vertical-align:middle}
 .proj .more + .more{margin-left:14px}
+
+/* rich project cards */
+.proj{overflow:hidden;gap:10px}
+.proj:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(16,185,129,.14),0 0 0 1px rgba(16,185,129,.35)}
+.pcov{margin:-20px -20px 4px;height:150px;border-bottom:1px solid var(--line);overflow:hidden;background:#fff}
+.pcov .pimg{width:100%;height:100%;object-fit:contain;margin:0;border:0;border-radius:0;background:#fff;transition:transform .4s}
+.proj:hover .pcov .pimg{transform:scale(1.03)}
+.pcov.gen{background:linear-gradient(135deg,#132447,#0F1A33 60%,#0D2A2A)}
+.pcov.gen svg{width:100%;height:100%;display:block}
+.ptop{display:flex;align-items:center;gap:8px}
+.dico{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--tint);border:1px solid #1d4d43;flex:0 0 26px}
+.dico svg{width:15px;height:15px;stroke:var(--emerald);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big b{font-family:'IBM Plex Mono',monospace;font-size:26px;line-height:1.1;color:var(--emerald);font-weight:600}
+.big span{font-size:13px;color:var(--muted)}
+.ptools{display:flex;flex-wrap:wrap;gap:6px}
+.ptools span{font-family:'IBM Plex Mono',monospace;font-size:11px;padding:3px 8px;border-radius:6px;background:var(--navy2);border:1px solid var(--line);color:#C9CFDD}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.pbtn{font-size:13px;font-weight:600;padding:7px 12px;border-radius:8px;border:1px solid var(--line);color:var(--text);transition:.2s}
+.pbtn:hover{border-color:var(--emerald);color:var(--emerald)}
+.pbtn.main{background:var(--emerald);border-color:var(--emerald);color:#04140F}
+.pbtn.main:hover{background:#34d399;color:#04140F}
+html[data-theme=light] .ptools span{color:#374151}
+html[data-theme=light] .pcov.gen{background:linear-gradient(135deg,#E6F6F0,#EEF2F7)}
+
+/* name, copy buttons, event display, focus line, tool tiles */
+.hero h1.name{font-size:clamp(46px,9vw,98px);line-height:1;letter-spacing:-.035em;font-weight:700}
+.name .dec{background:linear-gradient(92deg,#F3F5FA 0%,#D1FAE5 40%,#34D399 75%,#10B981 100%);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+html[data-theme=light] .name .dec{background-image:linear-gradient(92deg,#0E1528 0%,#14532D 45%,#059669 80%,#10B981 100%)}
+.copybtn{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);background:none;border:1px dashed var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;transition:.2s}
+.copybtn:hover,.copybtn.ok,.copybtn2.ok{color:var(--emerald);border-color:var(--emerald)}
+.copybtn2{background:none;color:var(--text);cursor:pointer;font-family:inherit}
+#evc{display:block;width:100%;height:300px}
+.sfocus{display:block;margin-top:6px;font-size:12.5px;color:#A7F3D0;line-height:1.4}
+html[data-theme=light] .sfocus{color:#065F46}
+.counters b{font-size:22px;color:var(--emerald)}
+.ic{display:inline-block;width:18px;height:18px;flex:0 0 18px;background:var(--emerald);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.tool .ini{width:20px;height:20px;flex:0 0 20px;border-radius:5px;background:var(--tint);color:var(--emerald);font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.rrow .tool{flex-direction:column;justify-content:center;width:116px;height:108px;padding:12px 8px;gap:10px;font-size:12.5px;font-weight:500;text-align:center;border-radius:16px;background:var(--card);line-height:1.2}
+.rrow .tool .ic,.rrow .tool .ini{width:44px;height:44px;flex:0 0 44px;padding:0;border:0;background-color:transparent}
+.rrow .tool .ic{width:34px;height:34px;flex:0 0 34px;margin:5px;background:var(--emerald)}
+.rrow .tool .ini{border-radius:12px;background:var(--tint);border:1px solid #1d4d43;font-size:14px}
+.tl-tools .tool .ic{width:18px;height:18px}
 /* theme toggle */
 .themebtn{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:15px;margin-left:8px}
 html[data-theme=light]{--navy:#F6F8FB;--navy2:#EEF2F7;--card:#FFFFFF;--line:#D9DFEA;--tint:#E6F6F0;--text:#111827;--muted:#4B5563}
@@ -320,7 +364,7 @@ html[data-theme=light] #bg{opacity:.25}
 
 <nav>
   <div class="wrap">
-    <a href="#top" class="logo">sal<span>.</span>aboud</a>
+    <a href="#top" class="logo" aria-label="Sal Aboud, back to top"><span class="mbadge" aria-hidden="true">SA</span><span class="lname">Sal Aboud</span></a>
     <div class="links" id="links">
       <a href="#about">About</a><a href="#stack">Stack</a><a href="#roadmap">Roadmap</a>
       <a href="#projects">Projects</a><a href="#game">Game</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
@@ -333,7 +377,7 @@ html[data-theme=light] #bg{opacity:.25}
 
 <header class="wrap" id="top">
   <div class="status">
-    <div class="sbox live"><small>Open to work</small><b><span class="dot"></span>Netherlands, from early 2027</b></div>
+    <div class="sbox live"><small>Open to work</small><b><span class="dot"></span>Netherlands, from early 2027</b><span class="sfocus">Data science &middot; Operations research &middot; Supply chain analytics</span></div>
     <div class="sbox"><small>Right to work</small><b>No work permit needed in year 1 (orientation year)</b></div>
     <div class="sbox"><small>Experience</small><b>3+ years in data and operations: 3PL across 6 cities, retail stock in Italy</b></div>
     <a class="sbox slink" href="work/fleet-recovery.html"><small>Latest case study</small><b>21.5% less delay on 121,152 real flights &rarr;</b></a>
@@ -341,7 +385,7 @@ html[data-theme=light] #bg{opacity:.25}
   <button class="sumbtn" id="tlOpen">&#9889; The 30-second version</button>
 
   <div class="hero">
-    <h1>Salman <em>Aboud</em></h1>
+    <h1 class="name" aria-label="Salman Aboud"><span class="dec" aria-hidden="true">Salman Aboud</span></h1>
     <div class="role">&gt; <span class="typed" id="typed"></span><span class="caret"></span></div>
     <p>I approach every problem the way a physicist approaches an experiment: reduce it to first principles, measure it, model it, and test the model against reality. Then I turn it into an AI system people use every day. MSc Physics (CERN / INFN thesis), Data &amp; Operations Lead, co-founder of Talos for Data &amp; AI Solutions. I studied and worked in Europe for 3 years, and I am open to roles across the Netherlands and to travelling to clients.</p>
     <div class="cta">
@@ -352,42 +396,19 @@ html[data-theme=light] #bg{opacity:.25}
       <a href="https://linkedin.com/in/salman-aboud" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0A66C2"/><rect x="5" y="9.5" width="3" height="9" fill="#fff"/><circle cx="6.5" cy="6.5" r="1.8" fill="#fff"/><path d="M10.5 9.5h2.9v1.3c.5-.9 1.6-1.5 3-1.5 2.4 0 3.1 1.6 3.1 3.9v5.3h-3v-4.8c0-1.1-.3-1.9-1.4-1.9s-1.6.8-1.6 1.9v4.8h-3z" fill="#fff"/></svg><span>salman-aboud</span></a>
       <a href="tel:+3197010277908" aria-label="Phone"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#10B981"/><path d="M8.2 5.5l1.9-.4 1.2 3.2-1.4 1.1a9 9 0 0 0 4.7 4.7l1.1-1.4 3.2 1.2-.4 1.9c-.2.8-.9 1.3-1.7 1.2C10.9 16.5 7.5 13.1 7 7.2c-.1-.8.4-1.5 1.2-1.7z" fill="#fff"/></svg><span>+31 970 1027 7908</span></a>
       <a href="https://wa.me/966547706607" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#25D366"/><path d="M8.6 7.2c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.4.7 1 1.4 1.6 1.9.7.6 1.3.9 1.6 1 .3.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .3 0 1-.4 1.5-.4.5-1.3 1-2 1-.8 0-1.8-.2-3.4-1-2-1-3.4-2.9-3.9-3.7-.4-.7-.9-1.8-.9-2.8 0-1.2.6-1.7.9-1.9z" fill="#fff"/></svg><span>WhatsApp +966 54 770 6607</span></a>
-      <a href="mailto:salmanwalead@gmail.com" aria-label="Gmail"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="#fff"/><path d="M2 7l10 7 10-7" fill="none" stroke="#EA4335" stroke-width="2.4" stroke-linejoin="round"/><path d="M2 7v12h3.5V9.5M22 7v12h-3.5V9.5" fill="#4285F4"/></svg><span>salmanwalead@gmail.com</span></a>
+      <a href="mailto:salmanwalead@gmail.com" aria-label="Gmail"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="#fff"/><path d="M2 7l10 7 10-7" fill="none" stroke="#EA4335" stroke-width="2.4" stroke-linejoin="round"/><path d="M2 7v12h3.5V9.5M22 7v12h-3.5V9.5" fill="#4285F4"/></svg><span>salmanwalead@gmail.com</span></a><button class="copybtn" type="button" data-copy="salmanwalead@gmail.com" aria-label="Copy email address">Copy email</button>
       <a href="https://github.com/salthekal" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="#fff"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>salthekal</span></a>
     </div>
   </div>
 
-  <div class="pipe reveal">
-    <div class="pipe-head"><span>first_principles.py</span><b class="pstat"><span class="dot"></span><span id="pstatus">running</span></b></div>
-    <div class="map">
-      <svg viewBox="0 0 520 330" id="mapsvg" aria-label="How I turn raw data into decisions">
-        <path id="e1" class="edge" d="M118 50 C170 50 165 165 205 165"/>
-        <path id="e2" class="edge" d="M118 165 L205 165"/>
-        <path id="e3" class="edge" d="M118 280 C170 280 165 165 205 165"/>
-        <path id="e4" class="edge" d="M283 165 C315 165 305 70 335 70"/>
-        <path id="e5" class="edge" d="M283 165 L335 165"/>
-        <path id="e6" class="edge" d="M283 165 C315 165 305 260 335 260"/>
-        <path id="e7" class="edge" d="M423 70 C450 70 438 165 455 165"/>
-        <path id="e8" class="edge" d="M423 165 L455 165"/>
-        <path id="e9" class="edge" d="M423 260 C450 260 438 165 455 165"/>
-        <g id="pk"></g>
-        <g class="node" data-k="ops"><rect x="10" y="28" width="108" height="44" rx="10"/><text x="64" y="55">Operations</text></g>
-        <g class="node" data-k="sig"><rect x="10" y="143" width="108" height="44" rx="10"/><text x="64" y="170">Signals</text></g>
-        <g class="node" data-k="open"><rect x="10" y="258" width="108" height="44" rx="10"/><text x="64" y="285">Open data</text></g>
-        <g class="node" data-k="meas"><rect x="205" y="137" width="78" height="56" rx="10"/><text class="t" x="244" y="162">Measure</text><text x="244" y="180" style="font-size:10px">clean &#183; test</text></g>
-        <g class="node" data-k="model"><rect x="335" y="45" width="88" height="50" rx="10"/><text class="t" x="379" y="75">Model</text></g>
-        <g class="node" data-k="learn"><rect x="335" y="140" width="88" height="50" rx="10"/><text class="t" x="379" y="170">Learn</text></g>
-        <g class="node" data-k="val"><rect x="335" y="235" width="88" height="50" rx="10"/><text class="t" x="379" y="265">Validate</text></g>
-        <g class="node" data-k="dec"><rect x="455" y="118" width="58" height="94" rx="10"/><text x="484" y="137" style="font-size:9px">Decide</text>
-          <rect class="bar" x="465" y="160" width="9" height="42" rx="2" style="fill:#10B981;stroke:none"/><rect class="bar" x="479" y="172" width="9" height="30" rx="2" style="fill:#34D399;stroke:none;animation-delay:.4s"/><rect class="bar" x="493" y="150" width="9" height="52" rx="2" style="fill:#6EE7B7;stroke:none;animation-delay:.8s"/></g>
-      </svg>
-    </div>
-    <div class="map-note" id="mapNote"><b>&gt;</b> Tap any node to see how I work at that step.</div>
+  <div class="pipe reveal" id="evd">
+    <div class="pipe-head"><span>event_display.py &middot; from collision to decision</span><b class="pstat"><span class="dot"></span><span id="pstatus">reconstructing</span></b></div>
+    <canvas id="evc" role="img" aria-label="Particle tracks burst from a collision point, then settle into a pipeline: raw data, clean, model, decision"></canvas>
     <div class="counters">
-      <div><b id="c1">0</b><span>monthly orders scaled to</span></div>
-      <div><b id="c2">0</b><span>best model AUC</span></div>
-      <div><b id="c3">0x</b><span>speed-up over the standard physics fit</span></div>
-      <div><b id="c4">0%</b><span>of client debts recovered (70 to 80%)</span></div>
+      <div><b>10k &rarr; 80k</b><span>monthly orders in 2 years (Future Link, 6 Saudi cities)</span></div>
+      <div><b>300+</b><span>couriers and 11 delivery partners</span></div>
+      <div><b>~100x</b><span>faster than the standard fit (my ML model for CERN detector data)</span></div>
+      <div><b>70 to 80%</b><span>of a client&#8217;s debts recovered (Talos Debt Collection)</span></div>
     </div>
   </div>
 
@@ -401,10 +422,11 @@ html[data-theme=light] #bg{opacity:.25}
   <h2>A physicist&#8217;s mind, applied to data and AI.</h2>
   <p class="lead">Physics trained me to reduce a messy world to the few variables that matter, to respect uncertainty, and to trust evidence over opinion. I have applied the same discipline from simulating particle detectors for CERN to running a delivery network across six cities, and now to building AI systems.</p>
   <div class="stats">
-    <div class="stat spot"><b data-to="8" data-suf="x">0</b><span>monthly orders growth at Future Link (10k to 80k)</span></div>
-    <div class="stat spot"><b data-to="80" data-pre="70 to " data-suf="%">0</b><span>of client debts recovered with Talos Debt Collection</span></div>
+    <div class="stat spot"><b data-to="80" data-pre="10k to " data-suf="k">0</b><span>monthly orders in 2 years at Future Link</span></div>
+    <div class="stat spot"><b data-to="80" data-pre="70 to " data-suf="%">0</b><span>of a client&#8217;s debts recovered with Talos Debt Collection</span></div>
+    <div class="stat spot"><b data-to="40" data-pre="up to " data-suf="%">0</b><span>less manual data work with 3PLink, the platform I built</span></div>
     <div class="stat spot"><b data-to="2">0</b><span>peer-reviewed publications</span></div>
-    <div class="stat spot"><b data-to="4.9" data-dec="1" data-suf="/5">0</b><span>BSc Physics GPA, ranked 1st</span></div>
+  </div>
   </div>
   <div class="about-text">
     <p>At <b>Future Link for Logistics</b> I lead data and operations for 300+ couriers, 184 vehicles and 11 delivery partners across six Saudi cities. I treat the network like a system to be measured and modelled: capacity, payouts, anomalies and growth, all run from 3PLink, the platform I built.</p>
@@ -415,12 +437,13 @@ html[data-theme=light] #bg{opacity:.25}
 
 <section id="mindset" class="reveal">
   <div class="label">// how I think</div>
-  <h2>Four habits from physics I bring to every problem.</h2>
+  <h2>Five habits I bring to every problem.</h2>
   <div class="princ">
-    <div class="spot"><i>01</i><h3>First principles</h3><p>Strip a problem to its fundamentals before reaching for a tool. Most hard problems are a simple one hiding under noise.</p><span class="eq">problem &#8594; variables &#8594; constraints</span></div>
-    <div class="spot"><i>02</i><h3>Measure, then model</h3><p>No model before clean data, no conclusion before a test. I once caught a data leak that made a model look like 0.97 AUC; the honest number was 0.79.</p><span class="eq">trust = f(data quality)</span></div>
-    <div class="spot"><i>03</i><h3>Uncertainty is information</h3><p>Every number deserves an error bar. My CERN detector network reports its own uncertainty with Monte Carlo dropout.</p><span class="eq">x = &#956; &#177; &#963;</span></div>
-    <div class="spot"><i>04</i><h3>Ship and validate</h3><p>A model only matters when people use it. I test with users, run A/B tests city by city, and keep what the data supports.</p><span class="eq">idea &#8594; test &#8594; scale</span></div>
+    <div class="spot"><i>01</i><h3>Problem first</h3><p>Start from the decision someone has to make, not from the data or the tool. Then strip it to the few variables that matter.</p><span class="eq">decision &#8594; variables &#8594; constraints</span></div>
+    <div class="spot"><i>02</i><h3>Measure before and after</h3><p>Record the baseline first, then measure the same way after the change. I once caught a data leak that made a model look like 0.97 AUC; the honest number was 0.79.</p><span class="eq">impact = after &#8722; before</span></div>
+    <div class="spot"><i>03</i><h3>Build with AI</h3><p>I design and build every Talos product with AI coding agents and LLMs, so an idea reaches real users in days, not months.</p><span class="eq">idea &#8594; prototype &#8594; users</span></div>
+    <div class="spot"><i>04</i><h3>Check every result by hand</h3><p>I read AI output line by line and recompute the key numbers myself before anyone sees them. Every number deserves an error bar.</p><span class="eq">x = &#956; &#177; &#963;</span></div>
+    <div class="spot"><i>05</i><h3>Explain it simply</h3><p>A result only matters if people act on it. Plain words, one clear chart, and the decision it supports.</p><span class="eq">insight &#8594; decision</span></div>
   </div>
   <p class="quote">&#8220;The first principle is that you must not fool yourself, and you are the easiest person to fool.&#8221;<small>Richard Feynman, a rule I work by</small></p>
 </section>
@@ -446,8 +469,8 @@ html[data-theme=light] #bg{opacity:.25}
     <div class="group spot"><h3>Programming languages</h3><p>What I write every week</p>
       <div class="lang"><span>Python</span><div class="bar"><i data-w="92"></i></div><span>daily</span></div>
       <div class="lang"><span>SQL</span><div class="bar"><i data-w="88"></i></div><span>daily</span></div>
-      <div class="lang"><span>C++</span><div class="bar"><i data-w="60"></i></div><span>research</span></div>
-      <div class="lang"><span>MATLAB</span><div class="bar"><i data-w="55"></i></div><span>research</span></div>
+      <div class="lang"><span>C++</span><div class="bar"><i data-w="65"></i></div><span>intermediate</span></div>
+      <div class="lang"><span>MATLAB</span><div class="bar"><i data-w="70"></i></div><span>research</span></div>
     </div>
     <div class="group spot"><h3>Spoken languages</h3><p>How I work with teams</p>
       <div class="lang"><span>Arabic</span><div class="bar"><i data-w="100"></i></div><span>native</span></div>
@@ -460,13 +483,13 @@ html[data-theme=light] #bg{opacity:.25}
 
 <section id="roadmap" class="reveal">
   <div class="label">// where I&#8217;m heading</div>
-  <h2>From data and AI today, toward quantum technology.</h2>
-  <p class="lead">My long-term goal is to work where quantum technology meets data and AI, helping turn lab research into reliable products. The thread is already there: entangled photon experiments at CNR-IFN, particle detectors for CERN and DESY, and 30+ articles I translated on quantum mechanics and quantum technologies for NASA in Arabic.</p>
+  <h2>From operations data today to leading data and AI for logistics.</h2>
+  <p class="lead">Everything I build points one way: data and AI that help operations run better, with the rigour I learned in physics.</p>
   <div class="road">
-    <div><b>NOW</b><h3>Data &amp; AI in operations</h3><p>Building AI systems on real data; studying MLOps and Dutch.</p></div>
-    <div><b>NEXT</b><h3>AI for science and engineering</h3><p>Machine learning on sensor, detector and lab data, where physics and AI meet.</p></div>
-    <div><b>LONG TERM</b><h3>Quantum technology R&amp;D</h3><p>Photonics, detectors and the data systems that turn quantum experiments into products.</p></div>
-    <div><b>ALWAYS</b><h3>Learning in public</h3><p>12 trainings in December 2026 alone, from SAP and Snowflake to EU customs and CITES.</p></div>
+    <div><b>NOW</b><h3>Moving to the Netherlands</h3><p>On the orientation year permit. Targeting data science, operations research and supply chain analytics roles from early 2027.</p></div>
+    <div><b>NEXT</b><h3>Own forecasting, planning and automation</h3><p>For an operations team, turning messy data into decisions people trust.</p></div>
+    <div><b>LONG TERM</b><h3>Lead data and AI for logistics</h3><p>In logistics or supply chain, combining my physics background with real operations.</p></div>
+    <div><b>ALWAYS</b><h3>Build with AI, check every number</h3><p>And explain results simply, so people can act on them.</p></div>
   </div>
 </section>
 
@@ -476,183 +499,244 @@ html[data-theme=light] #bg{opacity:.25}
   <p class="lead"><span id="pcount"></span> projects, most built on real public data. Filter by topic.</p>
   <div class="filters" id="filters">
     <button class="on" data-f="all">All</button>
-    <button data-f="ai">AI</button>
-    <button data-f="ops">Logistics</button>
-    <button data-f="data">Data</button>
-    <button data-f="eu">Europe</button>
+    <button data-f="ops">Logistics &amp; Supply Chain</button>
+    <button data-f="data">Data &amp; Forecasting</button>
+    <button data-f="ai">AI &amp; Automation</button>
     <button data-f="sci">Physics</button>
   </div>
   <div class="projects" id="plist">
     <article class="proj spot" data-c="ops data ai">
-      <span class="tag">OPERATIONS RESEARCH &middot; AVIATION</span>
+      <div class="pcov"><img class="pimg" src="images/fleet_policies.png" alt="Knock-on delay minutes by recovery policy at Denver, June 2025" loading="lazy"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">OPERATIONS RESEARCH &middot; AVIATION</span></div>
       <h3>Airline schedule recovery: Markov chains and MILP <span class="newb">NEW</span></h3>
-      <img class="pimg" src="images/fleet_policies.png" alt="Knock-on delay minutes by recovery policy at Denver, June 2025" loading="lazy">
+      <div class="big"><b>21.5%</b><span>less knock-on delay</span></div>
       <div class="psr"><p><b>Problem</b>Half of all delay minutes come from late aircraft passing delay to their next flights, and duty managers swap aircraft by hand.</p><p><b>Solution</b>A Markov chain of delay propagation from 95,437 real flight pairs and a MILP tail-swap model (Pyomo with Gurobi, HiGHS and OR-Tools) on 121,152 real US flights, with a GenAI briefing for the duty manager.</p></div>
       <div class="result">21.5% less knock-on delay: 27,916 minutes in one month at one hub &middot; 10% under Monte Carlo uncertainty</div>
-      <a class="more" href="work/fleet-recovery.html">Read the case study &rarr;</a><a class="more" href="https://github.com/salthekal/fleet-recovery-schedule-reliability" target="_blank" rel="noopener">GitHub &rarr;</a>
+      <div class="ptools"><span>Python</span><span>Pyomo</span><span>Gurobi</span><span>HiGHS</span><span>OR-Tools</span><span>Claude API</span></div>
+      <div class="pbtns"><a class="pbtn main" href="work/fleet-recovery.html">Read case study &rarr;</a><a class="pbtn" href="https://github.com/salthekal/fleet-recovery-schedule-reliability" target="_blank" rel="noopener">Code &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="ops data eu">
-      <span class="tag">OPTIMISATION &middot; NETHERLANDS</span>
+      <div class="pcov"><img class="pimg" src="images/amsterdam_hubs.png" alt="Map of 4 optimised same-day delivery hubs in Amsterdam" loading="lazy"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">OPTIMISATION &middot; NETHERLANDS</span></div>
       <h3>Same-day delivery hubs for Amsterdam <span class="newb">NEW</span></h3>
-      <img class="pimg" src="images/amsterdam_hubs.png" alt="Map of 4 optimised same-day delivery hubs in Amsterdam" loading="lazy">
+      <div class="big"><b>70.5%</b><span>of senders within a 10-minute ride</span></div>
       <div class="psr"><p><b>Problem</b>Where should a same-day courier service put its first hubs so the most likely senders are within a 10-minute bike ride?</p><p><b>Solution</b>Scored 23,486 real businesses, smoothed demand on H3 hexagons with empirical Bayes and solved a maximum-coverage MILP (SciPy HiGHS), tested with 200 bootstrap runs.</p></div>
       <div class="result">4 hubs reach 70.5% of expected senders vs 44.0% for the densest areas and 48.0% for distance circles</div>
-      <a class="more" href="work/amsterdam-hubs.html">Read the case study &rarr;</a><a class="more" href="https://github.com/salthekal/amsterdam-same-day-sender-map" target="_blank" rel="noopener">GitHub &rarr;</a>
+      <div class="ptools"><span>Python</span><span>H3</span><span>SciPy</span><span>MILP</span></div>
+      <div class="pbtns"><a class="pbtn main" href="work/amsterdam-hubs.html">Read case study &rarr;</a><a class="pbtn" href="https://github.com/salthekal/amsterdam-same-day-sender-map" target="_blank" rel="noopener">Code &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="ai data">
-      <span class="tag">AI AGENT &middot; CRM</span>
+      <div class="pcov"><img class="pimg" src="images/pge_risk.png" alt="Churn risk model lift by contact budget" loading="lazy"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">AI AGENT &middot; CRM</span></div>
       <h3>Partner Growth Engine <span class="newb">NEW</span></h3>
-      <img class="pimg" src="images/pge_risk.png" alt="Churn risk model lift by contact budget" loading="lazy">
+      <div class="big"><b>84 of 157</b><span>future churners found with a 20% budget</span></div>
       <div class="psr"><p><b>Problem</b>Which partner needs help today, what should we suggest, and when should a person take over?</p><p><b>Solution</b>Churn risk model backtested on 33,052 real seller-months, a next-best-action playbook, 4 CRM journeys and a Claude agent that explains each action from approved facts only.</p></div>
       <div class="result">At a 20% contact budget it finds 84 of 157 future churners (ROC-AUC 0.80)</div>
-      <a class="more" href="https://github.com/salthekal/partner-growth-engine" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      <div class="ptools"><span>Python</span><span>Churn model</span><span>Claude agent</span></div>
+      <div class="pbtns"><a class="pbtn main" href="https://github.com/salthekal/partner-growth-engine" target="_blank" rel="noopener">Code &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="ops data">
-      <span class="tag">LOGISTICS &middot; DATA</span>
+      <div class="pcov gen" aria-hidden="true"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">LOGISTICS &middot; DATA</span></div>
       <h3>3PLink: delivery operations platform</h3>
+      <div class="big"><b>40%</b><span>less manual data work</span></div>
       <div class="psr"><p><b>Problem</b>Courier pay and orders from many delivery apps tracked by hand in spreadsheets.</p><p><b>Solution</b>One platform that pulls the data together, tracks courier finances and flags debts early.</p></div>
       <div class="result">Up to 40% less time on data entry and manual work</div>
-      <a class="more" href="work/3plink.html">Read the case study &rarr;</a><a class="more" href="https://github.com/salthekal/3PLink" target="_blank" rel="noopener">GitHub &rarr;</a>
+      <div class="ptools"><span>Web platform</span><span>Courier finance</span></div>
+      <div class="pbtns"><a class="pbtn main" href="work/3plink.html">Read case study &rarr;</a><a class="pbtn" href="https://github.com/salthekal/3PLink" target="_blank" rel="noopener">Code &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="ai ops">
-      <span class="tag">AI &middot; FINANCE</span>
+      <div class="pcov gen" aria-hidden="true"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">AI &middot; FINANCE</span></div>
       <h3>Talos Debt Collection</h3>
+      <div class="big"><b>70 to 80%</b><span>of debts recovered</span></div>
       <div class="psr"><p><b>Problem</b>A logistics client carried unpaid debts with no clear way to chase them.</p><p><b>Solution</b>A product that tracks each debt, automates follow-up and prepares legal filings for what is left.</p></div>
       <div class="result">70 to 80% of debts recovered</div>
-      <a class="more" href="https://talosksa.com" target="_blank" rel="noopener">talosksa.com &rarr;</a>
+      <div class="ptools"><span>AI automation</span></div>
+      <div class="pbtns"><a class="pbtn main" href="https://talosksa.com" target="_blank" rel="noopener">Live demo &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="ai">
-      <span class="tag">AI AGENT &middot; RAG</span>
+      <div class="pcov gen" aria-hidden="true"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">AI AGENT &middot; RAG</span></div>
       <h3>AI Quotation Maker</h3>
+      <div class="big"><b>190</b><span>products priced across 9 industries</span></div>
       <div class="psr"><p><b>Problem</b>Suppliers price material lists line by line by hand.</p><p><b>Solution</b>An AI agent that matches each line to the catalogue with retrieval and prices only from company data, with human approval.</p></div>
       <div class="result">Live demo across 9 industries and 190 products</div>
-      <a class="more" href="https://qb.talosksa.com" target="_blank" rel="noopener">Open demo &rarr;</a>
+      <div class="ptools"><span>LLM</span><span>Retrieval</span></div>
+      <div class="pbtns"><a class="pbtn main" href="https://qb.talosksa.com" target="_blank" rel="noopener">Live demo &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="ops data">
-      <span class="tag">LOGISTICS &middot; GROWTH</span>
+      <div class="pcov gen" aria-hidden="true"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">LOGISTICS &middot; GROWTH</span></div>
       <h3>Scaling a last-mile fleet</h3>
+      <div class="big"><b>10k &rarr; 80k</b><span>orders a month</span></div>
       <div class="psr"><p><b>Problem</b>Grow orders and couriers across new cities on a tight budget.</p><p><b>Solution</b>Won more delivery platforms, launched Riyadh with ads, partner promotions and referral offers, measured return on each channel.</p></div>
       <div class="result">Orders 10k to 80k a month &middot; couriers 150 to almost 300 &middot; cost per new courier down 40%</div>
+      <div class="ptools"><span>A/B tests</span><span>Channel ROI</span></div>
     </article>
     <article class="proj spot" data-c="ai data">
-      <span class="tag">AI &middot; CONSTRUCTION</span>
+      <div class="pcov gen" aria-hidden="true"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">AI &middot; CONSTRUCTION</span></div>
       <h3>AI cost estimation (bill of quantities)</h3>
       <div class="psr"><p><b>Problem</b>Engineering firms spend days building cost estimates by hand.</p><p><b>Solution</b>A web system that builds and prices the bill of quantities with AI help.</p></div>
       <div class="result">Live demo in use for client pitches</div>
-      <a class="more" href="https://boq.talosksa.com" target="_blank" rel="noopener">Open demo &rarr;</a>
+      <div class="ptools"><span>AI</span><span>Web app</span></div>
+      <div class="pbtns"><a class="pbtn main" href="https://boq.talosksa.com" target="_blank" rel="noopener">Live demo &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="data ops">
-      <span class="tag">DATA &middot; ROUTING</span>
+      <div class="pcov gen" aria-hidden="true"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">DATA &middot; ROUTING</span></div>
       <h3>Peak-time routes in Riyadh</h3>
       <div class="psr"><p><b>Problem</b>Couriers lose time on slow roads during lunch and dinner peaks.</p><p><b>Solution</b>Route analysis on a public Kaggle dataset plus delivery data to find the best roads by hour.</p></div>
       <div class="result">Clear route guidance for peak hours</div>
+      <div class="ptools"><span>Kaggle data</span><span>Route analysis</span></div>
     </article>
     <article class="proj spot" data-c="ai">
-      <span class="tag">AI &middot; EDUCATION</span>
+      <div class="pcov gen" aria-hidden="true"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">AI &middot; EDUCATION</span></div>
       <h3>Automated grading with retrieval-augmented AI</h3>
       <div class="psr"><p><b>Problem</b>An Australian client graded written assessments by hand.</p><p><b>Solution</b>Designed and deployed an LLM workflow that grades against a reference, checked against human-graded results.</p></div>
       <div class="result">Grading automated and validated against human benchmarks</div>
+      <div class="ptools"><span>LLM</span><span>RAG</span></div>
     </article>
     <article class="proj spot" data-c="sci data">
-      <span class="tag">PHYSICS &middot; CERN</span>
+      <div class="pcov gen" aria-hidden="true"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">PHYSICS &middot; CERN</span></div>
       <h3>Sapphire detector for the LUXE experiment</h3>
+      <div class="big"><b>17.9 &micro;m</b><span>beam test resolution</span></div>
       <div class="psr"><p><b>Problem</b>Measure a gamma beam profile to about 0.1 mm.</p><p><b>Solution</b>Geant4 simulation and a PyROOT digitization model, then beam tests at INFN Padova and CERN CLEAR.</p></div>
       <div class="result">Simulated resolution about 0.065 mm &middot; beam test 17.9 &micro;m vs camera 18.8 &micro;m</div>
-      <a class="more" href="https://github.com/salthekal/StandaloneGBP" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      <div class="ptools"><span>Geant4</span><span>PyROOT</span></div>
+      <div class="pbtns"><a class="pbtn main" href="https://github.com/salthekal/StandaloneGBP" target="_blank" rel="noopener">Code &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="sci">
-      <span class="tag">PHYSICS &middot; MATERIALS</span>
+      <div class="pcov gen" aria-hidden="true"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">PHYSICS &middot; MATERIALS</span></div>
       <h3>Hybrid thin films for solar materials</h3>
+      <div class="big"><b>2</b><span>peer-reviewed papers</span></div>
       <div class="psr"><p><b>Problem</b>Understand how nanoparticles change P3HT polymer films.</p><p><b>Solution</b>Lab study of optical and electrical properties at the Islamic University of Madinah.</p></div>
       <div class="result">2 peer-reviewed papers (Elsevier, Wiley)</div>
-      <a class="more" href="https://doi.org/10.1002/bio.4001" target="_blank" rel="noopener">Read paper &rarr;</a>
+      <div class="ptools"><span>Lab physics</span></div>
+      <div class="pbtns"><a class="pbtn main" href="https://doi.org/10.1002/bio.4001" target="_blank" rel="noopener">Paper &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="ai ops data">
-      <span class="tag">AI &middot; FOOD DELIVERY</span>
+      <div class="pcov gen" aria-hidden="true"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">AI &middot; FOOD DELIVERY</span></div>
       <h3>Cutting food wastage after pickup</h3>
+      <div class="big"><b>50%</b><span>modelled wastage cut, about SAR 5.6M a year</span></div>
       <div class="psr"><p><b>Problem</b>Orders wasted after the courier picks them up cost about SAR 934k a month.</p><p><b>Solution</b>A full data pipeline, a risk model (ROC-AUC 0.786) and a plan with 5 levers that do not double count.</p></div>
       <div class="result">Modelled 50% reduction, about SAR 5.6M a year &middot; caught a leak that faked 0.97 AUC</div>
-      <a class="more" href="https://github.com/salthekal/hungerstation-wastage-reduction" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      <div class="ptools"><span>Python</span><span>Risk model</span></div>
+      <div class="pbtns"><a class="pbtn main" href="https://github.com/salthekal/hungerstation-wastage-reduction" target="_blank" rel="noopener">Code &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="ai ops data">
-      <span class="tag">MACHINE LEARNING &middot; REAL FLEET DATA</span>
+      <div class="pcov gen" aria-hidden="true"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">MACHINE LEARNING &middot; REAL FLEET DATA</span></div>
       <h3>Courier performance analytics</h3>
+      <div class="big"><b>0.90</b><span>test AUC for the underperformer model</span></div>
       <div class="psr"><p><b>Problem</b>3,184 courier-days of real Keeta scorecards and no clear view of who needs help.</p><p><b>Solution</b>Cleaning, anomaly detection, courier groups, productivity and underperformer models.</p></div>
       <div class="result">Underperformer model test AUC 0.90 &middot; 60% of the roster had zero shifts</div>
-      <a class="more" href="https://github.com/salthekal/keeta-courier-analytics" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      <div class="ptools"><span>Python</span><span>Anomaly detection</span></div>
+      <div class="pbtns"><a class="pbtn main" href="https://github.com/salthekal/keeta-courier-analytics" target="_blank" rel="noopener">Code &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="ai eu">
-      <span class="tag">AI AGENT &middot; NETHERLANDS</span>
+      <div class="pcov gen" aria-hidden="true"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">AI AGENT &middot; NETHERLANDS</span></div>
       <h3>Restaurant partner knowledge agent</h3>
+      <div class="big"><b>80%</b><span>right page in the top 3</span></div>
       <div class="psr"><p><b>Problem</b>An AI support agent is only as good as the knowledge behind it.</p><p><b>Solution</b>Agent that answers from 37 real business.gov.nl pages, names its sources and hands off when unsure, with knowledge rules and a retrieval test.</p></div>
       <div class="result">Right page in top 3 for new questions: 67% to 80%</div>
-      <a class="more" href="https://github.com/salthekal/restaurant-partner-knowledge-agent" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      <div class="ptools"><span>LLM agent</span><span>Retrieval test</span></div>
+      <div class="pbtns"><a class="pbtn main" href="https://github.com/salthekal/restaurant-partner-knowledge-agent" target="_blank" rel="noopener">Code &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="data ops eu">
-      <span class="tag">PLANNING &middot; REAL SALES DATA</span>
+      <div class="pcov"><img class="pimg" src="images/demand_app.png" alt="Demand planning report app screenshot" loading="lazy"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">PLANNING &middot; REAL SALES DATA</span></div>
       <h3>Demand planning report</h3>
-      <img class="pimg" src="images/demand_app.png" alt="Demand planning report app screenshot" loading="lazy">
+      <div class="big"><b>+9.2% &rarr; +2.6%</b><span>A-item forecast bias</span></div>
       <div class="psr"><p><b>Problem</b>A planning team needs to know which forecasts are wrong and which products need attention.</p><p><b>Solution</b>Streamlit app on 1.07 million real invoice lines with a SQL database, tests and a runbook.</p></div>
       <div class="result">Cleaning cancelled orders cut A-item bias from +9.2% to +2.6%</div>
-      <a class="more" href="https://github.com/salthekal/demand-planning-report" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      <div class="ptools"><span>Streamlit</span><span>SQL</span><span>DuckDB</span></div>
+      <div class="pbtns"><a class="pbtn main" href="https://github.com/salthekal/demand-planning-report" target="_blank" rel="noopener">Code &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="data ops eu">
-      <span class="tag">WAREHOUSE &middot; REAL DATA</span>
+      <div class="pcov"><img class="pimg" src="images/stock_cause.png" alt="Stock write-downs by root cause" loading="lazy"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">WAREHOUSE &middot; REAL DATA</span></div>
       <h3>Stock loss root-cause analysis</h3>
-      <img class="pimg" src="images/stock_cause.png" alt="Stock write-downs by root cause" loading="lazy">
+      <div class="big"><b>81%</b><span>of write-downs had no reason</span></div>
       <div class="psr"><p><b>Problem</b>The system never matches the shelf at month end, and nobody owns the losses.</p><p><b>Solution</b>Classified 6,055 real stock adjustments by cause and owner, and showed where to count.</p></div>
       <div class="result">81% of write-downs had no reason; 45% of "lost" units came back</div>
-      <a class="more" href="https://github.com/salthekal/stock-reconciliation-root-cause" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      <div class="ptools"><span>Python</span><span>Root-cause analysis</span></div>
+      <div class="pbtns"><a class="pbtn main" href="https://github.com/salthekal/stock-reconciliation-root-cause" target="_blank" rel="noopener">Code &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="data ops">
-      <span class="tag">FORECASTING &middot; INVENTORY</span>
+      <div class="pcov"><img class="pimg" src="images/warranty.png" alt="Failure rate and replacement stock by model" loading="lazy"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">FORECASTING &middot; INVENTORY</span></div>
       <h3>Warranty failure forecast and replacement stock</h3>
-      <img class="pimg" src="images/warranty.png" alt="Failure rate and replacement stock by model" loading="lazy">
+      <div class="big"><b>53% &rarr; 31%</b><span>forecast error</span></div>
       <div class="psr"><p><b>Problem</b>How many units will fail next quarter, for which models, and how much replacement stock to hold?</p><p><b>Solution</b>Backtested 4 failure-rate methods on real Backblaze data (about 350,000 devices, 31 models) with per-model Poisson safety stock and an early-warning watch list.</p></div>
       <div class="result">Per-model rates cut forecast error from 53% to 31%; early warning caught 5 models (27% of failures) a quarter ahead</div>
-      <a class="more" href="https://github.com/salthekal/warranty-failure-forecast" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      <div class="ptools"><span>Python</span><span>Poisson</span><span>Backtesting</span></div>
+      <div class="pbtns"><a class="pbtn main" href="https://github.com/salthekal/warranty-failure-forecast" target="_blank" rel="noopener">Code &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="data ops eu">
-      <span class="tag">CUSTOMS &middot; EUROSTAT DATA</span>
+      <div class="pcov gen" aria-hidden="true"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">CUSTOMS &middot; EUROSTAT DATA</span></div>
       <h3>Air vs sea landed cost for Dutch imports</h3>
+      <div class="big"><b>&euro;28.7M</b><span>a year paid extra for air freight</span></div>
       <div class="psr"><p><b>Problem</b>When is air freight worth it, and how much cash does import VAT lock up?</p><p><b>Solution</b>Real Eurostat import data with current freight rates, duty scenarios and Article 23 VAT.</p></div>
       <div class="result">About EUR 28.7M a year paid extra for air; EUR 125M VAT tied up at peak</div>
-      <a class="more" href="https://github.com/salthekal/eu-inbound-landed-cost" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      <div class="ptools"><span>Python</span><span>Eurostat data</span></div>
+      <div class="pbtns"><a class="pbtn main" href="https://github.com/salthekal/eu-inbound-landed-cost" target="_blank" rel="noopener">Code &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="data ai">
-      <span class="tag">MARKETING &middot; UPLIFT MODELS</span>
+      <div class="pcov gen" aria-hidden="true"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">MARKETING &middot; UPLIFT MODELS</span></div>
       <h3>Spending a launch budget only where it works</h3>
+      <div class="big"><b>84%</b><span>of extra visits from the top 30%</span></div>
       <div class="psr"><p><b>Problem</b>A launch offer shown to everyone pays for people who would act anyway.</p><p><b>Solution</b>Uplift models on 1.4 million real records rank people by how much the offer changes them.</p></div>
       <div class="result">Top 30% of people hold 84% of all extra visits</div>
-      <a class="more" href="https://github.com/salthekal/launch-budget-uplift-study" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      <div class="ptools"><span>Python</span><span>Uplift models</span></div>
+      <div class="pbtns"><a class="pbtn main" href="https://github.com/salthekal/launch-budget-uplift-study" target="_blank" rel="noopener">Code &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="data ops">
-      <span class="tag">MARKETPLACE &middot; REAL DATA</span>
+      <div class="pcov gen" aria-hidden="true"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">MARKETPLACE &middot; REAL DATA</span></div>
       <h3>Partner growth analytics</h3>
+      <div class="big"><b>60.9%</b><span>bad reviews on late orders</span></div>
       <div class="psr"><p><b>Problem</b>What keeps marketplace partners growing, and who needs which action?</p><p><b>Solution</b>Growth, drop-off and rating drivers on 99,000 real orders, plus AI reading of complaints.</p></div>
       <div class="result">Late orders: 60.9% bad reviews vs 8.7% on time</div>
-      <a class="more" href="https://github.com/salthekal/partner-growth-analytics" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      <div class="ptools"><span>Python</span><span>AI text analysis</span></div>
+      <div class="pbtns"><a class="pbtn main" href="https://github.com/salthekal/partner-growth-analytics" target="_blank" rel="noopener">Code &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="ai eu">
-      <span class="tag">AI &middot; TRADE COMPLIANCE</span>
+      <div class="pcov gen" aria-hidden="true"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">AI &middot; TRADE COMPLIANCE</span></div>
       <h3>Luxury CITES export checker</h3>
+      <div class="big"><b>6 of 7</b><span>unclear cases missed by keyword search</span></div>
       <div class="psr"><p><b>Problem</b>Which luxury products need a permit to leave the EU from Amsterdam?</p><p><b>Solution</b>Checked 27 real products against the official CITES list, with AI reading each material.</p></div>
       <div class="result">16 need a permit; keyword search missed 6 of 7 unclear cases</div>
-      <a class="more" href="https://github.com/salthekal/luxury-cites-export-checker" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      <div class="ptools"><span>Python</span><span>LLM</span></div>
+      <div class="pbtns"><a class="pbtn main" href="https://github.com/salthekal/luxury-cites-export-checker" target="_blank" rel="noopener">Code &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="sci ai data">
-      <span class="tag">PHYSICS &middot; MACHINE LEARNING</span>
+      <div class="pcov gen" aria-hidden="true"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">PHYSICS &middot; MACHINE LEARNING</span></div>
       <h3>Machine learning for CERN detector data</h3>
+      <div class="big"><b>~100x</b><span>faster than the reference fit</span></div>
       <div class="psr"><p><b>Problem</b>Recover beam-profile parameters faster than the standard ROOT Minuit fit.</p><p><b>Solution</b>Full analog readout chain on Geant4 output and a PyTorch network with Monte Carlo dropout uncertainty, Docker, tests and CI.</p></div>
       <div class="result">About 100 times faster than the reference fit</div>
-      <a class="more" href="https://github.com/salthekal/luxe-digit" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      <div class="ptools"><span>PyTorch</span><span>Geant4</span><span>Docker</span><span>CI</span></div>
+      <div class="pbtns"><a class="pbtn main" href="https://github.com/salthekal/luxe-digit" target="_blank" rel="noopener">Code &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="sci data">
-      <span class="tag">PHYSICS &middot; MACHINE LEARNING</span>
+      <div class="pcov gen" aria-hidden="true"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">PHYSICS &middot; MACHINE LEARNING</span></div>
       <h3>Brain state detection from EEG</h3>
       <div class="psr"><p><b>Problem</b>Tell states of consciousness under anesthesia apart from noisy brain signals.</p><p><b>Solution</b>Signal cleaning, feature extraction and machine learning models on EEG data.</p></div>
       <div class="result">End-to-end analysis script</div>
-      <a class="more" href="https://github.com/salthekal/NoraAneSim" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      <div class="ptools"><span>Python</span><span>Machine learning</span></div>
+      <div class="pbtns"><a class="pbtn main" href="https://github.com/salthekal/NoraAneSim" target="_blank" rel="noopener">Code &rarr;</a></div>
     </article>
   </div>
   <div style="text-align:center;margin-top:18px"><button class="btn" id="pmore">Show all projects</button></div>
@@ -741,7 +825,7 @@ html[data-theme=light] #bg{opacity:.25}
       <div><small>location</small>Roelofarendsveen, Netherlands &middot; open to relocate</div>
     </div>
     <div class="cta" style="margin:0">
-      <a href="mailto:salmanwalead@gmail.com" class="btn primary">Email me</a>
+      <a href="mailto:salmanwalead@gmail.com" class="btn primary">Email me</a><button class="btn copybtn2" type="button" data-copy="salmanwalead@gmail.com">Copy email</button>
       <a href="https://wa.me/966547706607" class="btn" target="_blank" rel="noopener">WhatsApp</a>
       <a href="cv.pdf" class="btn" download>Download CV</a>
     </div>
@@ -796,40 +880,134 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', () => document.getElementById('links').classList.remove('open')));
 
-/* abstract map */
+/* name decode */
 (function(){
-  const N={ops:'Operations: courier, order and payout data from 11 delivery partners across 6 cities.',
-    sig:'Signals: particle detector readouts from CERN beam tests and photon experiments.',
-    open:'Open data: Eurostat, CITES, Overture Maps, UCI and other real public datasets.',
-    meas:'Measure: clean, reconcile and test the data first. A model is only as honest as its inputs.',
-    model:'Model: the physics and maths. Monte Carlo simulation, statistics, optimisation, first principles.',
-    learn:'Learn: machine learning and AI agents. Gradient boosting, PyTorch networks, LLMs with retrieval.',
-    val:'Validate: hold-out tests, uncertainty, A/B tests and user testing before anything ships.',
-    dec:'Decide: dashboards, tools and AI systems that people use to act every day.'};
-  const note=document.getElementById('mapNote'),nodes=[...document.querySelectorAll('.map .node')];
-  nodes.forEach(n=>n.addEventListener('click',()=>{nodes.forEach(x=>x.classList.remove('sel'));n.classList.add('sel');note.innerHTML='<b>&gt;</b> '+N[n.dataset.k]}));
-  /* moving packets along every edge */
-  const ns='http://www.w3.org/2000/svg',pk=document.getElementById('pk');
-  for(let e=1;e<=9;e++){for(let k=0;k<2;k++){
-    const c=document.createElementNS(ns,'circle');c.setAttribute('r','3');c.setAttribute('class','pk');
-    const m=document.createElementNS(ns,'animateMotion');m.setAttribute('dur',(1.8+Math.random()*1.4).toFixed(2)+'s');
-    m.setAttribute('repeatCount','indefinite');m.setAttribute('begin',(k*1.2+e*.15).toFixed(2)+'s');
-    const mp=document.createElementNS(ns,'mpath');mp.setAttribute('href','#e'+e);m.appendChild(mp);c.appendChild(m);pk.appendChild(c);}}
-  /* light the flow in order, then count */
-  const order=[['ops','sig','open'],['meas'],['model','learn','val'],['dec']],byK=k=>nodes.find(n=>n.dataset.k===k);
-  const T=[[c1,80000,0,''],[c2,0.90,2,''],[c3,100,0,'x'],[c4,80,0,'%']];
-  function count(){T.forEach(([el,t,d,s])=>{const st=performance.now();(function f(n){const p=Math.min((n-st)/1500,1),v=t*(1-Math.pow(1-p,3));el.textContent=(d?v.toFixed(d):Math.round(v).toLocaleString())+s;if(p<1)requestAnimationFrame(f)})(st)})}
-  function run(){
-    nodes.forEach(n=>n.classList.remove('on'));document.querySelectorAll('.map .edge').forEach(e=>e.classList.remove('hot'));
-    pstatus.textContent='running';let i=0;
-    const iv=setInterval(()=>{
-      if(i<order.length){order[i].forEach(k=>byK(k).classList.add('on'));
-        const hot={1:[1,2,3],2:[4,5,6],3:[7,8,9]}[i];if(hot)hot.forEach(h=>document.getElementById('e'+h).classList.add('hot'));i++;}
-      else{clearInterval(iv);pstatus.textContent='insight ready';count();setTimeout(run,8000);}
-    },650);
-  }
-  run();
+  const el=document.querySelector('.name .dec');if(!el)return;
+  const txt=el.textContent,G='01#%&<>/$ABCDEFXYZ';
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const st=performance.now();
+  (function f(n){const t=n-st;let out='',done=true;
+    for(let i=0;i<txt.length;i++){const c=txt[i];if(c===' '||t>260+i*75){out+=c}else{done=false;out+=G[(Math.random()*G.length)|0]}}
+    el.textContent=out;if(!done)requestAnimationFrame(f);else el.textContent=txt;})(st);
 })();
+
+/* copy email */
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  const v=b.dataset.copy,old=b.textContent;
+  try{await navigator.clipboard.writeText(v)}catch(e){const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}
+  b.textContent='Copied';b.classList.add('ok');setTimeout(()=>{b.textContent=old;b.classList.remove('ok')},1600);
+}));
+
+/* event display: collision tracks settle into a Feynman-style pipeline */
+(function(){
+  const cv=document.getElementById('evc');if(!cv)return;
+  const x=cv.getContext('2d'),st=document.getElementById('pstatus');
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W,H,C,maxR,tracks=[],V=[],dpr=1,visible=true,t0=performance.now(),last=0;
+  const CY=13;
+  function rnd(a){let s=a;return()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,(s>>>0)%10000)/10000)}
+  function build(){
+    const r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);
+    W=r.width;H=W<560?250:300;cv.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    C={x:W*.5,y:H*.48};maxR=Math.min(H*.44,W*.42);
+    const R=rnd(7);tracks=[];
+    for(let i=0;i<18;i++){
+      const phi0=R()*Math.PI*2,q=R()<.5?-1:1,rad=70+R()*R()*900,pts=[];
+      let px=C.x,py=C.y;
+      for(let s=0;s<1400;s+=3){const ph=phi0+q*s/rad;
+        px=C.x+q*rad*(Math.sin(ph)-Math.sin(phi0));py=C.y-q*rad*(Math.cos(ph)-Math.cos(phi0));
+        if(Math.hypot(px-C.x,py-C.y)>maxR||s>rad*Math.PI*.9)break;pts.push([px,py]);}
+      const col=i%7===3?'#F5B544':i%9===5?'#E5534B':(i%2?'#10B981':'#6EE7B7');
+      tracks.push({pts,col,e:6+R()*16,d:R()*.5});
+    }
+    const xs=W<560?[.12,.37,.63,.88]:[.14,.38,.62,.86];
+    V=xs.map((f,i)=>({x:W*f,y:H*.46,l:['Raw data','Clean','Model','Decision'][i]}));
+  }
+  const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
+  function wave(a,b,u){const L=b.x-a.x,X=a.x+L*u,k=Math.max(4,Math.round(L/16));return [X,a.y+5*Math.sin(u*k*Math.PI*2)]}
+  function frame(T){
+    const light=document.documentElement.dataset.theme==='light';
+    const ring=light?'rgba(17,24,39,.12)':'rgba(152,160,181,.16)',txt=light?'#374151':'#C9CFDD',em='#10B981';
+    x.clearRect(0,0,W,H);
+    /* detector */
+    const da=T<5.2?1:Math.max(0,1-(T-5.2)/1.2);
+    if(da>0){x.globalAlpha=da;x.strokeStyle=ring;x.lineWidth=1;
+      [.28,.52,.76,1].forEach(f=>{x.beginPath();x.arc(C.x,C.y,maxR*f,0,7);x.stroke()});
+      for(let a=0;a<48;a++){const an=a/48*Math.PI*2;x.beginPath();x.moveTo(C.x+Math.cos(an)*maxR*1.02,C.y+Math.sin(an)*maxR*1.02);x.lineTo(C.x+Math.cos(an)*maxR*1.07,C.y+Math.sin(an)*maxR*1.07);x.stroke()}
+      /* flash */
+      if(T<.8){const g=x.createRadialGradient(C.x,C.y,0,C.x,C.y,60*(1-T));g.addColorStop(0,'rgba(167,243,208,'+(1-T/.8)+')');g.addColorStop(1,'rgba(16,185,129,0)');x.fillStyle=g;x.beginPath();x.arc(C.x,C.y,60,0,7);x.fill()}
+      /* tracks */
+      x.lineWidth=1.6;x.lineCap='round';
+      tracks.forEach(tr=>{const g=ease((T-.15-tr.d*.6)/2.6),n=Math.floor(tr.pts.length*g);if(n<2)return;
+        x.strokeStyle=tr.col;x.shadowColor=tr.col;x.shadowBlur=light?0:6;x.beginPath();x.moveTo(C.x,C.y);
+        for(let i=0;i<n;i++)x.lineTo(tr.pts[i][0],tr.pts[i][1]);x.stroke();x.shadowBlur=0;
+        x.fillStyle=tr.col;
+        for(let i=6;i<n;i+=18){x.fillRect(tr.pts[i][0]-1.5,tr.pts[i][1]-1.5,3,3)}
+        if(g>=1&&tr.pts.length){const p=tr.pts[tr.pts.length-1],an=Math.atan2(p[1]-C.y,p[0]-C.x);
+          x.save();x.translate(C.x+Math.cos(an)*maxR*1.03,C.y+Math.sin(an)*maxR*1.03);x.rotate(an);x.globalAlpha=da*.8;x.fillRect(0,-3,tr.e,6);x.restore();x.globalAlpha=da}
+      });
+      x.globalAlpha=1;
+    }
+    /* pipeline */
+    const pa=T<4.4?0:T>12.2?Math.max(0,1-(T-12.2)/.8):1;
+    if(pa>0){x.globalAlpha=pa;x.lineWidth=1.6;x.strokeStyle=light?'#94A3B8':'#3B4B70';
+      /* external fermion lines with arrows */
+      const ext=[[0,V[0].y-H*.28,V[0]],[0,V[0].y+H*.28,V[0]],[W,V[3].y-H*.28,V[3]],[W,V[3].y+H*.28,V[3]]];
+      ext.forEach(([ex,ey,v],i)=>{const f=ease((T-4.4)/.9);const out=i>1;
+        const ax=out?v.x:ex,ay=out?v.y:ey,bx=out?ex-8:v.x,by=out?ey:v.y;const sx=ax+(out?8:8)*(0),sy=ay;
+        const ex2=ax+(bx-ax)*f,ey2=ay+(by-ay)*f;x.beginPath();x.moveTo(out?ax:ax+8,ay);x.lineTo(ex2,ey2);x.stroke();
+        if(f>.5){const mx=(ax+bx)/2,my=(ay+by)/2,an=Math.atan2(by-ay,bx-ax);x.save();x.translate(mx,my);x.rotate(an);x.fillStyle=x.strokeStyle;x.beginPath();x.moveTo(5,0);x.lineTo(-4,-4);x.lineTo(-4,4);x.fill();x.restore()}});
+      /* wavy propagators */
+      x.strokeStyle=em;x.lineWidth=1.8;
+      for(let i=0;i<3;i++){const f=ease((T-4.8-i*.35)/.9);if(f<=0)continue;x.beginPath();
+        for(let u=0;u<=f;u+=.004){const [px,py]=wave(V[i],V[i+1],u);u===0?x.moveTo(px,py):x.lineTo(px,py)}x.stroke()}
+      /* data particles */
+      if(T>6){for(let k=0;k<14;k++){const u=((T-6)*.2-k*.075);if(u<0||u>1)continue;const seg=Math.min(2,Math.floor(u*3)),lu=u*3-seg;
+        const [px,py]=wave(V[seg],V[seg+1],lu);const g=x.createRadialGradient(px,py,0,px,py,7);g.addColorStop(0,'rgba(167,243,208,.95)');g.addColorStop(1,'rgba(16,185,129,0)');
+        x.fillStyle=g;x.beginPath();x.arc(px,py,7,0,7);x.fill()}}
+      /* vertices */
+      V.forEach((v,i)=>{const f=ease((T-4.6-i*.3)/.5);if(f<=0)return;
+        const pulse=T>6?.5+.5*Math.sin((T-6)*3-i):0;
+        x.fillStyle=light?'#F6F8FB':'#0E1528';x.strokeStyle=em;x.lineWidth=2;x.beginPath();x.arc(v.x,v.y,7*f,0,7);x.fill();x.stroke();
+        x.fillStyle=em;x.beginPath();x.arc(v.x,v.y,3*f,0,7);x.fill();
+        if(pulse>0){x.strokeStyle='rgba(16,185,129,'+(.35*pulse)+')';x.beginPath();x.arc(v.x,v.y,12+pulse*5,0,7);x.stroke()}
+        x.globalAlpha=pa*f;x.fillStyle=txt;x.font=(W<560?'11':'13')+'px "IBM Plex Mono",monospace';x.textAlign='center';x.fillText(v.l,v.x,v.y+34);x.globalAlpha=pa});
+      x.globalAlpha=1;}
+    if(st){const s=T<3.8?'reconstructing':T<6?'fitting':'decision ready';if(st.textContent!==s)st.textContent=s}
+  }
+  function loop(n){if(visible&&!document.hidden){frame(((n-t0)/1000)%CY)}requestAnimationFrame(loop)}
+  build();
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{build();if(RM)frame(9)},150)});
+  if(RM){frame(9);return}
+  new IntersectionObserver(es=>es.forEach(e=>visible=e.isIntersecting)).observe(cv);
+  requestAnimationFrame(loop);
+})();
+
+/* project covers and domain icons */
+(function(){
+  const IC={ops:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+    data:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+    ai:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+    sci:'<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>'};
+  const dom=c=>{const t=c.split(' ');return t.includes('sci')?'sci':t[0]==='eu'?(t.includes('ai')?'ai':'data'):t[0]};
+  document.querySelectorAll('#plist .proj').forEach((p,n)=>{
+    const d=dom(p.dataset.c);
+    const ic=p.querySelector('.dico');if(ic)ic.innerHTML='<svg viewBox="0 0 24 24">'+IC[d]+'</svg>';
+    const cv=p.querySelector('.pcov.gen');if(!cv)return;
+    let s=n*9301+49297;const r=()=>(s=(s*9301+49297)%233280)/233280;
+    let m='';
+    if(d==='ops'){const pts=Array.from({length:7},()=>[30+r()*220,25+r()*100]);
+      for(let i=1;i<pts.length;i++)m+=`<path d="M${pts[i-1][0]} ${pts[i-1][1]} Q ${(pts[i-1][0]+pts[i][0])/2} ${pts[i][1]} ${pts[i][0]} ${pts[i][1]}" stroke="#10B981" stroke-opacity=".55" stroke-width="1.6" fill="none" stroke-dasharray="4 4"/>`;
+      pts.forEach((q,i)=>m+=`<circle cx="${q[0]}" cy="${q[1]}" r="${i===0?6:4}" fill="${i===0?'#F5B544':'#10B981'}"/>`)}
+    else if(d==='data'){let pl='';for(let i=0;i<12;i++){const h=20+r()*70;m+=`<rect x="${24+i*20}" y="${130-h}" width="12" height="${h}" rx="2" fill="#10B981" fill-opacity="${.18+i*.03}"/>`;pl+=`${30+i*20},${120-h-6-r()*8} `}
+      m+=`<polyline points="${pl}" fill="none" stroke="#6EE7B7" stroke-width="2"/>`}
+    else if(d==='ai'){for(let i=0;i<9;i++){const y=20+i*13,x1=20+r()*60,x2=x1+60+r()*150;m+=`<path d="M${x1} ${y} H${x2-20} l12 ${r()<.5?-8:8} H${x2+30}" stroke="#10B981" stroke-opacity=".5" stroke-width="1.5" fill="none"/><circle cx="${x2+30}" cy="${y+(0)}" r="0"/><circle cx="${x1}" cy="${y}" r="3" fill="#6EE7B7"/>`}}
+    else{for(let i=0;i<9;i++){const a=r()*6.28,R=40+r()*200,q=r()<.5?1:-1;m+=`<path d="M140 75 A ${R} ${R} 0 0 ${q>0?1:0} ${140+Math.cos(a)*90} ${75+Math.sin(a)*60}" stroke="${i%4?'#10B981':'#F5B544'}" stroke-opacity=".7" stroke-width="1.5" fill="none"/>`}
+      m+='<circle cx="140" cy="75" r="4" fill="#A7F3D0"/>'}
+    cv.innerHTML=`<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><pattern id="gp${n}" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#98A0B5" fill-opacity=".18"/></pattern></defs><rect width="400" height="150" fill="url(#gp${n})"/>${m}<g transform="translate(300 30) scale(3.8)" fill="none" stroke="#10B981" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${IC[d]}</g></svg>`;
+  });
+})();
+
 
 /* projects filter with show more */
 (function(){
@@ -959,32 +1137,24 @@ document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', (
   })();
 })();
 
-/* tool icons: devicon first, then simple-icons, then initials */
+/* tool icons: local monochrome logos tinted in the site colour */
 (function(){
-  const M={ /* name: [devicon key, simple-icons slug, dark icon needs invert] */
-    'Python':['python'],'SQL':['azuresqldatabase'],'REST APIs':[null,'fastapi'],'Power Automate':[null,'powerautomate'],
-    'Excel':[null,'microsoftexcel'],'Git':['git'],'Snowflake':[null,'snowflake'],'PostgreSQL':['postgresql'],
-    'KNIME':[null,'knime'],'Dataiku':[null,'dataiku'],'Docker':['docker'],'Linux':['linux'],
-    'OpenAI':[null,'openai'],'Anthropic':[null,'anthropic'],'Hugging Face':[null,'huggingface'],'PyTorch':['pytorch'],
-    'scikit-learn':['scikitlearn'],'pandas':['pandas'],'NumPy':['numpy'],'Jupyter':['jupyter'],
-    'Tableau':[null,'tableau'],'Power BI':[null,'powerbi'],'Salesforce':['salesforce'],'Copilot':[null,'githubcopilot'],
-    'SAP':[null,'sap'],'Microsoft Dynamics':[null,'dynamics365'],'Odoo':[null,'odoo'],'Oracle':['oracle'],
-    'HubSpot':[null,'hubspot'],'Zoho':[null,'zoho'],'C++':['cplusplus'],'MATLAB':['matlab'],'ROOT':[null,'root'],
-    'Geant4':[null,null],'LaTeX':['latex',null,1],'Azure':['azure'],'AWS':['amazonwebservices',null,1],'Google Cloud':['googlecloud'],
-    'GitHub':['github',null,1],'Gurobi':[null,null],'Pyomo':[null,null],'OR-Tools':[null,'google'],'HiGHS':[null,null],'Looker Studio':[null,'looker'],'React':['react'],'TypeScript':['typescript'],'Streamlit':['streamlit'],'DuckDB':[null,'duckdb'],'Claude Code':[null,'claude']
+  const M={ /* name: icon file in /icons, or a text badge */
+    'Python':'python','SQL':'database','REST APIs':'api','Power Automate':'flow','Excel':'sheet','Git':'git','Snowflake':'snowflake','PostgreSQL':'postgresql','DuckDB':'duckdb',
+    'KNIME':'knime','Dataiku':'dataiku','Docker':'docker','Linux':'linux','OpenAI':'#OA','Anthropic':'anthropic','Hugging Face':'huggingface','PyTorch':'pytorch',
+    'scikit-learn':'scikitlearn','pandas':'pandas','NumPy':'numpy','Jupyter':'jupyter','Tableau':'#Tb','Power BI':'bars','Looker Studio':'looker','Streamlit':'streamlit','Salesforce':'salesforce','Copilot':'githubcopilot',
+    'SAP':'sap','Microsoft Dynamics':'#D365','Odoo':'odoo','Oracle':'oracle','HubSpot':'hubspot','Zoho':'zoho','C++':'cplusplus','MATLAB':'matlab','ROOT':'root',
+    'Geant4':'#G4','LaTeX':'latex','Azure':'azure','AWS':'aws','Google Cloud':'googlecloud','GitHub':'github','Gurobi':'gurobi','Pyomo':'#Py','OR-Tools':'google','HiGHS':'#Hi',
+    'React':'react','TypeScript':'typescript','Claude Code':'claude'
   };
-  const D='https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/', S='https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/';
   function tool(name){
-    const [d,s,inv]=M[name]||[null,null];
-    const urls=[];
-    if(d)['original','plain','original-wordmark','plain-wordmark'].forEach(v=>urls.push([D+d+'/'+d+'-'+v+'.svg',inv]));
-    if(s!==null)urls.push([S+(s||name.toLowerCase().replace(/[^a-z0-9]/g,''))+'.svg',1]);
-    const el=document.createElement('span');el.className='tool';
-    const img=document.createElement('img');img.alt='';img.loading='lazy';let k=0;
-    const fall=()=>{const ini=document.createElement('span');ini.className='ini';ini.textContent=name.replace(/[^A-Za-z0-9+ ]/g,'').split(' ').map(x=>x[0]).join('').slice(0,3).toUpperCase();img.replaceWith(ini)};
-    const next=()=>{if(k>=urls.length)return fall();const [u,iv]=urls[k++];img.className=iv?'mono-ic':'';img.src=u};
-    img.onerror=next;next();
-    el.append(img,document.createTextNode(name));return el;
+    const k=M[name],el=document.createElement('span');el.className='tool';el.title=name;
+    let ic;
+    if(!k||k[0]==='#'){ic=document.createElement('span');ic.className='ini';ic.textContent=k?k.slice(1):name.slice(0,2).toUpperCase()}
+    else{ic=document.createElement('span');ic.className='ic';ic.style.setProperty('--m','url(icons/'+k+'.svg)')}
+    ic.setAttribute('aria-hidden','true');
+    const nm=document.createElement('span');nm.className='tn';nm.textContent=name;
+    el.append(ic,nm);return el;
   }
   document.querySelectorAll('[data-tools]').forEach(c=>c.dataset.tools.split(',').forEach(n=>c.appendChild(tool(n))));
   window.toolChip=tool;
