@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delivery morning control: an n8n workflow | Salman Aboud</title>
+<meta name="description" content="An n8n workflow that tells a retailer every morning which customers may get their order late, tested on 96,000 real orders.">
+<meta name="theme-color" content="#0E1528">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article"><meta property="og:url" content="https://salmanaboud.com/work/morning-control.html">
+<meta property="og:title" content="Delivery morning control: an n8n workflow | Salman Aboud"><meta property="og:description" content="An n8n workflow that tells a retailer every morning which customers may get their order late, tested on 96,000 real orders.">
+<meta property="og:image" content="https://salmanaboud.com/images/morning_control_report.jpg"><meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://salmanaboud.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E1528;--navy2:#121B33;--card:#17223F;--line:#26324F;--emerald:#10B981;--text:#E9ECF3;--muted:#98A0B5}
+html[data-theme=light]{--navy:#F6F8FB;--navy2:#EEF2F7;--card:#FFFFFF;--line:#D9DFEA;--text:#111827;--muted:#4B5563}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--text);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--emerald);text-decoration:none} a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:5;background:rgba(14,21,40,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+html[data-theme=light] nav{background:rgba(246,248,251,.92)}
+nav .in{max-width:860px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.logo{font-weight:700;color:var(--text);font-size:18px} .logo span{color:var(--emerald)}
+nav .sp{flex:1}
+.btn{border:1px solid var(--line);border-radius:9px;padding:7px 12px;color:var(--text);font-size:14px;background:none;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:36px 20px 60px}
+.label{font-family:'IBM Plex Mono',monospace;color:var(--emerald);font-size:13px;margin-bottom:8px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin-bottom:14px}
+.sub{color:var(--muted);font-size:18px;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0 10px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpis b{display:block;font-size:26px;color:var(--emerald)} .kpis span{color:var(--muted);font-size:14px}
+h2{font-size:22px;margin:34px 0 10px}
+p,li{color:var(--text);opacity:.92;font-size:16.5px} ul{padding-left:20px} li{margin-bottom:6px}
+figure{margin:18px 0} figure img{width:100%;border-radius:10px;background:#fff;border:1px solid var(--line)}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} .tags span{font-family:'IBM Plex Mono',monospace;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--muted)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px} .cta a{border:1px solid var(--emerald);border-radius:9px;padding:10px 16px;font-weight:600}
+.cta a.main{background:var(--emerald);color:#0E1528}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0}
+</style>
+</head>
+<body>
+<nav><div class="in"><a class="logo" href="/">sal<span>.</span>aboud</a><span class="sp"></span><a class="btn" href="/#projects">&larr; All projects</a><button class="btn" id="themeBtn" aria-label="Switch light or dark theme">&#9788;</button></div></nav>
+<main class="wrap">
+<div class="label">// case study &middot; automation &middot; e-commerce</div>
+<h1>Delivery morning control: warn customers before they call</h1>
+<p class="sub">An n8n workflow that combines orders, carrier data and customer feedback every morning, and tells the team who to warn and where to act.</p>
+<div class="kpis"><div><b>7% &rarr; 32%</b><span>late orders were 7% of orders but 32% of bad reviews</span></div><div><b>2,121</b><span>late orders, all reached 2 days before the promised date</span></div><div><b>12%</b><span>of customers get a message</span></div><div><b>10</b><span>automatic tests, all passing</span></div></div>
+<h2>The problem</h2>
+<p>The data to prevent a bad delivery usually exists, but in separate files. Someone combines them by hand, often after the customer has complained.</p>
+<h2>What I built</h2>
+<figure><img src="../images/morning_control_workflow.jpg" alt="The workflow in n8n" loading="lazy"><figcaption>The workflow, running in n8n.</figcaption></figure><ul><li><b>Checks the data first.</b> If more than 2% of rows are bad, the report stops and the data owner is told.</li><li><b>Decides</b> who to warn, which regions are outside their normal range and what unhappy customers write about.</li><li><b>Optional AI summary</b> that is rejected if one number is not in the data.</li><li><b>Messages in Dutch and English</b> that wait for a person to approve them.</li></ul>
+<h2>Results</h2>
+<figure><img src="../images/morning_control_report.jpg" alt="Example morning report" loading="lazy"><figcaption>An example report, from real orders on 12 March 2018.</figcaption></figure><ul><li>Replayed on five months of history, it reaches every late order two days early by messaging 12% of customers. 56% of those messages were for orders that really were late.</li><li>I also built a smarter risk model. It was no better than the simple rule, so the workflow uses the simple rule.</li></ul>
+<h2>Limits</h2>
+<ul><li>The data comes from Olist, a Brazilian online marketplace, so percentages will differ for another retailer.</li><li>The AI step was tested with scripted answers.</li></ul>
+<div class="tags"><span>n8n</span><span>JavaScript</span><span>Python</span><span>Data quality</span><span>AI checks</span></div>
+<div class="cta"><a class="main" href="https://github.com/salthekal/delivery-morning-control" target="_blank" rel="noopener">See the code on GitHub</a><a href="/cv.pdf" download>Download my CV</a><a href="mailto:salmanwalead@gmail.com">Email me</a></div>
+</main>
+<footer>&copy; 2026 Salman Aboud &middot; <a href="/">salmanaboud.com</a></footer>
+<script>(function(){const b=document.getElementById('themeBtn');let c='dark';try{c=localStorage.getItem('theme')||'dark'}catch(e){}b.innerHTML=c==='light'?'&#9790;':'&#9788;';b.onclick=()=>{c=c==='light'?'dark':'light';if(c==='light')document.documentElement.dataset.theme='light';else delete document.documentElement.dataset.theme;b.innerHTML=c==='light'?'&#9790;':'&#9788;';try{localStorage.setItem('theme',c)}catch(e){}}})();</script>
+</body></html>

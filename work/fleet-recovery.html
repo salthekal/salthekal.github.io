@@ -48,7 +48,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0}
 <div class="label">// case study &middot; operations research</div>
 <h1>Airline schedule recovery: Markov-chain delay propagation and MILP fleet recovery</h1>
 <p class="sub">When one aircraft is late, every flight it flies later can be late too. I measured how that delay spreads and built a model that tells the duty manager which aircraft to swap.</p>
-<div class="kpis"><div><b>21.5%</b><span>less knock-on delay (deterministic)</span></div><div><b>10%</b><span>less under Monte Carlo uncertainty</span></div><div><b>27,916</b><span>delay minutes saved in one month at one hub</span></div><div><b>&lt; 0.1 s</b><span>solve time per window, 3 solvers agree on 98.6%</span></div></div>
+<div class="kpis"><div><b>23%</b><span>less modelled knock-on delay over a full year (21.5% in June)</span></div><div><b>10%</b><span>less under Monte Carlo uncertainty</span></div><div><b>27,916</b><span>delay minutes saved in June at one hub</span></div><div><b>&lt; 0.1 s</b><span>solve time per window, 3 solvers agree on 98.6%</span></div></div>
 <h2>The problem</h2>
 <p>In June 2025, 50% of Southwest's arrival delay minutes were knock-on delay from late aircraft, not new problems. The duty manager's main lever is swapping aircraft at the hub, so a late aircraft takes a later flight with more buffer and an aircraft that is ready takes the urgent one. Under time pressure the best swaps are easy to miss, especially when they need 3 or 4 aircraft moved in a cycle.</p>
 <h2>Data</h2>
@@ -68,9 +68,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0}
 <li>The greedy heuristic captures 96% of the saving. The MILP wins in the hardest windows, where the best answer is a cycle of 3 or 4 aircraft that pairwise swaps cannot find.</li>
 <li>The three solvers agree on 98.6% of windows, each solved in under 0.1 seconds, fast enough for live use.</li></ul>
 <figure><img src="../images/fleet_markov.png" alt="Markov chain transition matrix and recovery curves" loading="lazy"><figcaption>An aircraft 45 to 90 minutes late has only a 51% chance of being on time again within 6 flights. With a tight turn it recovers on the next flight in 0.1% of cases, versus 42% with a loose one.</figcaption></figure>
+<h2>Does it hold for a full year?</h2>
+<ul><li>I reran the study on all of 2025: 7.0 million flights from 14 airlines, processed with PySpark.</li><li>At Denver the model cuts knock-on delay by 23.1% over the year, 205,283 minutes. It works in every month, from 18% in May to 37% in November.</li><li>The Monte Carlo test was run on June only.</li></ul>
 <h2>What I would do next</h2>
 <ul><li>Add crew legality, maintenance and passenger connections as constraints in the same MILP.</li><li>Link windows over the day so a swap in the morning is valued for the evening too.</li></ul>
-<div class="tags"><span>Python</span><span>Pyomo</span><span>Gurobi</span><span>HiGHS</span><span>OR-Tools</span><span>Markov chains</span><span>Monte Carlo</span><span>Claude API</span><span>pytest</span></div>
+<div class="tags"><span>Python</span><span>Pyomo</span><span>Gurobi</span><span>HiGHS</span><span>OR-Tools</span><span>Markov chains</span><span>Monte Carlo</span><span>Claude API</span><span>PySpark</span><span>pytest</span></div>
 <div class="cta"><a class="main" href="https://github.com/salthekal/fleet-recovery-schedule-reliability" target="_blank" rel="noopener">See the code on GitHub</a><a href="/cv.pdf" download>Download my CV</a><a href="mailto:salmanwalead@gmail.com">Email me</a></div>
 </main>
 <footer>&copy; 2026 Salman Aboud &middot; <a href="/">salmanaboud.com</a></footer>

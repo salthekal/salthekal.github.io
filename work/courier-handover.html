@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>When should the courier be sent, so nobody waits? | Salman Aboud</title>
+<meta name="description" content="Couriers in one city lost about 1,200 hours a day waiting for food. A prediction model, cost-based rules and reinforcement learning decide when to send them.">
+<meta name="theme-color" content="#0E1528">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article"><meta property="og:url" content="https://salmanaboud.com/work/courier-handover.html">
+<meta property="og:title" content="When should the courier be sent, so nobody waits? | Salman Aboud"><meta property="og:description" content="Couriers in one city lost about 1,200 hours a day waiting for food. A prediction model, cost-based rules and reinforcement learning decide when to send them.">
+<meta property="og:image" content="https://salmanaboud.com/images/courier_handover_card.jpg"><meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://salmanaboud.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E1528;--navy2:#121B33;--card:#17223F;--line:#26324F;--emerald:#10B981;--text:#E9ECF3;--muted:#98A0B5}
+html[data-theme=light]{--navy:#F6F8FB;--navy2:#EEF2F7;--card:#FFFFFF;--line:#D9DFEA;--text:#111827;--muted:#4B5563}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--text);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--emerald);text-decoration:none} a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:5;background:rgba(14,21,40,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+html[data-theme=light] nav{background:rgba(246,248,251,.92)}
+nav .in{max-width:860px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.logo{font-weight:700;color:var(--text);font-size:18px} .logo span{color:var(--emerald)}
+nav .sp{flex:1}
+.btn{border:1px solid var(--line);border-radius:9px;padding:7px 12px;color:var(--text);font-size:14px;background:none;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:36px 20px 60px}
+.label{font-family:'IBM Plex Mono',monospace;color:var(--emerald);font-size:13px;margin-bottom:8px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin-bottom:14px}
+.sub{color:var(--muted);font-size:18px;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0 10px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpis b{display:block;font-size:26px;color:var(--emerald)} .kpis span{color:var(--muted);font-size:14px}
+h2{font-size:22px;margin:34px 0 10px}
+p,li{color:var(--text);opacity:.92;font-size:16.5px} ul{padding-left:20px} li{margin-bottom:6px}
+figure{margin:18px 0} figure img{width:100%;border-radius:10px;background:#fff;border:1px solid var(--line)}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} .tags span{font-family:'IBM Plex Mono',monospace;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--muted)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px} .cta a{border:1px solid var(--emerald);border-radius:9px;padding:10px 16px;font-weight:600}
+.cta a.main{background:var(--emerald);color:#0E1528}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0}
+</style>
+</head>
+<body>
+<nav><div class="in"><a class="logo" href="/">sal<span>.</span>aboud</a><span class="sp"></span><a class="btn" href="/#projects">&larr; All projects</a><button class="btn" id="themeBtn" aria-label="Switch light or dark theme">&#9788;</button></div></nav>
+<main class="wrap">
+<div class="label">// case study &middot; reinforcement learning &middot; food delivery</div>
+<h1>When should the courier be sent, so nobody waits?</h1>
+<p class="sub">Too early, and the courier stands at the counter. Too late, and the food goes cold. I measured the problem on 538,465 real food orders, then built and tested a full decision system for it.</p>
+<div class="kpis"><div><b>1,200 h</b><span>lost by couriers every day in one city, waiting for food</span></div><div><b>85%</b><span>of that from couriers who set off over 8 minutes early</span></div><div><b>12%</b><span>lower modelled cost per order when couriers are short</span></div><div><b>3 ms</b><span>per decision in the working service</span></div></div>
+<h2>The problem</h2>
+<p>Delivery platforms decide many times a minute whether to send a courier to a restaurant now or wait. The data never shows when a courier arrived, so the waiting is hidden.</p>
+<h2>Data</h2>
+<ul><li>Real orders from Meituan (INFORMS TSL challenge): 8 days, 4,881 couriers and 4,926 restaurants in one city.</li></ul>
+<h2>What I built</h2>
+<ul><li><b>Hidden waiting time:</b> worked out from where and when each courier finished the previous stop.</li><li><b>Ready-time model:</b> predicts when food will be ready as a range, not one number (LightGBM, calibrated within about 1 point on later days).</li><li><b>Simulator in C:</b> replays real orders and courier shifts, with declined offers and uncertain travel times.</li><li><b>Decision policies:</b> fixed timing, prediction-based timing, a cost rule, and a reinforcement learning policy in PyTorch that chooses every minute to send or hold.</li><li><b>Service:</b> FastAPI with a safe fallback, a shadow mode, drift monitoring and 13 tests.</li></ul>
+<h2>Results</h2>
+<figure><img src="../images/courier_handover.jpg" alt="Minutes lost by early departure, and cost per order by policy" loading="lazy"><figcaption>Left: measured on real orders. Right: replay on three days no model had seen.</figcaption></figure><ul><li><b>When couriers are short,</b> reinforcement learning cut the modelled cost per order by 12.3% against a tuned fixed rule (95% range 5.3% to 18.5%) and by 5.1% against the best simple rule.</li><li><b>With enough couriers it adds nothing.</b> A simple rule is just as good.</li><li><b>Better kitchen information is worth more than a smarter algorithm:</b> halving the prediction error saves about 9% at normal staffing.</li><li><b>The usual live test would hide the gain.</b> Switching policies every hour or two shows less than half of the true effect, because the backlog spills over. Testing whole days per zone fixes it.</li></ul>
+<h2>Limits</h2>
+<ul><li>The policy results come from a replay, not live orders. The main setting assumes slower kitchens and two orders per courier, to be closer to Europe. These are my assumptions, not figures from any company.</li><li>This research was supported by data provided by Meituan. It is an independent, non-commercial study.</li></ul>
+<div class="tags"><span>Python</span><span>C</span><span>LightGBM</span><span>PyTorch</span><span>Reinforcement learning</span><span>FastAPI</span><span>Docker</span><span>pytest</span></div>
+<div class="cta"><a class="main" href="https://github.com/salthekal/courier-handover-timing" target="_blank" rel="noopener">See the code on GitHub</a><a href="/cv.pdf" download>Download my CV</a><a href="mailto:salmanwalead@gmail.com">Email me</a></div>
+</main>
+<footer>&copy; 2026 Salman Aboud &middot; <a href="/">salmanaboud.com</a></footer>
+<script>(function(){const b=document.getElementById('themeBtn');let c='dark';try{c=localStorage.getItem('theme')||'dark'}catch(e){}b.innerHTML=c==='light'?'&#9790;':'&#9788;';b.onclick=()=>{c=c==='light'?'dark':'light';if(c==='light')document.documentElement.dataset.theme='light';else delete document.documentElement.dataset.theme;b.innerHTML=c==='light'?'&#9790;':'&#9788;';try{localStorage.setItem('theme',c)}catch(e){}}})();</script>
+</body></html>

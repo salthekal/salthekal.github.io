@@ -279,6 +279,8 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;font-f
 .map-note{margin:0 16px 14px;padding:10px 14px;border:1px dashed var(--line);border-radius:10px;font-size:14px;color:var(--muted);min-height:46px}
 .map-note b{color:var(--emerald);font-family:'IBM Plex Mono',monospace;font-weight:500}
 .pstat{display:inline-flex;align-items:center;gap:6px}
+.methods{margin-top:16px}.mths{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.mths span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14.5px}
+.pcov .pimg.fill{object-fit:cover;object-position:top;width:100%;height:100%;padding:0}.pcov .pimg.mid{object-position:center}
 /* ribbon */
 .ribbon{margin-top:26px;display:grid;gap:14px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .rrow{display:flex;gap:14px;width:max-content;animation:scroll 45s linear infinite}
@@ -413,7 +415,7 @@ html[data-theme=light] #bg{opacity:.25}
       <div class="sc-caps" aria-hidden="true">
         <div class="cap on"><i>01</i><span><b>Collision</b>Detector physics at CERN</span></div>
         <div class="cap"><i>02</i><span><b>Tracks</b>Raw signals become clean data</span></div>
-        <div class="cap"><i>03</i><span><b>Network</b>6 cities, 300+ couriers, 80k orders a month</span></div>
+        <div class="cap"><i>03</i><span><b>Network</b>6 cities, 300+ couriers, 11 delivery partners</span></div>
       </div>
     </div>
     <div class="sc-cue" aria-hidden="true">scroll<i></i></div>
@@ -424,8 +426,8 @@ html[data-theme=light] #bg{opacity:.25}
   <div class="status">
     <div class="sbox live"><small>Open to work</small><b><span class="dot"></span>Netherlands, from early 2027</b><span class="sfocus">Data science &middot; Operations research &middot; Supply chain analytics</span></div>
     <div class="sbox"><small>Right to work</small><b>No work permit needed in year 1 (orientation year)</b></div>
-    <div class="sbox"><small>Experience</small><b>3+ years in data and operations: 3PL across 6 cities, retail stock in Italy</b></div>
-    <a class="sbox slink" href="work/fleet-recovery.html"><small>Latest case study</small><b>21.5% less delay on 121,152 real flights &rarr;</b></a>
+    <div class="sbox"><small>Experience</small><b>Almost 4 years in data and operations: 3PL across 6 cities, retail stock in Italy</b></div>
+    <a class="sbox slink" href="work/courier-handover.html"><small>Latest case study</small><b>1,200 courier hours lost a day, and how to win them back &rarr;</b></a>
   </div>
   <button class="sumbtn" id="tlOpen">&#9889; The 30-second version</button>
 
@@ -448,8 +450,8 @@ html[data-theme=light] #bg{opacity:.25}
     <div class="pipe-head"><span>event_display.py &middot; from collision to decision</span><b class="pstat"><span class="dot"></span><span id="pstatus">reconstructing</span></b></div>
     <canvas id="evc" role="img" aria-label="Particle tracks burst from a collision point, then settle into a pipeline: raw data, clean, model, decision"></canvas>
     <div class="counters">
-      <div><b>10k &rarr; 80k</b><span>monthly orders in 2 years (Future Link, 6 Saudi cities)</span></div>
-      <div><b>300+</b><span>couriers and 11 delivery partners</span></div>
+      <div><b>100 &rarr; 300+</b><span>couriers in 2 years (Future Link, 6 Saudi cities)</span></div>
+      <div><b>Every day</b><span>my courier model runs and flags 15 to 20 couriers for a check</span></div>
       <div><b>~100x</b><span>faster than the standard fit (my ML model for CERN detector data)</span></div>
       <div><b>70 to 80%</b><span>of a client&#8217;s debts recovered (Talos Debt Collection)</span></div>
     </div>
@@ -465,14 +467,14 @@ html[data-theme=light] #bg{opacity:.25}
   <h2>A physicist&#8217;s mind, applied to data and AI.</h2>
   <p class="lead">Physics trained me to reduce a messy world to the few variables that matter, to respect uncertainty, and to trust evidence over opinion. I have applied the same discipline from simulating particle detectors for CERN to running a delivery network across six cities, and now to building AI systems.</p>
   <div class="stats">
-    <div class="stat spot"><b data-to="80" data-pre="10k to " data-suf="k">0</b><span>monthly orders in 2 years at Future Link</span></div>
+    <div class="stat spot"><b data-to="300" data-pre="100 to " data-suf="+">0</b><span>couriers in 2 years at Future Link</span></div>
     <div class="stat spot"><b data-to="80" data-pre="70 to " data-suf="%">0</b><span>of a client&#8217;s debts recovered with Talos Debt Collection</span></div>
     <div class="stat spot"><b data-to="40" data-pre="up to " data-suf="%">0</b><span>less manual data work with 3PLink, the platform I built</span></div>
     <div class="stat spot"><b data-to="2">0</b><span>peer-reviewed publications</span></div>
   </div>
   </div>
   <div class="about-text">
-    <p>At <b>Future Link for Logistics</b> I lead data and operations for 300+ couriers, 184 vehicles and 11 delivery partners across six Saudi cities. I treat the network like a system to be measured and modelled: capacity, payouts, anomalies and growth, all run from 3PLink, the platform I built.</p>
+    <p>At <b>Future Link for Logistics</b> I lead data and operations for 300+ couriers, 184 vehicles and 11 delivery partners across six Saudi cities. I treat the network like a system to be measured and modelled: capacity, payouts, anomalies and growth, all run from 3PLink, the platform I built. A machine learning model I built runs every day and flags the couriers a supervisor should check.</p>
     <p>At <b>Talos for Data &amp; AI Solutions</b>, the consultancy I co-founded, I design and build every product myself with AI coding agents, and I check AI output line by line. Debt collection, AI quotations, cost estimation: each one starts as a model of the problem and ends as a tool with measured results.</p>
   </div>
 </section>
@@ -495,19 +497,25 @@ html[data-theme=light] #bg{opacity:.25}
   <div class="label">// stack</div>
   <h2>Tools, grouped by where they sit in the flow.</h2>
   <div class="stack">
-    <div class="group spot"><h3>1. Collect</h3><p>Getting data out of apps, files and systems</p>
-      <div class="chips" data-tools="Python,SQL,REST APIs,Power Automate,Excel,Git"></div></div>
+    <div class="group spot"><h3>1. Collect &amp; automate</h3><p>Getting data out of apps, files and systems, without manual work</p>
+      <div class="chips" data-tools="Python,SQL,REST APIs,n8n,Zapier,Power Automate,Google Sheets,Excel"></div></div>
     <div class="group spot"><h3>2. Store &amp; model</h3><p>Clean, reliable tables</p>
-      <div class="chips" data-tools="Snowflake,PostgreSQL,KNIME,Dataiku,Docker,Linux"></div></div>
-    <div class="group spot"><h3>3. AI &amp; analysis</h3><p>Models, agents and statistics</p>
-      <div class="chips" data-tools="OpenAI,Anthropic,Hugging Face,PyTorch,scikit-learn,pandas,NumPy,Jupyter,Gurobi,Pyomo,OR-Tools,HiGHS"></div></div>
+      <div class="chips" data-tools="Snowflake,PostgreSQL,DuckDB,PySpark,MongoDB,pandas,NumPy,Jupyter,KNIME,Dataiku"></div></div>
+    <div class="group spot"><h3>3. Model &amp; optimize</h3><p>Machine learning and the best decision</p>
+      <div class="chips" data-tools="PyTorch,LightGBM,XGBoost,scikit-learn,Gurobi,CPLEX,Pyomo,PuLP,OR-Tools,HiGHS"></div></div>
     <div class="group spot"><h3>4. Show &amp; decide</h3><p>Dashboards people actually use</p>
-      <div class="chips" data-tools="Tableau,Power BI,Looker Studio,Streamlit,Salesforce,Copilot"></div></div>
-    <div class="group spot"><h3>5. Business systems</h3><p>Where operations live</p>
-      <div class="chips" data-tools="SAP,Microsoft Dynamics,Odoo,Oracle,HubSpot,Zoho"></div></div>
-    <div class="group spot"><h3>6. Science &amp; cloud</h3><p>From CERN simulations to cloud builds</p>
+      <div class="chips" data-tools="Tableau,Power BI,Looker Studio,Streamlit"></div></div>
+    <div class="group spot"><h3>5. Build &amp; run</h3><p>From a model to a service that keeps working</p>
+      <div class="chips" data-tools="FastAPI,Flask,Docker,Git,GitHub Actions,pytest,Linux"></div></div>
+    <div class="group spot"><h3>6. AI tools</h3><p>What I build with every day, and check line by line</p>
+      <div class="chips" data-tools="Claude Code,Cursor,Anthropic,OpenAI,Hugging Face,Copilot"></div></div>
+    <div class="group spot"><h3>7. Business systems</h3><p>Where operations live</p>
+      <div class="chips" data-tools="SAP,Salesforce,Microsoft Dynamics,Odoo,Oracle,HubSpot,Zoho"></div></div>
+    <div class="group spot"><h3>8. Science &amp; cloud</h3><p>From CERN simulations to cloud builds</p>
       <div class="chips" data-tools="C++,MATLAB,ROOT,Geant4,LaTeX,Azure,AWS,Google Cloud"></div></div>
   </div>
+  <div class="group spot methods"><h3>Methods</h3><p>The thinking behind the tools, each one used in a project below</p>
+    <div class="mths"><span>Reinforcement learning</span><span>Mixed-integer optimization</span><span>Decisions under uncertainty</span><span>Monte Carlo simulation</span><span>Markov chains</span><span>Demand forecasting</span><span>Quantile and survival models</span><span>Anomaly detection</span><span>A/B and switchback tests</span><span>Model monitoring</span><span>Metaheuristics</span><span>Geospatial analysis</span><span>AI agents</span><span>Data quality checks</span></div></div>
   <div class="langs">
     <div class="group spot"><h3>Programming languages</h3><p>What I write every week</p>
       <div class="lang"><span>Python</span><div class="bar"><i data-w="92"></i></div><span>daily</span></div>
@@ -549,19 +557,59 @@ html[data-theme=light] #bg{opacity:.25}
   </div>
   <div class="projects" id="plist">
     <article class="proj spot" data-c="ops data ai">
+      <div class="pcov"><img class="pimg fill" src="images/courier_handover_card.jpg" alt="1,200 courier hours lost every day in one city, waiting for food" loading="lazy"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">REINFORCEMENT LEARNING &middot; FOOD DELIVERY</span></div>
+      <h3>When should the courier be sent, so nobody waits? <span class="newb">NEW</span></h3>
+      <div class="big"><b>1,200 h</b><span>lost a day by couriers in one city</span></div>
+      <div class="psr"><p><b>Problem</b>Couriers sent too early wait at the restaurant; sent too late, the food goes cold.</p><p><b>Solution</b>Recovered the hidden waiting time in 538,465 real orders, predicted when food is ready, and compared cost-based rules with a reinforcement learning policy, built as a working service.</p></div>
+      <div class="result">12% lower modelled cost per order when couriers are short; no gain when there are plenty</div>
+      <div class="ptools"><span>PyTorch</span><span>LightGBM</span><span>FastAPI</span><span>C</span></div>
+      <div class="pbtns"><a class="pbtn main" href="work/courier-handover.html">Read case study &rarr;</a><a class="pbtn" href="https://github.com/salthekal/courier-handover-timing" target="_blank" rel="noopener">Code &rarr;</a></div>
+    </article>
+    <article class="proj spot" data-c="ops data">
+      <div class="pcov"><img class="pimg" src="images/plane_or_truck_map.jpg" alt="Map of express lanes that stay on a plane or move to truck" loading="lazy"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">OPERATIONS RESEARCH &middot; EXPRESS FREIGHT</span></div>
+      <h3>Plane or truck? Express network design <span class="newb">NEW</span></h3>
+      <div class="big"><b>76%</b><span>lower cost on four lanes</span></div>
+      <div class="psr"><p><b>Problem</b>Which short express lanes should move from plane to truck, and what does it cost in transit time?</p><p><b>Solution</b>A network design model in PuLP on 11,513 real cargo flights at Cincinnati, checked with simulated annealing, with what-if questions in plain English.</p></div>
+      <div class="result">Whole network 4.3% cheaper in the model, for 4 to 6 hours longer transit on the lanes that move</div>
+      <div class="ptools"><span>PuLP</span><span>HiGHS</span><span>MILP</span><span>Claude API</span></div>
+      <div class="pbtns"><a class="pbtn main" href="work/plane-or-truck.html">Read case study &rarr;</a><a class="pbtn" href="https://github.com/salthekal/express-air-to-truck" target="_blank" rel="noopener">Code &rarr;</a></div>
+    </article>
+    <article class="proj spot" data-c="ops data ai eu">
+      <div class="pcov"><img class="pimg" src="images/nl_restaurants_map.jpg" alt="Map of Dutch towns where Uber Eats should add restaurants first" loading="lazy"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">STRATEGY &middot; NETHERLANDS</span></div>
+      <h3>Where should Uber Eats add restaurants in the Netherlands? <span class="newb">NEW</span></h3>
+      <div class="big"><b>25</b><span>mid-size towns to attack first</span></div>
+      <div class="psr"><p><b>Problem</b>Uber Eats has 39% of Dutch listings on the two big apps, yet the two are level in Amsterdam. Where is the gap?</p><p><b>Solution</b>Demand and supply modelled for 14,222 neighbourhoods, a sign-up plan, 2,000 stress tests and AI agents whose numbers are checked by code.</p></div>
+      <div class="result">About 450 sign-ups would raise choice from an estimated 15 to 25 restaurants per customer</div>
+      <div class="ptools"><span>Python</span><span>Geospatial</span><span>AI agents</span></div>
+      <div class="pbtns"><a class="pbtn main" href="work/where-to-add-restaurants.html">Read case study &rarr;</a><a class="pbtn" href="https://github.com/salthekal/nl-selection-gap" target="_blank" rel="noopener">Code &rarr;</a></div>
+    </article>
+    <article class="proj spot" data-c="ai ops data">
+      <div class="pcov"><img class="pimg fill" src="images/morning_control_report.jpg" alt="Example morning report on late orders" loading="lazy"></div>
+      <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">AUTOMATION &middot; E-COMMERCE</span></div>
+      <h3>Delivery morning control in n8n <span class="newb">NEW</span></h3>
+      <div class="big"><b>32%</b><span>of bad reviews came from the 7% of orders that were late</span></div>
+      <div class="psr"><p><b>Problem</b>Late deliveries were 7% of orders but caused 32% of bad reviews, and the data sat in separate files.</p><p><b>Solution</b>An n8n workflow that checks the data every morning, flags regions and prepares customer messages, with an AI summary that is rejected if one number is wrong.</p></div>
+      <div class="result">Replayed on real history: every late order reached 2 days early by messaging 12% of customers</div>
+      <div class="ptools"><span>n8n</span><span>JavaScript</span><span>Python</span></div>
+      <div class="pbtns"><a class="pbtn main" href="work/morning-control.html">Read case study &rarr;</a><a class="pbtn" href="https://github.com/salthekal/delivery-morning-control" target="_blank" rel="noopener">Code &rarr;</a></div>
+    </article>
+    <article class="proj spot" data-c="ops data ai">
       <div class="pcov"><img class="pimg" src="images/fleet_policies.png" alt="Knock-on delay minutes by recovery policy at Denver, June 2025" loading="lazy"></div>
       <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">OPERATIONS RESEARCH &middot; AVIATION</span></div>
-      <h3>Airline schedule recovery: Markov chains and MILP <span class="newb">NEW</span></h3>
-      <div class="big"><b>21.5%</b><span>less knock-on delay</span></div>
-      <div class="psr"><p><b>Problem</b>Half of all delay minutes come from late aircraft passing delay to their next flights, and duty managers swap aircraft by hand.</p><p><b>Solution</b>A Markov chain of delay propagation from 95,437 real flight pairs and a MILP tail-swap model (Pyomo with Gurobi, HiGHS and OR-Tools) on 121,152 real US flights, with a GenAI briefing for the duty manager.</p></div>
-      <div class="result">21.5% less knock-on delay: 27,916 minutes in one month at one hub &middot; 10% under Monte Carlo uncertainty</div>
-      <div class="ptools"><span>Python</span><span>Pyomo</span><span>Gurobi</span><span>HiGHS</span><span>OR-Tools</span><span>Claude API</span></div>
+      <h3>Airline schedule recovery: Markov chains and MILP</h3>
+      <div class="big"><b>23%</b><span>less knock-on delay</span></div>
+      <div class="psr"><p><b>Problem</b>Half of all delay minutes come from late aircraft passing delay to their next flights, and duty managers swap aircraft by hand.</p><p><b>Solution</b>A Markov chain of delay propagation from 95,437 real flight pairs and a MILP tail-swap model (Pyomo with Gurobi, HiGHS and OR-Tools) tested on a full year of real US flights (7 million, PySpark), with an app where a manager can try any delay.</p></div>
+      <div class="result">23% less modelled knock-on delay at Denver over 2025: 205,283 minutes &middot; 10% under Monte Carlo uncertainty in June</div>
+      <div class="ptools"><span>Python</span><span>Pyomo</span><span>Gurobi</span><span>HiGHS</span><span>OR-Tools</span><span>PySpark</span></div>
       <div class="pbtns"><a class="pbtn main" href="work/fleet-recovery.html">Read case study &rarr;</a><a class="pbtn" href="https://github.com/salthekal/fleet-recovery-schedule-reliability" target="_blank" rel="noopener">Code &rarr;</a></div>
     </article>
     <article class="proj spot" data-c="ops data eu">
-      <div class="pcov"><img class="pimg" src="images/amsterdam_hubs.png" alt="Map of 4 optimised same-day delivery hubs in Amsterdam" loading="lazy"></div>
+      <div class="pcov"><img class="pimg fill mid" src="images/amsterdam_hubs.png" alt="Map of 4 optimised same-day delivery hubs in Amsterdam" loading="lazy"></div>
       <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">OPTIMISATION &middot; NETHERLANDS</span></div>
-      <h3>Same-day delivery hubs for Amsterdam <span class="newb">NEW</span></h3>
+      <h3>Same-day delivery hubs for Amsterdam</h3>
       <div class="big"><b>70.5%</b><span>of senders within a 10-minute ride</span></div>
       <div class="psr"><p><b>Problem</b>Where should a same-day courier service put its first hubs so the most likely senders are within a 10-minute bike ride?</p><p><b>Solution</b>Scored 23,486 real businesses, smoothed demand on H3 hexagons with empirical Bayes and solved a maximum-coverage MILP (SciPy HiGHS), tested with 200 bootstrap runs.</p></div>
       <div class="result">4 hubs reach 70.5% of expected senders vs 44.0% for the densest areas and 48.0% for distance circles</div>
@@ -571,7 +619,7 @@ html[data-theme=light] #bg{opacity:.25}
     <article class="proj spot" data-c="ai data">
       <div class="pcov"><img class="pimg" src="images/pge_risk.png" alt="Churn risk model lift by contact budget" loading="lazy"></div>
       <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">AI AGENT &middot; CRM</span></div>
-      <h3>Partner Growth Engine <span class="newb">NEW</span></h3>
+      <h3>Partner Growth Engine</h3>
       <div class="big"><b>84 of 157</b><span>future churners found with a 20% budget</span></div>
       <div class="psr"><p><b>Problem</b>Which partner needs help today, what should we suggest, and when should a person take over?</p><p><b>Solution</b>Churn risk model backtested on 33,052 real seller-months, a next-best-action playbook, 4 CRM journeys and a Claude agent that explains each action from approved facts only.</p></div>
       <div class="result">At a 20% contact budget it finds 84 of 157 future churners (ROC-AUC 0.80)</div>
@@ -612,9 +660,9 @@ html[data-theme=light] #bg{opacity:.25}
       <div class="pcov gen" aria-hidden="true"></div>
       <div class="ptop"><span class="dico" aria-hidden="true"></span><span class="tag">LOGISTICS &middot; GROWTH</span></div>
       <h3>Scaling a last-mile fleet</h3>
-      <div class="big"><b>10k &rarr; 80k</b><span>orders a month</span></div>
-      <div class="psr"><p><b>Problem</b>Grow orders and couriers across new cities on a tight budget.</p><p><b>Solution</b>Won more delivery platforms, launched Riyadh with ads, partner promotions and referral offers, measured return on each channel.</p></div>
-      <div class="result">Orders 10k to 80k a month &middot; couriers 150 to almost 300 &middot; cost per new courier down 40%</div>
+      <div class="big"><b>100 &rarr; 300+</b><span>couriers in 2 years</span></div>
+      <div class="psr"><p><b>Problem</b>Grow the courier fleet across new cities on a tight budget.</p><p><b>Solution</b>Won more delivery platforms, launched Riyadh with ads, partner promotions and referral offers, measured return on each channel.</p></div>
+      <div class="result">Couriers from about 100 to more than 300 &middot; cost per new courier down 40%</div>
       <div class="ptools"><span>A/B tests</span><span>Channel ROI</span></div>
     </article>
     <article class="proj spot" data-c="ai data">
@@ -817,9 +865,9 @@ html[data-theme=light] #bg{opacity:.25}
   <h2>Where I have worked.</h2>
   <div class="timeline">
     <div class="job"><div class="when">2026 to present</div><h3>Co-founder &amp; CEO</h3><div class="org">Talos for Data &amp; AI Solutions &middot; Jeddah, Saudi Arabia</div>
-      <ul><li>Designed and built every Talos product, including Talos Debt Collection and an AI cost estimation system.</li><li>Run the full cycle: find clients, scope the problem, build, launch and support.</li></ul></div>
+      <ul><li>Designed and built every Talos product with AI coding agents, including Talos Debt Collection and an AI cost estimation system.</li><li>Built automation workflows with n8n, Zapier and Power Automate, such as booking and dental clinic workflows.</li><li>Run the full cycle: find clients, scope the problem, build, launch and support.</li></ul></div>
     <div class="job"><div class="when">Mar 2023 to present (part-time until Apr 2024)</div><h3>Data &amp; Operations Lead</h3><div class="org">Future Link for Logistics &middot; 6 Saudi cities</div>
-      <ul><li>Grew monthly orders from about 10,000 to 80,000 and active couriers from 150 to almost 300 in 2 years.</li><li>Built 3PLink, cutting manual data work by up to 40%; revenue up almost 15% year over year.</li><li>Run settlements across Keeta, HungerStation, Jahez, ToYou, Mrsool and more.</li></ul></div>
+      <ul><li>Helped grow the fleet from about 100 to more than 300 couriers in 2 years by winning new delivery platforms and opening new cities.</li><li>Built, deployed and run a courier behaviour model (ROC-AUC 0.90). It runs every day, flags 15 to 20 couriers for their supervisors, and is retrained from their feedback.</li><li>Re-analyse deals when platforms change prices or contracts, and adjust our prices and courier pay to protect profit.</li><li>Built 3PLink, cutting manual data work by up to 40%; revenue up almost 15% year over year.</li><li>Run settlements across Keeta, HungerStation, Jahez, ToYou, Mrsool and more.</li></ul></div>
     <div class="job"><div class="when">Jan 2023 to Jul 2023</div><h3>AI Researcher (freelance, remote)</h3><div class="org">Upwork &middot; Australian client</div>
       <ul><li>Built and deployed an AI grading workflow, validated against human-graded results.</li></ul></div>
     <div class="job"><div class="when">Oct 2022 to Apr 2024</div><h3>MSc Thesis Researcher</h3><div class="org">University of Padova, INFN Padova &amp; CERN CLEAR</div>
@@ -837,9 +885,9 @@ html[data-theme=light] #bg{opacity:.25}
   </div>
   <div class="label" style="margin-top:10px">// education &amp; training</div>
   <div class="edu">
-    <div><b>2021 to 2024</b><h3>MSc Physics</h3><p>University of Padova &middot; 104/110 &middot; thesis at CERN / INFN &middot; Erasmus exchange in Zagreb</p></div>
+    <div><b>2020 to 2024</b><h3>MSc Physics</h3><p>University of Padova &middot; 104/110 &middot; thesis at CERN / INFN &middot; Erasmus exchange in Zagreb</p></div>
     <div><b>2016 to 2020</b><h3>BSc Physics</h3><p>Islamic University of Madinah &middot; ranked 1st &middot; GPA 4.9/5.0</p></div>
-    <div><b>Certificates</b><h3>Data &amp; AI</h3><p>Google Data Analytics, Google Business Intelligence, Dataiku (4 certificates), DeepLearning.AI Machine Learning, IBM Agentic AI</p></div>
+    <div><b>Certificates</b><h3>Data &amp; AI</h3><p>Google Data Analytics, Google Business Intelligence, Dataiku (4 certificates), DeepLearning.AI Machine Learning, IBM Agentic AI, Snowflake Hands-On Essentials</p></div>
   </div>
 </section>
 
@@ -865,7 +913,7 @@ html[data-theme=light] #bg{opacity:.25}
       <a href="https://github.com/salthekal" target="_blank" rel="noopener"><small>github</small>salthekal</a>
       <a href="tel:+3197010277908"><small>phone</small>+31 970 1027 7908</a>
       <a href="https://wa.me/966547706607" target="_blank" rel="noopener"><small>whatsapp</small>+966 54 770 6607</a>
-      <div><small>location</small>Roelofarendsveen, Netherlands &middot; open to relocate</div>
+      <div><small>location</small>Relocating to the Netherlands, early 2027 &middot; open to any city</div>
     </div>
     <div class="cta" style="margin:0">
       <a href="mailto:salmanwalead@gmail.com" class="btn primary">Email me</a><button class="btn copybtn2" type="button" data-copy="salmanwalead@gmail.com">Copy email</button>
@@ -886,10 +934,12 @@ html[data-theme=light] #bg{opacity:.25}
     <p class="tl-line">MSc Physics with a CERN / INFN thesis. I lead data and operations for a 300+ courier network, co-founded a Data &amp; AI consultancy, and build AI systems that are measured, tested and used.</p>
     <div class="tl-chips"><span>Open to work</span><span>Full-time</span><span>On-site, hybrid or remote</span><span>Anywhere in the Netherlands</span><span>Orientation year permit</span></div>
     <div class="tl-h">Core skills</div>
-    <div class="tl-tools" data-tl="Python,SQL,Gurobi,Pyomo,OR-Tools,Snowflake,PyTorch,scikit-learn,Anthropic,Power BI,SAP"></div>
+    <div class="tl-tools" data-tl="Python,SQL,PyTorch,LightGBM,Gurobi,OR-Tools,PySpark,Snowflake,FastAPI,Claude Code,n8n,Power BI"></div>
     <div class="tl-h">Projects</div>
     <div class="tl-list">
-      <a href="work/fleet-recovery.html"><b>Airline schedule recovery: Markov chains and MILP</b><span>Pyomo, Gurobi, OR-Tools on 121,152 real flights</span></a>
+      <a href="work/courier-handover.html"><b>When should the courier be sent, so nobody waits?</b><span>Reinforcement learning and LightGBM on 538,465 real orders</span></a>
+      <a href="work/plane-or-truck.html"><b>Plane or truck? Express network design</b><span>MILP in PuLP on 11,513 real cargo flights</span></a>
+      <a href="work/fleet-recovery.html"><b>Airline schedule recovery: Markov chains and MILP</b><span>Pyomo, Gurobi and PySpark on 7 million real flights</span></a>
       <a href="https://github.com/salthekal/3PLink" target="_blank" rel="noopener"><b>3PLink: operations platform for a 6-city fleet</b><span>React, TypeScript, PostgreSQL and Anthropic API</span></a>
       <a href="https://github.com/salthekal/hungerstation-wastage-reduction" target="_blank" rel="noopener"><b>Failed-order reduction model</b><span>Python, gradient boosting and a lever simulator</span></a>
       <a href="https://github.com/salthekal/luxe-digit" target="_blank" rel="noopener"><b>Machine learning for CERN detector data</b><span>PyTorch, Geant4, ROOT and Docker</span></a>
@@ -901,7 +951,7 @@ html[data-theme=light] #bg{opacity:.25}
       <div><b>MSc Physics</b><span>University of Padova, 104/110, thesis at INFN and CERN</span></div>
       <div><b>BSc Physics</b><span>Islamic University of Madinah, ranked 1st, GPA 4.9 / 5</span></div>
       <div><b>Research &amp; publications</b><span>KAUST, CNR-IFN entangled photons, 2 peer-reviewed papers</span></div>
-      <div><b>Certifications</b><span>Google Data Analytics, Dataiku (4), DeepLearning.AI ML, IBM Agentic AI</span></div>
+      <div><b>Certifications</b><span>Google Data Analytics, Dataiku (4), DeepLearning.AI ML, IBM Agentic AI, Snowflake</span></div>
     </div>
     <div class="tl-btns">
       <a class="main" href="cv.pdf" download>Download CV</a>
@@ -1160,8 +1210,8 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
     help: 'Commands: whoami, about, skills, projects, experience, education, contact, cv, game, clear',
     whoami: 'Salman (Sal) Aboud: physicist by training, data and AI builder by practice, always learning.',
     about: 'I turn messy operations into clean data and working AI systems.\nCo-founder of Talos for Data & AI Solutions. Data & Operations Lead at Future Link for Logistics.',
-    skills: 'Python, SQL, Snowflake, Dataiku, KNIME, LLMs and RAG, PyTorch, Tableau, Power BI,\nSAP, Microsoft Dynamics, Odoo, Salesforce, Power Automate, Geant4, ROOT',
-    projects: 'Full list with GitHub links in the Projects section.\n0. Airline schedule recovery: Markov chains + MILP (21.5% less knock-on delay)\n1. 3PLink operations platform (up to 40% less manual work)\n2. Talos Debt Collection (70 to 80% of debts recovered)\n3. Fleet scaling: 10k to 80k orders a month\n4. AI cost estimation system\n5. Sapphire detector simulation for CERN / DESY',
+    skills: 'Python, SQL, PySpark, Snowflake, PyTorch, LightGBM, reinforcement learning, Gurobi, OR-Tools,\nFastAPI, Docker, Claude Code, Cursor, n8n, Zapier, Power Automate, Tableau, Power BI, SAP, Odoo, Geant4',
+    projects: 'Full list with GitHub links in the Projects section.\n0. When should the courier be sent? Reinforcement learning on 538,465 orders\n1. Plane or truck? Express network design (76% lower cost on 4 lanes)\n2. Airline schedule recovery: Markov chains + MILP (23% less knock-on delay)\n3. 3PLink operations platform (up to 40% less manual work)\n4. Talos Debt Collection (70 to 80% of debts recovered)\n5. Fleet scaling: about 100 to more than 300 couriers\n6. AI cost estimation system\n7. Sapphire detector simulation for CERN / DESY',
     experience: '2026 to now   Co-founder & CEO, Talos\n2023 to now   Data & Operations Lead, Future Link\n2022 to 2024  MSc thesis researcher, INFN Padova & CERN CLEAR\n2022 to 2023  Operations Data Analyst, Barcode Italia (part-time)\n2023          AI Researcher, Upwork (freelance)\n2019 to 2021  Research roles: KAUST, Madinah, CNR-IFN',
     education: 'MSc Physics, University of Padova (104/110)\nBSc Physics, Islamic University of Madinah (1st, 4.9/5.0)',
     contact: 'salmanwalead@gmail.com  |  +31 970 1027 7908  |  WhatsApp +966 54 770 6607\nlinkedin.com/in/salman-aboud  |  github.com/salthekal',
@@ -1212,6 +1262,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
     'scikit-learn':'scikitlearn','pandas':'pandas','NumPy':'numpy','Jupyter':'jupyter','Tableau':'#Tb','Power BI':'bars','Looker Studio':'looker','Streamlit':'streamlit','Salesforce':'salesforce','Copilot':'githubcopilot',
     'SAP':'sap','Microsoft Dynamics':'#D365','Odoo':'odoo','Oracle':'oracle','HubSpot':'hubspot','Zoho':'zoho','C++':'cplusplus','MATLAB':'matlab','ROOT':'root',
     'Geant4':'#G4','LaTeX':'latex','Azure':'azure','AWS':'aws','Google Cloud':'googlecloud','GitHub':'github','Gurobi':'gurobi','Pyomo':'#Py','OR-Tools':'google','HiGHS':'#Hi',
+    'n8n':'n8n','Zapier':'zapier','Google Sheets':'googlesheets','PySpark':'apachespark','MongoDB':'mongodb','FastAPI':'fastapi','Flask':'flask','GitHub Actions':'githubactions','pytest':'pytest','Cursor':'cursor','LightGBM':'#LG','XGBoost':'#XG','CPLEX':'#CP','PuLP':'#Pu',
     'React':'react','TypeScript':'typescript','Claude Code':'claude'
   };
   function tool(name){

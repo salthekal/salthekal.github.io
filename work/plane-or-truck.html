@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plane or truck? Express network design | Salman Aboud</title>
+<meta name="description" content="A network design model on 11,513 real cargo flights: moving four short lanes from plane to truck cuts their modelled cost by 76%.">
+<meta name="theme-color" content="#0E1528">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article"><meta property="og:url" content="https://salmanaboud.com/work/plane-or-truck.html">
+<meta property="og:title" content="Plane or truck? Express network design | Salman Aboud"><meta property="og:description" content="A network design model on 11,513 real cargo flights: moving four short lanes from plane to truck cuts their modelled cost by 76%.">
+<meta property="og:image" content="https://salmanaboud.com/images/plane_or_truck_map.jpg"><meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://salmanaboud.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E1528;--navy2:#121B33;--card:#17223F;--line:#26324F;--emerald:#10B981;--text:#E9ECF3;--muted:#98A0B5}
+html[data-theme=light]{--navy:#F6F8FB;--navy2:#EEF2F7;--card:#FFFFFF;--line:#D9DFEA;--text:#111827;--muted:#4B5563}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--text);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--emerald);text-decoration:none} a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:5;background:rgba(14,21,40,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+html[data-theme=light] nav{background:rgba(246,248,251,.92)}
+nav .in{max-width:860px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.logo{font-weight:700;color:var(--text);font-size:18px} .logo span{color:var(--emerald)}
+nav .sp{flex:1}
+.btn{border:1px solid var(--line);border-radius:9px;padding:7px 12px;color:var(--text);font-size:14px;background:none;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:36px 20px 60px}
+.label{font-family:'IBM Plex Mono',monospace;color:var(--emerald);font-size:13px;margin-bottom:8px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin-bottom:14px}
+.sub{color:var(--muted);font-size:18px;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0 10px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpis b{display:block;font-size:26px;color:var(--emerald)} .kpis span{color:var(--muted);font-size:14px}
+h2{font-size:22px;margin:34px 0 10px}
+p,li{color:var(--text);opacity:.92;font-size:16.5px} ul{padding-left:20px} li{margin-bottom:6px}
+figure{margin:18px 0} figure img{width:100%;border-radius:10px;background:#fff;border:1px solid var(--line)}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} .tags span{font-family:'IBM Plex Mono',monospace;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--muted)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px} .cta a{border:1px solid var(--emerald);border-radius:9px;padding:10px 16px;font-weight:600}
+.cta a.main{background:var(--emerald);color:#0E1528}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0}
+</style>
+</head>
+<body>
+<nav><div class="in"><a class="logo" href="/">sal<span>.</span>aboud</a><span class="sp"></span><a class="btn" href="/#projects">&larr; All projects</a><button class="btn" id="themeBtn" aria-label="Switch light or dark theme">&#9788;</button></div></nav>
+<main class="wrap">
+<div class="label">// case study &middot; operations research &middot; express freight</div>
+<h1>Plane or truck? Designing an express network around Cincinnati</h1>
+<p class="sub">Express carriers are taking planes out of short lanes. Which lanes should move to the road, how much does it save, and what does it cost in transit time?</p>
+<div class="kpis"><div><b>76%</b><span>lower cost on the four lanes that move to truck</span></div><div><b>4.3%</b><span>lower cost for the whole network, about $58,000 a day</span></div><div><b>126 t</b><span>less CO2 a day</span></div><div><b>4 to 6 h</b><span>longer transit time on those lanes</span></div></div>
+<h2>Data</h2>
+<ul><li>11,513 real cargo flights from January to September 2025, for two airlines that fly for DHL at Cincinnati. On average the planes were 55% full.</li><li>Real aircraft operating costs, average US truck costs and road distances.</li></ul>
+<h2>What I built</h2>
+<ul><li><b>Service network design as a MILP</b> in PuLP: each of 23 airports gets its own plane, a shared plane, a truck or a feeder truck.</li><li><b>A second method to check it:</b> simulated annealing, tested on networks of up to 112 airports.</li><li><b>What-if questions in plain English:</b> AI turns the question into settings inside fixed limits, and the optimizer produces every number.</li></ul>
+<h2>Results</h2>
+<figure><img src="../images/plane_or_truck_map.jpg" alt="Map of lanes that stay on a plane and lanes that move to truck" loading="lazy"><figcaption>The best plan with trucks of up to 8 hours.</figcaption></figure><ul><li>Nashville, Chicago, St. Louis and Milwaukee move to the road. The other lanes mostly keep their planes.</li><li>Allowing trucks of 10 hours instead of 8 more than doubles the saving.</li></ul><figure><img src="../images/plane_or_truck_hours.jpg" alt="Saving by longest truck trip allowed" loading="lazy"><figcaption>The real decision is time: each extra hour has a price.</figcaption></figure>
+<h2>Limits</h2>
+<ul><li>This is an independent study on public data. It is not made with or for DHL.</li><li>Sort times and delivery promises are not public, so the hour limit stands in for them.</li></ul>
+<div class="tags"><span>Python</span><span>PuLP</span><span>HiGHS</span><span>MILP</span><span>Simulated annealing</span><span>NetworkX</span><span>Claude API</span><span>pytest</span></div>
+<div class="cta"><a class="main" href="https://github.com/salthekal/express-air-to-truck" target="_blank" rel="noopener">See the code on GitHub</a><a href="/cv.pdf" download>Download my CV</a><a href="mailto:salmanwalead@gmail.com">Email me</a></div>
+</main>
+<footer>&copy; 2026 Salman Aboud &middot; <a href="/">salmanaboud.com</a></footer>
+<script>(function(){const b=document.getElementById('themeBtn');let c='dark';try{c=localStorage.getItem('theme')||'dark'}catch(e){}b.innerHTML=c==='light'?'&#9790;':'&#9788;';b.onclick=()=>{c=c==='light'?'dark':'light';if(c==='light')document.documentElement.dataset.theme='light';else delete document.documentElement.dataset.theme;b.innerHTML=c==='light'?'&#9790;':'&#9788;';try{localStorage.setItem('theme',c)}catch(e){}}})();</script>
+</body></html>
