@@ -56,9 +56,9 @@ const sv=Solver(hx,hy,12);sv.on((a,b)=>{if(ghosts.length<260)ghosts.push([a,b,1]
 const ease=t=>t<=0?0:t>=1?1:t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function shuffle(){const t=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=rnd()*(i+1)|0;[t[i],t[j]]=[t[j],t[i]]}return t}
 let rnd=Math.random;
-function load(k){const off=ride;ride=0;const c=START[names[k]];rnd=rng(c[Math.random()*c.length|0]);const q=SHAPES[names[k]],o=shuffle();for(let i=0;i<n;i++){ox[i]=hx[i]+(off&&hx[i]>PIC.split[0]&&hy[i]<PIC.split[1]?off:0);oy[i]=hy[i];hx[i]=q[o[i]*2];hy[i]=q[o[i]*2+1];lag[i]=Math.random()*.2;amb[i]=0}adds=0;drops=[];parts=[];if(ctx)ctx.nodeValue=names[k]==='netherlands'?'Live route through 900 real Dutch towns, ':'Live route, 900 sample stops, ';sun.m=0;sv.neighbours()}
+function load(k){const off=ride;ride=0;const c=START[names[k]];rnd=rng(c[Math.random()*c.length|0]);const q=SHAPES[names[k]],o=shuffle();for(let i=0;i<n;i++){ox[i]=hx[i]+(off&&hx[i]>PIC.split[0]&&hy[i]<PIC.split[1]?off:0);oy[i]=hy[i];hx[i]=q[o[i]*2];hy[i]=q[o[i]*2+1];lag[i]=Math.random()*.2;amb[i]=0}adds=0;drops=[];parts=[];if(ctx)ctx.nodeValue=names[k]==='netherlands'?'Live route, 900 real Dutch towns, ':'Live route, 900 sample stops, ';sun.m=0;sv.neighbours()}
 function size(){const r=stage.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;
-  if(W<820){S=Math.min(W*.86,H*.45)/1000;cx=W*.5;cy=H*.335}else{S=Math.min(W*.445,H*.74)/1000;cx=Math.min(W*.735,W/2+410);cy=H*.52}}
+  if(W<=820){const o=stage.querySelector('.hx-open'),b=o?o.getBoundingClientRect().top-r.top-34:H*.55,a=74;S=Math.min(W*.86,(b-a)/1.14)/1000;cx=W*.5;cy=(a+b)/2}else{S=Math.min(W*.445,H*.74)/1000;cx=Math.min(W*.735,W/2+410);cy=H*.52}}
 function go(p,now){phase=p;t0=now;if(p==='solve'){done=0;start=sv.length();pol=0}if(p==='hold'){runs=Array.from({length:4},(_,i)=>i/4)}}
 function label(v){const s=v+'%';if(cap&&s!==shown){cap.textContent=s;shown=s}}
 const ctx=cap&&cap.previousSibling;const line2=document.createElement('span');line2.hidden=true;line2.textContent=matchMedia('(hover:none)').matches?'Spacetime: tap to drop a mass.':'Spacetime: your mouse is a mass. Click to drop another.';const line1=cap&&cap.parentNode;if(line1){const w=document.createElement('span');while(line1.firstChild)w.appendChild(line1.firstChild);line1.append(w,line2);line2.w=w}
@@ -166,7 +166,7 @@ function add(ex,ey){ // a new order: put it where it costs least, then let the s
   ox[i]=hx[i]=X;oy[i]=hy[i]=Y;amb[i]=1;adds++;let best=1e9,at=0;for(let k=0;k<n;k++){const a=sv.tour[k];if(a===i)continue;let b=sv.nx(a);if(b===i)b=sv.nx(b);const c=sv.D(a,i)+sv.D(i,b)-sv.D(a,b);if(c<best){best=c;at=a}}
   sv.move(i,1,at,true);sv.neighbours();sv.wake();sv.step(500);sv.polish(120);const T=performance.now();if(T-t0>700)t0=T-700;label(Math.round(100*(1-sv.length()/start)))}
 function frame(now){if(on&&!document.hidden){const dt=Math.min((now-last)/1000,.05);step(now,dt);draw(now,dt)}last=now;requestAnimationFrame(frame)}
-if(RM)which=1;size();load(which);sv.set(shuffle());
+if(RM)which=1;size();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{size();if(RM)still()});load(which);sv.set(shuffle());
 for(let i=0;i<n;i++){const a=Math.random()*6.283,r=Math.random()*26;ox[i]=Math.cos(a)*r;oy[i]=Math.sin(a)*r}
 addEventListener('resize',()=>{size();if(RM)still()});
 function still(){const z=performance.now();phase='hold';t0=z-1000;smooth=1;step(z,0);cr=names[which]==='courier'?1:0;for(let i=0;i<n;i++){px[i]=cx+hx[i]*S;py[i]=cy+hy[i]*S}draw(z,0)}
