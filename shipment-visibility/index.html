@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shipment visibility dashboard | Salman Aboud</title><meta name="description" content="Interactive dashboard: which shipments a 4PL cannot see, and what one pick-up message from suppliers would change.">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../dash.css"></head><body><div class="wrap">
+<header><div><h1 id="h"></h1><p id="hp"></p></div><div class="tabs"><button data-tab="0">Pick-up visibility</button><button data-tab="1">Alert quality</button></div></header>
+<div class="grid"><div class="side">
+<div><h2>Look at</h2><div class="two" id="look"></div></div><div><h2>Compare by</h2><div class="two" id="by"></div></div>
+<div><h2>Transport</h2><div class="three" id="tr"></div></div>
+<div><label class="lab" for="s3">Year</label><select id="s3"></select></div><div><label class="lab" for="s1">Product group</label><select id="s1"></select></div><div><label class="lab" for="s0">Who ships</label><select id="s0"></select></div>
+<div><button class="reset" id="reset">Reset all filters</button></div></div>
+<div><div class="cards" id="cards"></div><div class="main">
+<div class="panel big"><h3 id="mt"></h3><div class="sub" id="ms"></div><div id="bars"></div></div>
+<div class="stack"><div class="panel" id="wi"><label class="sl" for="sl"><span>Suppliers who send the pick-up message</span><b id="sv"></b></label><input type="range" id="sl" min="0" max="100" step="5"><div class="res"><div><span>Pick-ups you would see</span><b id="r1"></b></div><div><span>Extra late lines seen</span><b id="r2"></b></div></div></div>
+<div class="panel" id="gr"><h3>Was the goods-ready date received?</h3><div class="sub">Click one to filter the page</div><div class="two" id="gd"></div></div>
+<div class="panel"><h3 id="st"></h3><div class="sub" id="ss"></div><div id="side2"></div></div></div></div></div></div>
+<footer><span>Online copy of my Power BI dashboard, with the same data and measures. The slider is an estimate: connected suppliers are treated as average ones.<br>Data: USAID GHSC-PSM health commodity deliveries, CC BY-ND 4.0, shown as totals only.</span><a href="https://salmanaboud.com">Salman Aboud</a></footer></div>
+<script src="data.js"></script><script>
+const $=i=>document.getElementById(i),DN=['Who ships','Product','Transport','Year'],P=x=>isFinite(x)?Math.round(100*x)+'%':'–',N=x=>Math.round(x).toLocaleString('en'),NV=DIM[4].indexOf('Never arrived'),SU=DIM[0].indexOf('Supplier');
+const sum=(r,i)=>r.reduce((a,x)=>a+x[i],0),dark=r=>r.filter(x=>x[4]==NV),lost=r=>dark(r).filter(x=>x[0]==SU);
+const vis=r=>1-sum(dark(r),6)/sum(r,6);
+const LOOK=[[['Pick-up visibility',vis,P,1],['Late, no pick-up date',r=>sum(dark(r),7),N],['Late share',r=>sum(r,7)/sum(r,6),P],['Order lines',r=>sum(r,6),N]],[['Alerts that are right',r=>sum(r,9)/sum(r,8),P],['False alarms',r=>sum(r,8)-sum(r,9),N],['Late alerts',r=>sum(r,8),N]]];
+let S;const init=t=>S={tab:t||0,look:0,by:0,f:{},p:50};init();
+const flt=skip=>ROWS.filter(r=>Object.keys(S.f).every(k=>k==skip||r[k]==S.f[k]));
+const set=(k,v)=>{S.f[k]===v?delete S.f[k]:S.f[k]=v;draw()};
+function btns(el,arr,on,cb){el.innerHTML='';arr.forEach(([t,v])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',on(v));b.onclick=()=>cb(v);el.append(b)})}
+[3,1,0].forEach(k=>{const s=$('s'+k);s.innerHTML='<option value="">All</option>'+DIM[k].map((d,i)=>`<option value="${i}">${d}</option>`).join('');s.onchange=()=>{s.value===''?delete S.f[k]:S.f[k]=+s.value;draw()}});
+$('sl').oninput=e=>{S.p=+e.target.value;draw()};$('reset').onclick=()=>{init(S.tab);draw()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=+b.dataset.tab;S.look=0;if(!S.tab)delete S.f[5];draw()});
+const cache={};
+function bars(el,items,pair){if(cache[el.id]!=items.map(i=>i.k).join()+S.by+S.tab){el.innerHTML='';items.forEach(it=>{const b=document.createElement('button');b.className='bar'+(pair?' pair':'');b.dataset.k=it.k;b.onclick=()=>set(S.by,it.k);b.innerHTML=`<span class="n"></span><span>${it.v.map((_,j)=>`<span class="t"><span class="f${j?' or':''}" style="width:0"></span><i></i></span>`).join('')}</span>`;el.append(b)});cache[el.id]=items.map(i=>i.k).join()+S.by+S.tab;el.offsetWidth}
+const mx=Math.max(1e-9,...items.flatMap(i=>i.v.filter(isFinite)),items[0]&&items[0].pct?1:0);items.forEach((it,i)=>{const b=el.children[i],sel=S.f[S.by];b.classList.toggle('sel',sel===it.k);b.classList.toggle('dim',sel!==undefined&&sel!==it.k);b.setAttribute('aria-pressed',sel===it.k);b.querySelector('.n').textContent=it.n;b.querySelectorAll('.t').forEach((t,j)=>{t.children[0].style.width=(isFinite(it.v[j])?82*it.v[j]/mx:0)+'%';t.children[1].textContent=it.t[j]})})}
+function draw(){const r=flt(),t=S.tab,L=LOOK[t][S.look],p=S.p/100;
+$('h').textContent=t?'A date that never arrived looks like a late order':'When the supplier ships, nobody sees the pick-up';$('hp').textContent='Real orders of a health supply chain run by a 4PL, '+(t?'July 2021':'2018')+' to 2023. Click any bar to filter.';
+document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.tab==t));
+btns($('look'),LOOK[t].map((l,i)=>[l[0],i]),v=>v==S.look,v=>{S.look=v;draw()});btns($('by'),DN.map((d,i)=>[d,i]),v=>v==S.by,v=>{S.by=v;draw()});btns($('tr'),DIM[2].map((d,i)=>[d,i]),v=>S.f[2]===v,v=>set(2,v));btns($('gd'),DIM[5].map((d,i)=>[d,i]),v=>S.f[5]===v,v=>set(5,v));
+[3,1,0].forEach(k=>$('s'+k).value=S.f[k]??'');
+const c=t?[['Late alerts',N(sum(r,8))],['Really late',N(sum(r,9))],['False alarms',N(sum(r,8)-sum(r,9))],['Alerts that are right',P(sum(r,9)/sum(r,8))]]:[['Order lines',N(sum(r,6))],['Pick-up visibility',P(vis(r))],['Late lines',N(sum(r,7))],['Late, no pick-up date',N(sum(dark(r),7))]];
+$('cards').innerHTML=c.map(x=>`<div class="card"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+const base=flt(S.by),gp=DIM[S.by].map((n,k)=>({n,k,r:base.filter(x=>x[S.by]==k)})).filter(g=>g.r.length&&(!t||sum(g.r,8)));
+let it=gp.map(g=>({n:g.n,k:g.k,v:[L[1](g.r)],t:[L[2](L[1](g.r))],pct:L[3]}));if(S.by!=3)it.sort((a,b)=>b.v[0]-a.v[0]);
+$('mt').textContent=t?'How good are the late alerts?':'What the control tower sees';$('ms').textContent=L[0]+' by '+DN[S.by].toLowerCase();bars($('bars'),it);if(!it.length)$('bars').innerHTML='<p class="sub">Nothing matches these filters.</p>',cache.bars=0;
+$('wi').hidden=t;$('gr').hidden=!t;$('sl').value=S.p;$('sv').textContent=S.p+'%';const wv=x=>vis(x)+p*sum(lost(x),6)/sum(x,6);$('r1').textContent=P(wv(r));$('r2').textContent=N(p*sum(lost(r),7));
+const s2=$('side2');if(!t){$('st').textContent='Before and after the message';$('ss').textContent='Share of order lines with a pick-up date, by '+DN[S.by].toLowerCase();if(!s2.querySelector('#pb'))s2.innerHTML='<div id="pb"></div><div class="key"><span><s></s>Today</span><span><s class="or"></s>With the message</span></div>',cache.pb=0;const q=gp.map(g=>({n:g.n,k:g.k,v:[vis(g.r),wv(g.r)],t:[P(vis(g.r)),P(wv(g.r))],pct:1}));if(S.by!=3)q.sort((a,b)=>b.v[0]-a.v[0]);bars($('pb'),q,1)}
+else{$('st').textContent='Right alerts and false alarms';$('ss').textContent='By goods-ready date';const G=[DIM[5].indexOf('Received'),NV5].map(k=>{const q=flt(5).filter(x=>x[5]==k&&(S.f[5]===undefined||S.f[5]===k));return[DIM[5][k],sum(q,9),sum(q,8)-sum(q,9)]}),m=Math.max(1,...G.map(g=>g[1]+g[2]));s2.innerHTML='<div class="cols">'+G.map(g=>`<div class="col"><div style="background:var(--or);height:${88*g[2]/m}%">${g[2]>m*.06?N(g[2]):''}</div><div style="background:var(--blue);height:${88*g[1]/m}%">${g[1]>m*.06?N(g[1]):''}</div></div>`).join('')+'</div><div class="cl">'+G.map(g=>`<span>${g[0]}</span>`).join('')+'</div><div class="key"><span><s></s>Really late</span><span><s class="or"></s>False alarm</span></div>'}}
+const NV5=DIM[5].indexOf('Never arrived');draw();
+</script></body></html>
