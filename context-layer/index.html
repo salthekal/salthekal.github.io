@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can the AI trust this number? | Salman Aboud</title><meta name="description" content="A context layer and LangGraph agent on a real public transport data warehouse: what each table means, where it comes from, what breaks if it changes, and whether to trust it.">
+<meta property="og:title" content="Can the AI trust this number?"><meta property="og:description" content="235 tables feed published reports. Only 2 are checked today. An AI agent that knows, and says so."><link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark;--bg:#0a0f1a;--card:#111826;--line:#232d40;--ink:#eaf0fa;--mut:#9aa8c0;--ok:#0ca30c;--care:#fab219;--stop:#e5484d;--hi:#1c2740}
+body{font:15px/1.45 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:radial-gradient(1100px 520px at 72% -120px,#16264a 0,transparent 70%),var(--bg);min-height:100vh}
+.w{max-width:1400px;margin:0 auto;padding:26px 24px 34px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;font-weight:680;text-wrap:balance}header p{color:var(--mut);margin-top:8px;max-width:66ch}
+a{color:#86b6ef}.gh{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;text-decoration:none;font-weight:600;background:#eaf0fa;color:#0a0f1a}.gh:hover{background:#fff}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px}button{cursor:pointer}button:hover{border-color:#4a5b7c}button[aria-pressed=true]{background:var(--ink);color:#0a0f1a;border-color:var(--ink);font-weight:600}
+:focus-visible{outline:3px solid #86b6ef;outline-offset:2px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0;margin-bottom:14px}.c h2{font-size:18px;font-weight:650;letter-spacing:-.01em}.c .s{color:var(--mut);font-size:14px;margin:2px 0 10px}
+.m{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px}.top{display:flex;gap:10px 18px;justify-content:space-between;flex-wrap:wrap;align-items:flex-start}
+#q{width:300px;max-width:100%}canvas{display:block;width:100%;height:560px;cursor:pointer;touch-action:pan-y}
+.key{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;color:var(--mut)}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+#card h3{font-size:17px;overflow-wrap:anywhere;margin-bottom:6px}#card p{color:var(--mut);font-size:14px;margin-bottom:12px;overflow-wrap:anywhere}
+.tr{padding:10px 12px;border-radius:8px;background:var(--hi);border-left:4px solid var(--k);margin-bottom:12px}.tr b{display:block}.tr span{color:var(--mut);font-size:14px}
+.nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}.nums b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.nums span{color:var(--mut);font-size:13px;line-height:1.25;display:block}
+#card ul{list-style:none;display:flex;flex-direction:column;gap:6px}#card li button{width:100%;text-align:left;min-height:38px;font-size:13px;overflow-wrap:anywhere;padding:6px 10px}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0;align-items:center}.big{font-size:32px;font-weight:660;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.track{height:14px;border-radius:7px;background:#2a2230;overflow:hidden;margin-top:6px}.track i{display:block;height:100%;background:var(--ok);border-radius:7px;transition:width .6s}
+.g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+.qs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.qs button{font-size:14px;min-height:40px;padding:4px 12px;text-align:left}
+#ans{background:var(--hi);border-radius:8px;padding:14px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:180px}#ans code{color:#a9ccf7;font-size:13px}
+.path{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.path span{font-size:13px;padding:3px 9px;border:1px solid var(--line);border-radius:20px;color:var(--mut)}
+.b{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;margin:14px 0}.b em{font-style:normal;color:var(--mut)}.b div{display:flex;align-items:center;gap:10px}.b u{display:block;height:20px;border-radius:0 4px 4px 0;background:#3a4a68}.b.on u{background:#3987e5}.b.on em{color:var(--ink);font-weight:600}.b b{font-variant-numeric:tabular-nums}
+footer{color:var(--mut);font-size:14px;max-width:100ch}
+@media(max-width:980px){.m,.g{grid-template-columns:minmax(0,1fr)}canvas{height:440px}}
+@media(max-width:560px){h1{font-size:27px}.w{padding:18px 14px}.b{grid-template-columns:104px 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="w">
+<header><div><h1>Can the AI trust this number?</h1><p>235 tables feed the reports, maps and open data of California's public transport program. Only 2 of them are checked today. This agent knows that, and says so before you use the number.</p></div><a class="gh" href="https://github.com/salthekal/context-layer-agent">See the code</a></header>
+
+<section class="c"><div class="top"><div><h2>Click any table: see where it comes from and what breaks if it changes</h2><div class="s">872 real tables, sources and products. Data flows from left to right.</div></div>
+<div><input id="q" list="dl" placeholder="Find a table" aria-label="Find a table"><datalist id="dl"></datalist></div></div>
+<div class="m"><div><canvas id="map" role="img" aria-label="Map of all tables from raw sources on the left to published products on the right"></canvas>
+<div class="key"><span><i style="background:var(--ok)"></i>Safe to use</span><span><i style="background:var(--care)"></i>Checks written, but switched off</span><span><i style="background:var(--stop)"></i>No check, or no written meaning</span><span><i style="background:#5b6b88"></i>Raw source</span><span><i style="background:#eaf0fa"></i>Published product</span></div></div>
+<div id="card" aria-live="polite"></div></div></section>
+
+<section class="c"><h2>What to repair first</h2><div class="s">The checks already exist. Switch on one group at a time and watch the map.</div>
+<div><span class="big" id="cov"></span> <span style="color:var(--mut)">tables behind published products with a running check</span><div class="track"><i id="bar"></i></div></div><div class="sw" id="sw"></div></section>
+
+<div class="g"><section class="c"><h2>Ask the agent</h2><div class="s">Real answers recorded from the agent. The last two show it refusing to guess.</div><div class="qs" id="qs"></div><div id="ans" aria-live="polite"></div><div class="path" id="path"></div></section>
+<section class="c"><h2>Does it know what else must change?</h2><div class="s">Tested on the 41 newest real changes by the warehouse team. Share of the other changed tables found in a list of 10.</div><div id="bt"></div><p style="color:var(--mut);font-size:14px">Lineage alone misses tables that people change together without a link between them. Meaning and lineage together find more than either one.</p></section></div>
+
+<footer>Built with LangGraph, RDF and SHACL on the public <a href="https://github.com/cal-itp/data-infra">Cal-ITP data warehouse</a>, version of 28 December 2026 (AGPL-3.0). Trust is read from the settings in the public code; the team may also check data in other ways, and it is switching checks back on step by step. By <a href="https://salmanaboud.com">Salman Aboud</a>.</footer>
+</div><script src="data.js"></script><script>
+const $=i=>document.getElementById(i),N=D.n,C=['#0ca30c','#fab219','#e5484d'],out=N.map(()=>[]),inn=N.map(()=>[]);D.e.forEach(([a,b])=>{out[a].push(b);inn[b].push(a)});
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const LV=['Safe to use','Use with care','Check with a person first'];let on=new Set,sel=-1,up=new Set,dn=new Set,hov=-1,P=[],W,H;
+const walk=(g,i)=>{const s=new Set,q=[i];while(q.length)for(const x of g[q.shift()])if(!s.has(x)){s.add(x);q.push(x)}return s};
+const lit=i=>on.has(N[i][9])&&N[i][5]>0,color=i=>N[i][1]==0?'#5b6b88':N[i][1]==4?'#eaf0fa':lit(i)&&N[i][3]?C[0]:C[N[i][6]];
+const cv=$('map'),x=cv.getContext('2d');
+// order: neighbours close together
+const cols=[0,1,2,3,4].map(c=>N.map((n,i)=>i).filter(i=>N[i][1]==c).sort((a,b)=>(N[a][2]+N[a][0]).localeCompare(N[b][2]+N[b][0])));
+const pos=[];const setp=()=>cols.forEach(l=>l.forEach((i,k)=>pos[i]=(k+.5)/l.length));setp();
+for(let r=0;r<10;r++){for(const c of[1,2,3,4,3,2,1,0]){const m=i=>{const l=[...inn[i],...out[i]];return l.length?l.reduce((s,j)=>s+pos[j],0)/l.length:pos[i]};const v={};cols[c].forEach(i=>v[i]=m(i));cols[c].sort((a,b)=>v[a]-v[b]);cols[c].forEach((i,k)=>pos[i]=(k+.5)/cols[c].length)}}
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+ const top=30,bw=[.13,.17,.17,.25,.03],cx=[.075,.29,.5,.735,.955];
+ cols.forEach((l,c)=>{const w=W*bw[c],per=c==4?1:Math.max(2,Math.round(Math.sqrt(l.length*w/(H-top-14)))),rows=Math.ceil(l.length/per),dy=(H-top-14)/rows;l.forEach((i,k)=>{const r=Math.floor(k/per);P[i]=[W*cx[c]-w/2+(c==4?w/2:(k%per+.5+(r%2?.18:-.18))*w/per),top+dy*(r+.5)]})});draw()}
+function draw(){x.clearRect(0,0,W,H);x.font='13px Inter,Segoe UI,system-ui,sans-serif';x.fillStyle='#9aa8c0';x.textAlign='center';
+ (W<620?['Raw','Cleaned','Combined','Final','Used']:['Raw sources','Cleaned','Combined','Final tables','Products']).forEach((t,c)=>x.fillText(t,Math.min(W-32,W*[.075,.29,.5,.735,.955][c]),14));
+ const S=sel>=0;D.e.forEach(([a,b])=>{const u=S&&(up.has(a)&&(up.has(b)||b==sel)),d=S&&((a==sel||dn.has(a))&&dn.has(b));if(S&&!u&&!d)return;const p=P[a],q=P[b],m=(p[0]+q[0])/2;x.beginPath();x.moveTo(...p);x.bezierCurveTo(m,p[1],m,q[1],...q);x.strokeStyle=u?'rgba(134,182,239,.45)':d?'rgba(217,89,38,.5)':'rgba(120,145,190,.055)';x.lineWidth=S?1.1:1;x.stroke()});
+ N.forEach((n,i)=>{const act=!S||i==sel||up.has(i)||dn.has(i),r=n[1]==4?8:n[1]==0?2.6:4.2;x.globalAlpha=act?1:.13;x.beginPath();x.arc(...P[i],i==sel?r+3:r,0,7);x.fillStyle=color(i);x.fill();if(i==sel||i==hov){x.lineWidth=2.5;x.strokeStyle='#fff';x.stroke()}});x.globalAlpha=1;
+ if(hov>=0){x.font='13px Inter,Segoe UI,system-ui,sans-serif';const t=N[hov][0],w=x.measureText(t).width+16,px=Math.min(W-w-4,Math.max(4,P[hov][0]-w/2)),py=P[hov][1]>50?P[hov][1]-36:P[hov][1]+14;x.fillStyle='#eaf0fa';x.beginPath();x.roundRect(px,py,w,24,6);x.fill();x.fillStyle='#0a0f1a';x.textAlign='left';x.fillText(t,px+8,py+16)}}
+const hit=e=>{const r=cv.getBoundingClientRect(),a=e.clientX-r.left,b=e.clientY-r.top;let m=16,h=-1;P.forEach((p,i)=>{const d=Math.hypot(p[0]-a,p[1]-b);if(d<m){m=d;h=i}});return h};
+cv.onmousemove=e=>{const h=hit(e);if(h!=hov){hov=h;draw()}};cv.onmouseleave=()=>{hov=-1;draw()};cv.onclick=e=>pick(hit(e));
+function pick(i){sel=i;if(i<0){up=new Set;dn=new Set}else{up=walk(inn,i);dn=walk(out,i)}card();draw()}
+function card(){const b=$('card');if(sel<0){b.innerHTML='<h3>Pick a table</h3><p>Blue lines show where it comes from. Orange lines show everything a change would reach.</p><ul>'+['dim_schedule_feeds','dim_stops_latest','fct_monthly_reports_site_organization_gtfs_vendors'].map(t=>`<li><button data-i="${N.findIndex(n=>n[0]==t)}">${t}</button></li>`).join('')+'</ul>';return}
+ const n=N[sel],pr=[...dn].filter(j=>N[j][1]==4),tb=[...dn].filter(j=>N[j][1]!=4).length,src=[...up].filter(j=>N[j][1]==0).length,l=n[6]<0?-1:lit(sel)&&n[3]?0:n[6];
+ const why=n[4]?`${n[4]} checks are running on it.`:lit(sel)?`${n[5]} checks would run on it.`:n[5]?`${n[5]} checks are written, but switched off.`:'No check has been written.';
+ b.innerHTML=`<h3>${esc(n[0])}</h3>`+(l>=0?`<div class="tr" style="--k:${C[l]}"><b>${lit(sel)&&n[3]?'Checked in this what-if':LV[l]}</b><span>${why}${n[3]?'':' Nobody wrote down what it means.'}</span></div>`:'')+`<p>${n[3]?esc(n[3])+(n[3].length>=260?'...':''):n[1]==0?'Raw data as it arrives.':n[1]==4?'A product people use.':''}</p><div class="nums"><div><b>${src}</b><span>raw sources behind it</span></div><div><b>${tb}</b><span>tables a change reaches</span></div><div><b>${pr.length}</b><span>products affected</span></div></div>`+(n[8].length?'<p style="margin-bottom:6px">Not linked, but review together:</p><ul>'+n[8].slice(0,3).map(j=>`<li><button data-i="${j}">${esc(N[j][0])}</button></li>`).join('')+'</ul>':'')+'<p style="margin:12px 0 0"><button data-i="-1">Show the whole map</button></p>'}
+$('card').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
+$('dl').innerHTML=N.filter(n=>n[1]).map(n=>`<option value="${n[0]}">`).join('');$('q').onchange=e=>{const v=e.target.value.trim().toLowerCase(),i=N.findIndex(n=>n[0].toLowerCase()==v),j=i<0?N.findIndex(n=>n[1]&&n[0].includes(v)):i;if(v&&j>=0)pick(j)};
+const F=D.fix,nice={'mart/gtfs':'Final timetable tables','intermediate/gtfs':'Combined timetable tables','mart/gtfs_quality':'Final quality scores','staging/gtfs_quality':'Cleaned quality data','intermediate/transit_database':'Combined agency records'};
+$('sw').innerHTML=F.steps.slice(0,5).map(s=>`<button aria-pressed="false" data-f="${s.folder}">${nice[s.folder]||s.folder}: +${s.tables}</button>`).join('');
+function cover(){const n=F.checked_today+F.steps.filter(s=>on.has(s.folder)).reduce((a,s)=>a+s.tables,0);$('cov').textContent=`${n} of ${F.feeding_products}`;$('bar').style.width=n/F.feeding_products*100+'%'}
+$('sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;on.has(f)?on.delete(f):on.add(f);b.setAttribute('aria-pressed',on.has(f));cover();if(sel>=0)card();draw()};
+const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+function say(i){[...$('qs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));$('ans').innerHTML=md(D.chat[i].a);$('path').innerHTML=D.chat[i].r.map(r=>`<span>${r}</span>`).join('')}
+$('qs').innerHTML=D.chat.map((c,i)=>`<button data-i="${i}">${esc(c.q)}</button>`).join('');$('qs').onclick=e=>{const b=e.target.closest('button');if(b)say(+b.dataset.i)};
+$('bt').innerHTML=[['Lineage only','Lineage only'],['Text search only','Text search only'],['Context layer (both)','Both together']].map(([k,t],i)=>`<div class="b ${i==2?'on':''}"><em>${t}</em><div><u style="width:${D.bt[k]*85}%"></u><b>${Math.round(D.bt[k]*100)}%</b></div></div>`).join('');
+cover();card();say(0);size();addEventListener('resize',size);
+</script></body></html>
